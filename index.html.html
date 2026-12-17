@@ -1330,55 +1330,72 @@
 </script>
 </body>
 </html>
-<!-- === Notion 嵌入优化补丁 V2 开始 === -->
+<!-- === Notion 嵌入强力居中补丁 V3 开始 === -->
 <style>
-  html, body {
-    margin: 0 auto !important;
-    padding: 0 !important;
+  html {
     width: 100% !important;
-    min-height: 100vh !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;      /* 强制水平居中，解决偏左问题 */
-    justify-content: flex-start !important;
-    overflow-x: auto !important;         /* 允许在需要时横向微调 */
-    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
-  /* 让内容主容器居中并铺满可用空间 */
-  body > div, main, .container, #app {
+  body {
+    width: 100% !important;
+    min-height: 100vh !important;
+    margin: 0 !important;
+    padding: 8px !important;
+    display: grid !important;
+    place-items: start center !important; /* 强制所有子元素水平绝对居中 */
+    box-sizing: border-box !important;
+    overflow-x: auto !important;
+  }
+
+  /* 清除原网页中所有顶层容器可能存在的偏左样式 */
+  body > *:not(script):not(style) {
     margin-left: auto !important;
     margin-right: auto !important;
-    box-sizing: border-box !important;
+    left: auto !important;
+    right: auto !important;
+    float: none !important;
+    position: relative !important;
   }
 </style>
 
 <script>
   (function() {
-    // 1. 调小基准宽度（从 1050 改为 720），让画面和字体大幅变大、变清晰！
-    // 如果觉得还是有点小，可以改成 650；觉得稍微有点大，可以改成 800
-    const BASE_WIDTH = 720;
-
-    function fitToNotion() {
-      const vw = document.documentElement.clientWidth || window.innerWidth;
-      if (vw < BASE_WIDTH) {
-        const scale = vw / BASE_WIDTH;
-        document.body.style.zoom = scale;
-      } else {
-        document.body.style.zoom = 1;
-      }
-    }
-
-    // 2. 允许用户通过 Ctrl/Cmd + 鼠标滚轮 或 双指捏合 自由放大缩小
+    // 解除缩放限制，支持自由放大缩小
     const meta = document.querySelector('meta[name="viewport"]');
     if (meta) {
       meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes');
     }
 
-    window.addEventListener('resize', fitToNotion);
-    window.addEventListener('DOMContentLoaded', fitToNotion);
-    fitToNotion();
+    // 基准宽度：760px（可按需微调，数字越小画面越大）
+    const BASE_WIDTH = 760;
+
+    function centerAndFit() {
+      const vw = document.documentElement.clientWidth || window.innerWidth;
+      // 找到页面中第一个可见的主内容容器
+      const mainBlock = Array.from(document.body.children).find(
+        el => el.tagName !== 'SCRIPT' && el.tagName !== 'STYLE' && el.offsetHeight > 0
+      );
+      if (!mainBlock) return;
+
+      if (vw < BASE_WIDTH) {
+        const scale = (vw - 16) / BASE_WIDTH; // 留出左右各 8px 安全边距
+        mainBlock.style.transformOrigin = 'top center'; // 以顶部正中心为基准缩放，绝不偏左
+        mainBlock.style.transform = `scale(${scale})`;
+        // 修正缩放后底部产生的多余空白高度
+        mainBlock.style.marginBottom = `-${mainBlock.offsetHeight * (1 - scale)}px`;
+      } else {
+        mainBlock.style.transform = 'none';
+        mainBlock.style.marginBottom = '0px';
+      }
+    }
+
+    window.addEventListener('resize', centerAndFit);
+    window.addEventListener('DOMContentLoaded', centerAndFit);
+    setTimeout(centerAndFit, 100); // 确保动态渲染的模块也能被居中
   })();
 </script>
-<!-- === Notion 嵌入优化补丁 V2 结束 === -->
+<!-- === Notion 嵌入强力居中补丁 V3 结束 === -->
+
 
