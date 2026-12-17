@@ -1330,46 +1330,49 @@
 </script>
 </body>
 </html>
-<!-- === Notion 嵌入自适应补丁开始 === -->
+<!-- === Notion 嵌入优化补丁 V2 开始 === -->
 <style>
   html, body {
-    margin: 0 !important;
+    margin: 0 auto !important;
     padding: 0 !important;
     width: 100% !important;
-    overflow-x: hidden !important;
+    min-height: 100vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;      /* 强制水平居中，解决偏左问题 */
+    justify-content: flex-start !important;
+    overflow-x: auto !important;         /* 允许在需要时横向微调 */
     box-sizing: border-box !important;
   }
 
-  /* 限制最外层容器宽度并减少留白 */
+  /* 让内容主容器居中并铺满可用空间 */
   body > div, main, .container, #app {
-    max-width: 100% !important;
-    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
     box-sizing: border-box !important;
   }
 </style>
 
 <script>
   (function() {
-    // 基准设计宽度（如果觉得还是太大，可以把 1050 调大，比如改成 1150 或 1200；觉得太小则调小）
-    const BASE_WIDTH = 1050;
+    // 1. 调小基准宽度（从 1050 改为 720），让画面和字体大幅变大、变清晰！
+    // 如果觉得还是有点小，可以改成 650；觉得稍微有点大，可以改成 800
+    const BASE_WIDTH = 720;
 
     function fitToNotion() {
       const vw = document.documentElement.clientWidth || window.innerWidth;
-      // 当 Notion 嵌入框宽度小于基准宽度时，自动等比缩放
       if (vw < BASE_WIDTH) {
         const scale = vw / BASE_WIDTH;
         document.body.style.zoom = scale;
-        // 兼容 Firefox 等不支持 zoom 的浏览器
-        if (typeof document.body.style.zoom === 'undefined') {
-          document.body.style.transform = `scale(${scale})`;
-          document.body.style.transformOrigin = 'top left';
-          document.body.style.width = `${100 / scale}%`;
-        }
       } else {
         document.body.style.zoom = 1;
-        document.body.style.transform = 'none';
-        document.body.style.width = '100%';
       }
+    }
+
+    // 2. 允许用户通过 Ctrl/Cmd + 鼠标滚轮 或 双指捏合 自由放大缩小
+    const meta = document.querySelector('meta[name="viewport"]');
+    if (meta) {
+      meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes');
     }
 
     window.addEventListener('resize', fitToNotion);
@@ -1377,3 +1380,5 @@
     fitToNotion();
   })();
 </script>
+<!-- === Notion 嵌入优化补丁 V2 结束 === -->
+
