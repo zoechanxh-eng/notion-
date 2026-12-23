@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Leave Tracker</title>
 <style>
   :root {
@@ -21,7 +21,7 @@
     --pastel-mint: #edf8f3;
     --pastel-lavender: #f4f1fc;
     
-    --border-style: 1.5px solid var(--ink-color);
+    --border-style: 2px solid var(--ink-color);
   }
 
   * {
@@ -30,29 +30,23 @@
     padding: 0;
   }
 
-  html, body {
-    width: 100%;
-    margin: 0 auto;
+  body {
+    font-family: 'Segoe Print', 'Bradley Hand', 'Chilanka', 'TSCu_Comic', 'Comic Sans MS', cursive, sans-serif;
     background-color: transparent;
     color: var(--ink-color);
-    font-family: 'Segoe Print', 'Bradley Hand', 'Chilanka', 'TSCu_Comic', 'Comic Sans MS', cursive, sans-serif;
-    font-size: 13.5px; /* 整体缩小比例，适配 Notion 且保持清晰 */
-    line-height: 1.45;
-    letter-spacing: 0.2px;
-  }
-
-  body {
-    padding: 12px 10px;
-    max-width: 660px;
+    padding: 28px 20px;
+    max-width: 880px;
+    margin: 0 auto;
+    line-height: 1.65;
+    letter-spacing: 0.3px;
   }
 
   .sketch-box {
     border: var(--border-style);
-    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
-    padding: 18px 22px;
+    border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
+    padding: 36px 38px;
     background: var(--bg-color);
-    box-shadow: 4px 4px 0px var(--ink-color);
-    width: 100%;
+    box-shadow: 5px 5px 0px var(--ink-color);
   }
 
   header {
@@ -60,22 +54,22 @@
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 10px;
-    padding-bottom: 14px;
+    gap: 16px;
+    padding-bottom: 24px;
     border-bottom: 1.5px dashed var(--ink-color);
-    margin-bottom: 16px;
+    margin-bottom: 28px;
   }
 
   .title-wrap {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 12px;
   }
 
   h1 {
-    font-size: 1.45rem;
+    font-size: 2rem;
     font-weight: 700;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.8px;
     position: relative;
     z-index: 1;
   }
@@ -83,10 +77,10 @@
   h1::after {
     content: '';
     position: absolute;
-    left: -3px;
-    right: -3px;
-    bottom: 2px;
-    height: 9px;
+    left: -4px;
+    right: -4px;
+    bottom: 4px;
+    height: 12px;
     background: var(--pastel-amber);
     z-index: -1;
     border-radius: 6px 14px 8px 12px;
@@ -94,78 +88,42 @@
   }
 
   .year-pill {
-    font-size: 0.78rem;
+    font-size: 0.9rem;
     font-weight: bold;
     background: var(--pastel-mint);
     border: 1.5px solid var(--ink-color);
-    border-radius: 12px 4px 10px 4px / 4px 10px 4px 12px;
-    padding: 1px 8px;
-  }
-
-  .header-right {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  /* 双页切换导航 */
-  .page-tabs {
-    display: inline-flex;
-    border: 1.5px solid var(--ink-color);
-    border-radius: 12px 4px 10px 4px / 4px 10px 4px 12px;
-    overflow: hidden;
-    background: #fff;
-  }
-
-  .page-tabs button {
-    border: none;
-    border-radius: 0;
-    padding: 4px 11px;
-    font-size: 0.8rem;
-    background: transparent;
-  }
-
-  .page-tabs button:hover {
-    transform: none;
-    box-shadow: none;
-    background: var(--pastel-lavender);
-  }
-
-  .page-tabs button.active {
-    background: var(--ink-color);
-    color: #fff;
+    border-radius: 14px 4px 12px 4px / 4px 12px 4px 14px;
+    padding: 2px 10px;
   }
 
   .join-date-group {
     display: flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.82rem;
+    gap: 10px;
+    font-size: 1.02rem;
     background: var(--pastel-lavender);
-    padding: 3px 10px;
+    padding: 6px 16px;
     border: 1.5px solid var(--ink-color);
-    border-radius: 12px 4px 10px 4px / 4px 10px 4px 12px;
+    border-radius: 14px 4px 12px 4px / 4px 12px 4px 14px;
   }
 
   input, select, button {
     font-family: inherit;
-    font-size: 0.85rem;
+    font-size: 0.98rem;
     color: var(--ink-color);
     background: #ffffff;
     border: 1.5px solid var(--ink-color);
-    border-radius: 10px 4px 8px 4px / 4px 8px 4px 10px;
-    padding: 4px 8px;
+    border-radius: 12px 4px 10px 4px / 4px 10px 4px 12px;
+    padding: 7px 12px;
     outline: none;
-    letter-spacing: 0.2px;
+    letter-spacing: 0.3px;
   }
 
   .join-date-group input {
     border: none;
     background: transparent;
-    padding: 1px 2px;
+    padding: 2px 4px;
     font-weight: bold;
-    font-size: 0.82rem;
   }
 
   input:focus, select:focus {
@@ -186,7 +144,7 @@
 
   button:hover:not(:disabled) {
     transform: translate(-1px, -1px);
-    box-shadow: 2px 2px 0px var(--ink-color);
+    box-shadow: 3px 3px 0px var(--ink-color);
   }
 
   button:active:not(:disabled) {
@@ -199,20 +157,19 @@
     cursor: not-allowed;
   }
 
-  /* 顶部三个数据卡片 */
   .stats-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-bottom: 16px;
+    gap: 24px;
+    margin-bottom: 32px;
   }
 
   .stat-card {
     border: 1.5px solid var(--ink-color);
-    border-radius: 15px 225px 15px 255px / 255px 15px 225px 15px;
-    padding: 12px 10px;
+    border-radius: 18px 225px 18px 255px / 255px 18px 225px 18px;
+    padding: 20px 16px;
     text-align: center;
-    box-shadow: 2px 2px 0px rgba(44, 44, 44, 0.12);
+    box-shadow: 3px 3px 0px rgba(44, 44, 44, 0.12);
     transition: transform 0.15s ease;
     display: flex;
     flex-direction: column;
@@ -224,11 +181,11 @@
   }
 
   .card-al-rem {
-    background: var(--pastel-mint);
+    background: var(--pastel-blue);
   }
 
   .card-al-taken {
-    background: var(--pastel-blue);
+    background: var(--pastel-mint);
   }
 
   .card-sl-taken {
@@ -236,26 +193,26 @@
   }
 
   .stat-label {
-    font-size: 0.74rem;
+    font-size: 0.88rem;
     color: var(--ink-color);
     font-weight: bold;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-bottom: 2px;
+    letter-spacing: 0.8px;
+    margin-bottom: 4px;
   }
 
   .stat-value {
-    font-size: 1.75rem;
+    font-size: 2.4rem;
     font-weight: 700;
-    margin: 2px 0;
-    line-height: 1.15;
+    margin: 4px 0;
+    line-height: 1.2;
   }
 
   .stat-sub {
-    font-size: 0.7rem;
+    font-size: 0.8rem;
     color: var(--muted-color);
-    margin-top: 3px;
-    line-height: 1.35;
+    margin-top: 6px;
+    line-height: 1.45;
   }
 
   .stat-sub span {
@@ -266,46 +223,43 @@
   .al-color { color: var(--accent-al); }
   .sl-color { color: var(--accent-sl); }
 
-  /* 添加表单 */
-  .log-form-wrap {
-    padding: 12px 14px;
-    background: var(--pastel-amber);
-    border: 1.5px solid var(--ink-color);
-    border-radius: 14px 6px 12px 6px / 6px 12px 6px 14px;
-  }
-
   .log-form {
     display: flex;
     flex-wrap: nowrap;
-    gap: 8px;
+    gap: 12px;
     align-items: center;
+    padding: 18px 20px;
+    background: var(--pastel-amber);
+    border: 1.5px solid var(--ink-color);
+    border-radius: 16px 6px 14px 6px / 6px 14px 6px 16px;
+    margin-bottom: 32px;
   }
 
   .log-form select {
-    width: 64px;
+    width: 78px;
     flex-shrink: 0;
   }
 
   .log-form input[type="date"] {
-    width: 132px;
+    width: 158px;
     flex-shrink: 0;
   }
 
   .log-form input[type="number"] {
-    width: 60px;
+    width: 76px;
     text-align: center;
     flex-shrink: 0;
   }
 
   .log-form input[type="text"] {
     flex: 1;
-    min-width: 90px;
+    min-width: 120px;
   }
 
   .btn-add {
     background: var(--ink-color);
     color: #fff;
-    padding: 4px 14px;
+    padding: 7px 22px;
     flex-shrink: 0;
     white-space: nowrap;
   }
@@ -314,28 +268,17 @@
     background: #404040;
   }
 
-  .workday-preview {
-    margin-top: 6px;
-    font-size: 0.74rem;
-    color: var(--muted-color);
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    flex-wrap: wrap;
-  }
-
-  /* 第二页：History & Timeline */
   .log-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 12px;
+    gap: 12px;
+    margin-bottom: 18px;
   }
 
   .log-header h2 {
-    font-size: 1.15rem;
+    font-size: 1.48rem;
     position: relative;
     z-index: 1;
   }
@@ -345,8 +288,8 @@
     position: absolute;
     left: -2px;
     right: -2px;
-    bottom: 2px;
-    height: 7px;
+    bottom: 3px;
+    height: 9px;
     background: var(--pastel-mint);
     z-index: -1;
     border-radius: 4px 10px 6px 8px;
@@ -355,14 +298,14 @@
   .header-actions {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     flex-wrap: wrap;
   }
 
   .view-toggle {
     display: inline-flex;
     border: 1.5px solid var(--ink-color);
-    border-radius: 10px 4px 8px 4px / 4px 8px 4px 10px;
+    border-radius: 12px 4px 10px 4px / 4px 10px 4px 12px;
     overflow: hidden;
     background: #fff;
   }
@@ -370,8 +313,8 @@
   .view-toggle button {
     border: none;
     border-radius: 0;
-    padding: 3px 9px;
-    font-size: 0.76rem;
+    padding: 4px 12px;
+    font-size: 0.86rem;
     background: transparent;
   }
 
@@ -387,8 +330,8 @@
   }
 
   .btn-action-sm {
-    font-size: 0.75rem;
-    padding: 3px 8px;
+    font-size: 0.85rem;
+    padding: 4px 10px;
   }
 
   .btn-export {
@@ -401,9 +344,9 @@
 
   .timeline-box {
     border: 1.5px solid var(--ink-color);
-    border-radius: 14px 6px 12px 6px / 6px 12px 6px 14px;
-    padding: 12px 14px;
-    margin-bottom: 14px;
+    border-radius: 18px 6px 15px 6px / 6px 15px 6px 18px;
+    padding: 20px 24px;
+    margin-bottom: 28px;
     background: #ffffff;
   }
 
@@ -411,36 +354,34 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 10px;
-    font-size: 0.85rem;
+    margin-bottom: 16px;
+    font-size: 0.95rem;
   }
 
   .year-nav {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 12px;
   }
 
   .year-nav button {
-    padding: 1px 8px;
-    font-size: 0.8rem;
+    padding: 2px 10px;
+    font-size: 0.9rem;
     background: var(--pastel-lavender);
   }
 
   .legend {
     display: flex;
-    gap: 8px;
-    font-size: 0.76rem;
-    font-weight: bold;
+    gap: 14px;
+    font-size: 0.88rem;
   }
 
   .legend-item {
     display: flex;
     align-items: center;
-    gap: 4px;
-    padding: 1px 8px;
-    border-radius: 10px;
-    border: 1px solid currentColor;
+    gap: 6px;
+    padding: 2px 10px;
+    border-radius: 12px;
   }
 
   .legend-al {
@@ -452,9 +393,9 @@
   }
 
   .dot {
-    width: 8px;
-    height: 8px;
-    border: 1px solid currentColor;
+    width: 10px;
+    height: 10px;
+    border: 1.5px solid currentColor;
     border-radius: 50%;
     display: inline-block;
   }
@@ -462,23 +403,23 @@
   .months-grid {
     display: grid;
     grid-template-columns: repeat(12, 1fr);
-    gap: 6px;
+    gap: 10px;
     align-items: end;
-    padding-top: 2px;
+    padding-top: 4px;
   }
 
   .month-col {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 3px;
+    gap: 6px;
   }
 
   .bar-track {
     width: 100%;
-    height: 60px;
+    height: 84px;
     border: 1.5px solid var(--ink-color);
-    border-radius: 8px 3px 8px 3px / 3px 8px 3px 8px;
+    border-radius: 10px 4px 10px 4px / 4px 10px 4px 10px;
     display: flex;
     flex-direction: column-reverse;
     overflow: hidden;
@@ -495,9 +436,9 @@
     background: repeating-linear-gradient(
       45deg,
       #93c5fd,
-      #93c5fd 3px,
-      #60a5fa 3px,
-      #60a5fa 6px
+      #93c5fd 4px,
+      #60a5fa 4px,
+      #60a5fa 8px
     );
     border-top: 1px solid var(--accent-al);
   }
@@ -506,211 +447,937 @@
     background: repeating-linear-gradient(
       -45deg,
       #fda4af,
-      #fda4af 3px,
-      #fb7185 3px,
-      #fb7185 6px
+      #fda4af 4px,
+      #fb7185 4px,
+      #fb7185 8px
     );
     border-top: 1px solid var(--accent-sl);
   }
 
-  /* 分开标注 AL(蓝) 和 SL(红) 天数 */
-  .month-val-stack {
-    min-height: 24px;
+  .month-val {
+    font-size: 0.76rem;
+    height: 16px;
+    color: var(--ink-color);
+    font-weight: bold;
+  }
 
-  display: flex;
-flex-direction: column;
-justify-content: flex-end;
-align-items: center;
-font-size: 0.66rem;
-line-height: 1.15;
-font-weight: bold;
-}
-.month-val-al {
-color: var(--accent-al);
-}
-.month-val-sl {
-color: var(--accent-sl);
-}
-.month-name {
-font-size: 0.72rem;
-color: var(--muted-color);
-}
-.calendar-grid {
-display: grid;
-grid-template-columns: repeat(4, 1fr);
-gap: 8px;
-margin-bottom: 2px;
-}
-.mini-month {
-border: 1px solid #d6d3cb;
-border-radius: 10px 4px 8px 4px / 4px 8px 4px 10px;
-padding: 5px;
-background: #fcfbf9;
-}
-.mini-month-head {
-display: flex;
-justify-content: space-between;
-align-items: center;
-font-size: 0.74rem;
-font-weight: bold;
-margin-bottom: 4px;
-padding-bottom: 2px;
-border-bottom: 1px dashed #ccc;
-}
-.mini-month-counts {
-display: flex;
-gap: 4px;
-font-size: 0.65rem;
-}
-.mini-days {
-display: grid;
-grid-template-columns: repeat(7, 1fr);
-gap: 2px;
-text-align: center;
-font-size: 0.65rem;
-}
-.day-cell {
-aspect-ratio: 1;
-display: flex;
-align-items: center;
-justify-content: center;
-border-radius: 3px;
-color: #555;
-}
-.day-cell.is-hol {
-color: #d97706;
-text-decoration: underline;
-}
-.day-cell.has-al {
-background: #bfdbfe;
-color: var(--accent-al);
-border: 1px solid var(--accent-al);
-font-weight: bold;
-border-radius: 50% 40% 55% 45%;
-}
-.day-cell.has-sl {
-background: #fecdd3;
-color: var(--accent-sl);
-border: 1px solid var(--accent-sl);
-font-weight: bold;
-border-radius: 45% 55% 40% 50%;
-}
-.day-cell.has-both {
-background: linear-gradient(135deg, #bfdbfe 50%, #fecdd3 50%);
-color: var(--ink-color);
-border: 1px solid var(--ink-color);
-font-weight: bold;
-border-radius: 50%;
-}
-.log-list {
-list-style: none;
-display: flex;
-flex-direction: column;
-gap: 6px;
-}
-.log-item {
-display: flex;
-justify-content: space-between;
-align-items: center;
-padding: 6px 10px;
-border: 1.5px solid #e2dfd7;
-border-radius: 10px 4px 8px 4px / 4px 8px 4px 10px;
-background: #ffffff;
-font-size: 0.82rem;
-transition: border-color 0.15s ease;
-}
-.log-item:hover {
-border-color: var(--ink-color);
-}
-.log-left {
-display: flex;
-align-items: center;
-gap: 8px;
-flex-wrap: wrap;
-}
-.badge {
-padding: 1px 7px;
-border: 1px solid currentColor;
-border-radius: 8px 3px 7px 3px / 3px 7px 3px 8px;
-font-size: 0.74rem;
-font-weight: bold;
-}
-.badge-al {
-background: var(--pastel-blue);
-color: var(--accent-al);
-}
-.badge-sl {
-background: var(--pastel-pink);
-color: var(--accent-sl);
-}
-.weekday-tag {
-font-size: 0.72rem;
-color: var(--muted-color);
-}
-.note-text {
-color: var(--muted-color);
-font-size: 0.78rem;
-}
-.btn-del {
-border: none;
-color: var(--muted-color);
-font-size: 0.9rem;
-padding: 1px 6px;
-background: transparent;
-}
-.btn-del:hover {
-color: var(--accent-sl);
-background: var(--pastel-pink);
-box-shadow: none;
-}
-.pagination-bar {
-display: flex;
-justify-content: space-between;
-align-items: center;
-margin-top: 10px;
-padding-top: 8px;
-border-top: 1.5px dashed #dcd8ce;
-font-size: 0.76rem;
-color: var(--muted-color);
-}
-.page-controls {
-display: flex;
-align-items: center;
-gap: 6px;
-}
-.page-controls button {
-padding: 2px 8px;
-font-size: 0.75rem;
-background: var(--pastel-lavender);
-}
-.empty-state {
-text-align: center;
-color: var(--muted-color);
-padding: 16px 0;
-font-style: italic;
-border: 1.5px dashed #d6d3cb;
-border-radius: 10px;
-font-size: 0.82rem;
-}
-.hidden {
-display: none !important;
-}
-@media (max-width: 540px) {
-.sketch-box {
-padding: 14px 12px;
-}
-.log-form {
-flex-wrap: wrap;
-}
-.stats-grid {
-grid-template-columns: 1fr;
-gap: 8px;
-}
-.months-grid {
-grid-template-columns: repeat(6, 1fr);
-gap: 6px;
-}
-.calendar-grid {
-grid-template-columns: repeat(2, 1fr);
-}
-}
+  .month-name {
+    font-size: 0.82rem;
+    color: var(--muted-color);
+  }
+
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 6px;
+  }
+
+  .mini-month {
+    border: 1.5px solid #d6d3cb;
+    border-radius: 12px 4px 10px 4px / 4px 10px 4px 12px;
+    padding: 8px;
+    background: #fcfbf9;
+  }
+
+  .mini-month-title {
+    font-size: 0.88rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 6px;
+    padding-bottom: 2px;
+    border-bottom: 1px dashed #ccc;
+  }
+
+  .mini-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 3px;
+    text-align: center;
+    font-size: 0.74rem;
+  }
+
+  .day-cell {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    color: #555;
+  }
+
+  .day-cell.has-al {
+    background: #bfdbfe;
+    color: #1e3a8a;
+    border: 1px solid var(--accent-al);
+    font-weight: bold;
+    border-radius: 50% 40% 55% 45%;
+  }
+
+  .day-cell.has-sl {
+    background: #fecdd3;
+    color: #881337;
+    border: 1px solid var(--accent-sl);
+    font-weight: bold;
+    border-radius: 45% 55% 40% 50%;
+  }
+
+  .day-cell.has-both {
+    background: linear-gradient(135deg, #bfdbfe 50%, #fecdd3 50%);
+    color: var(--ink-color);
+    border: 1px solid var(--ink-color);
+    font-weight: bold;
+    border-radius: 50%;
+  }
+
+  .log-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .log-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 16px;
+    border: 1.5px solid #e2dfd7;
+    border-radius: 12px 4px 10px 4px / 4px 10px 4px 12px;
+    background: #ffffff;
+    font-size: 0.98rem;
+    transition: border-color 0.15s ease;
+  }
+
+  .log-item:hover {
+    border-color: var(--ink-color);
+  }
+
+  .log-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    padding: 2px 10px;
+    border: 1.5px solid currentColor;
+    border-radius: 12px 4px 10px 4px / 4px 10px 4px 12px;
+    font-size: 0.85rem;
+    font-weight: bold;
+  }
+
+  .badge-al {
+    background: var(--pastel-blue);
+    color: var(--accent-al);
+  }
+
+  .badge-sl {
+    background: var(--pastel-pink);
+    color: var(--accent-sl);
+  }
+
+  .weekday-tag {
+    font-size: 0.82rem;
+    color: var(--muted-color);
+  }
+
+  .note-text {
+    color: var(--muted-color);
+    font-size: 0.92rem;
+  }
+
+  .btn-del {
+    border: none;
+    color: var(--muted-color);
+    font-size: 1.1rem;
+    padding: 2px 8px;
+    background: transparent;
+  }
+
+  .btn-del:hover {
+    color: var(--accent-sl);
+    background: var(--pastel-pink);
+    box-shadow: none;
+  }
+
+  .pagination-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1.5px dashed #dcd8ce;
+    font-size: 0.9rem;
+    color: var(--muted-color);
+  }
+
+  .page-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .page-controls button {
+    padding: 3px 12px;
+    font-size: 0.88rem;
+    background: var(--pastel-lavender);
+  }
+
+  .empty-state {
+    text-align: center;
+    color: var(--muted-color);
+    padding: 24px 0;
+    font-style: italic;
+    border: 1.5px dashed #d6d3cb;
+    border-radius: 12px;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  @media (max-width: 660px) {
+    .sketch-box {
+      padding: 22px 18px;
+    }
+    .log-form {
+      flex-wrap: wrap;
+    }
+    .stats-grid {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .months-grid {
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+    .calendar-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="sketch-box">
+  <header>
+    <div class="title-wrap">
+      <h1>Leave Tracker</h1>
+      <span class="year-pill" id="currentYearBadge">2026</span>
+    </div>
+    <div class="join-date-group">
+      <label for="joinDate">Join Date:</label>
+      <input type="date" id="joinDate">
+    </div>
+  </header>
+
+  <div class="stats-grid">
+    <div class="stat-card card-al-rem">
+      <div class="stat-label" id="alRemLabel">AL Remaining (2026)</div>
+      <div class="stat-value al-color" id="alRemaining">-</div>
+      <div class="stat-sub">
+        <span id="alCarryOverInfo">Carry-over + Accrued: 0d</span>
+        <span id="alCumulativeEarned">Since Join: 0d earned</span>
+      </div>
+    </div>
+    <div class="stat-card card-al-taken">
+      <div class="stat-label" id="alTakenLabel">AL Taken (2026)</div>
+      <div class="stat-value" id="alTaken">0</div>
+      <div class="stat-sub">
+        <span id="serviceYear">Cal. Year 3 (14d/yr)</span>
+        <span id="alCumulativeTaken">Since Join: 0d taken</span>
+      </div>
+    </div>
+    <div class="stat-card card-sl-taken">
+      <div class="stat-label" id="slTakenLabel">SL Taken (2026)</div>
+      <div class="stat-value sl-color" id="slTaken">0</div>
+      <div class="stat-sub">
+        <span>Resets every Jan 1</span>
+        <span id="slCumulativeTaken">Since Join: 0d taken</span>
+      </div>
+    </div>
+  </div>
+
+  <form class="log-form" id="leaveForm">
+    <select id="leaveType" aria-label="Leave Type">
+      <option value="AL">AL</option>
+      <option value="SL">SL</option>
+    </select>
+    <input type="date" id="leaveDate" required aria-label="Leave Date">
+    <input type="number" id="leaveDays" value="1" min="0.5" step="0.5" required aria-label="Days" title="Days (e.g. 0.5 or 1)">
+    <input type="text" id="leaveNote" placeholder="Add a quick note (optional)...">
+    <button type="submit" class="btn-add">+ Add</button>
+  </form>
+
+  <div class="log-header">
+    <h2>Leave History & Timeline</h2>
+    <div class="header-actions">
+      <div class="view-toggle">
+        <button type="button" id="btnBarView" class="active">Bars</button>
+        <button type="button" id="btnCalView">Calendar</button>
+      </div>
+      <button type="button" id="copyBtn" class="btn-action-sm">Copy</button>
+      <button type="button" id="exportBtn" class="btn-action-sm btn-export">Export</button>
+      <button type="button" id="importBtn" class="btn-action-sm btn-import">Import</button>
+      <input type="file" id="importFileInput" accept=".csv" class="hidden">
+    </div>
+  </div>
+
+  <!-- Visual Timeline Section -->
+  <div class="timeline-box">
+    <div class="timeline-top">
+      <div class="year-nav">
+        <button type="button" id="prevYear" title="Previous Year">&lt;</button>
+        <strong id="displayYear">2026</strong>
+        <button type="button" id="nextYear" title="Next Year">&gt;</button>
+      </div>
+      <div class="legend">
+        <span class="legend-item legend-al al-color"><span class="dot" style="background: #93c5fd;"></span>AL</span>
+        <span class="legend-item legend-sl sl-color"><span class="dot" style="background: #fda4af;"></span>SL</span>
+      </div>
+    </div>
+    <div id="monthsGrid" class="months-grid"></div>
+    <div id="calendarGrid" class="calendar-grid hidden"></div>
+  </div>
+
+  <ul class="log-list" id="logList"></ul>
+
+  <div class="pagination-bar hidden" id="paginationBar">
+    <span id="pageSummary">Showing 1-5 of 12</span>
+    <div class="page-controls">
+      <button type="button" id="prevPage">&lt; Prev</button>
+      <span id="pageIndicator">Page 1 / 2</span>
+      <button type="button" id="nextPage">Next &gt;</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'notion_handdrawn_leave_tracker_v10';
+  const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const WEEKDAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const HK_HOLIDAYS = {"2024-01-01": "New Year's Day", "2024-02-10": "Lunar New Year's Day", "2024-02-12": "Third day of Lunar New Year", "2024-02-13": "Fourth day of Lunar New Year", "2024-03-29": "Good Friday", "2024-03-30": "Day following Good Friday", "2024-04-01": "Easter Monday", "2024-04-04": "Ching Ming Festival", "2024-05-01": "Labour Day", "2024-05-15": "Birthday of the Buddha", "2024-06-10": "Tuen Ng Festival", "2024-07-01": "HKSAR Establishment Day", "2024-09-18": "Day following Mid-Autumn Festival", "2024-10-01": "National Day", "2024-10-11": "Chung Yeung Festival", "2024-12-25": "Christmas Day", "2024-12-26": "First weekday after Christmas Day", "2025-01-01": "New Year's Day", "2025-01-29": "Lunar New Year's Day", "2025-01-30": "Second day of Lunar New Year", "2025-01-31": "Third day of Lunar New Year", "2025-04-04": "Ching Ming Festival", "2025-04-18": "Good Friday", "2025-04-19": "Day following Good Friday", "2025-04-21": "Easter Monday", "2025-05-01": "Labour Day", "2025-05-05": "Birthday of the Buddha", "2025-05-31": "Tuen Ng Festival", "2025-07-01": "HKSAR Establishment Day", "2025-10-01": "National Day", "2025-10-07": "Day following Mid-Autumn Festival", "2025-10-29": "Chung Yeung Festival", "2025-12-25": "Christmas Day", "2025-12-26": "First weekday after Christmas Day", "2026-01-01": "New Year's Day", "2026-02-17": "Lunar New Year's Day", "2026-02-18": "Second day of Lunar New Year", "2026-02-19": "Third day of Lunar New Year", "2026-04-03": "Good Friday", "2026-04-04": "Day following Good Friday", "2026-04-06": "Day following Ching Ming Festival", "2026-04-07": "Day following Easter Monday", "2026-05-01": "Labour Day", "2026-05-25": "Day following Birthday of the Buddha", "2026-06-19": "Tuen Ng Festival", "2026-07-01": "HKSAR Establishment Day", "2026-09-26": "Day following Mid-Autumn Festival", "2026-10-01": "National Day", "2026-10-19": "Day following Chung Yeung Festival", "2026-12-25": "Christmas Day", "2026-12-26": "First weekday after Christmas Day"};
+
+  // Pre-populated with user's complete 2024-2026 history (including 2026-08-01)
+  const DEFAULT_STATE = {
+    joinDate: '2024-04-08',
+    logs: [{"id": "init_1", "type": "SL", "date": "2024-08-27", "days": 1.0, "note": ""}, {"id": "init_2", "type": "SL", "date": "2024-09-05", "days": 0.5, "note": "PM"}, {"id": "init_3", "type": "SL", "date": "2024-10-29", "days": 1.0, "note": ""}, {"id": "init_4", "type": "AL", "date": "2024-08-15", "days": 0.5, "note": "PM"}, {"id": "init_5", "type": "AL", "date": "2024-09-30", "days": 1.0, "note": ""}, {"id": "init_6", "type": "AL", "date": "2024-12-23", "days": 1.0, "note": ""}, {"id": "init_7", "type": "AL", "date": "2024-12-24", "days": 1.0, "note": ""}, {"id": "init_8", "type": "AL", "date": "2024-12-27", "days": 1.0, "note": ""}, {"id": "init_9", "type": "SL", "date": "2025-02-25", "days": 1.0, "note": ""}, {"id": "init_10", "type": "SL", "date": "2025-06-02", "days": 1.0, "note": ""}, {"id": "init_11", "type": "SL", "date": "2025-08-28", "days": 1.0, "note": ""}, {"id": "init_12", "type": "SL", "date": "2025-12-02", "days": 1.0, "note": ""}, {"id": "init_13", "type": "AL", "date": "2025-01-27", "days": 1.0, "note": ""}, {"id": "init_14", "type": "AL", "date": "2025-01-28", "days": 1.0, "note": ""}, {"id": "init_15", "type": "AL", "date": "2025-02-03", "days": 1.0, "note": ""}, {"id": "init_16", "type": "AL", "date": "2025-02-04", "days": 1.0, "note": ""}, {"id": "init_17", "type": "AL", "date": "2025-02-05", "days": 1.0, "note": ""}, {"id": "init_18", "type": "AL", "date": "2025-06-30", "days": 1.0, "note": ""}, {"id": "init_19", "type": "AL", "date": "2025-07-02", "days": 1.0, "note": ""}, {"id": "init_20", "type": "AL", "date": "2025-11-10", "days": 1.0, "note": ""}, {"id": "init_21", "type": "AL", "date": "2025-11-11", "days": 1.0, "note": ""}, {"id": "init_22", "type": "AL", "date": "2025-12-15", "days": 1.0, "note": ""}, {"id": "init_23", "type": "AL", "date": "2025-12-31", "days": 1.0, "note": ""}, {"id": "init_24", "type": "SL", "date": "2026-01-23", "days": 1.0, "note": ""}, {"id": "init_25", "type": "SL", "date": "2026-04-14", "days": 1.0, "note": ""}, {"id": "init_26", "type": "SL", "date": "2026-05-12", "days": 1.0, "note": ""}, {"id": "init_27", "type": "SL", "date": "2026-07-06", "days": 1.0, "note": ""}, {"id": "init_28", "type": "SL", "date": "2026-10-21", "days": 1.0, "note": ""}, {"id": "init_29", "type": "AL", "date": "2026-01-02", "days": 1.0, "note": ""}, {"id": "init_30", "type": "AL", "date": "2026-02-16", "days": 1.0, "note": ""}, {"id": "init_31", "type": "AL", "date": "2026-02-20", "days": 1.0, "note": ""}, {"id": "init_32", "type": "AL", "date": "2026-02-23", "days": 1.0, "note": ""}, {"id": "init_33", "type": "AL", "date": "2026-02-24", "days": 1.0, "note": ""}, {"id": "init_34", "type": "AL", "date": "2026-04-02", "days": 1.0, "note": ""}, {"id": "init_35", "type": "AL", "date": "2026-04-08", "days": 1.0, "note": ""}, {"id": "init_36", "type": "AL", "date": "2026-04-09", "days": 1.0, "note": ""}, {"id": "init_37", "type": "AL", "date": "2026-04-10", "days": 1.0, "note": ""}, {"id": "init_38", "type": "AL", "date": "2026-06-08", "days": 1.0, "note": ""}, {"id": "init_39", "type": "AL", "date": "2026-08-17", "days": 0.5, "note": "PM"}, {"id": "init_40", "type": "AL", "date": "2026-09-14", "days": 1.0, "note": ""}, {"id": "init_41", "type": "AL", "date": "2026-09-15", "days": 1.0, "note": ""}, {"id": "init_42", "type": "AL", "date": "2026-09-16", "days": 1.0, "note": ""}, {"id": "init_43", "type": "AL", "date": "2026-09-17", "days": 1.0, "note": ""}, {"id": "init_44", "type": "AL", "date": "2026-09-18", "days": 1.0, "note": ""}, {"id": "init_45", "type": "AL", "date": "2026-10-20", "days": 1.0, "note": ""}, {"id": "init_46", "type": "AL", "date": "2026-12-03", "days": 1.0, "note": ""}, {"id": "init_47", "type": "AL", "date": "2026-12-04", "days": 1.0, "note": ""}, {"id": "init_48", "type": "AL", "date": "2026-12-07", "days": 1.0, "note": ""}, {"id": "init_49", "type": "AL", "date": "2026-08-01", "days": 1.0, "note": ""}]
+  };
+
+  let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+  let activeRealYear = new Date().getFullYear();
+  let selectedYear = activeRealYear;
+  let visualMode = 'bars';
+  let currentPage = 1;
+
+  const joinDateInput = document.getElementById('joinDate');
+  const leaveForm = document.getElementById('leaveForm');
+  const leaveTypeInput = document.getElementById('leaveType');
+  const leaveDateInput = document.getElementById('leaveDate');
+  const leaveDaysInput = document.getElementById('leaveDays');
+  const leaveNoteInput = document.getElementById('leaveNote');
+  const logList = document.getElementById('logList');
+  const copyBtn = document.getElementById('copyBtn');
+  const exportBtn = document.getElementById('exportBtn');
+  const importBtn = document.getElementById('importBtn');
+  const importFileInput = document.getElementById('importFileInput');
+
+  const displayYearEl = document.getElementById('displayYear');
+  const monthsGridEl = document.getElementById('monthsGrid');
+  const calendarGridEl = document.getElementById('calendarGrid');
+  const btnBarView = document.getElementById('btnBarView');
+  const btnCalView = document.getElementById('btnCalView');
+
+  const paginationBar = document.getElementById('paginationBar');
+  const pageSummary = document.getElementById('pageSummary');
+  const pageIndicator = document.getElementById('pageIndicator');
+  const prevPageBtn = document.getElementById('prevPage');
+  const nextPageBtn = document.getElementById('nextPage');
+
+  leaveDateInput.valueAsDate = new Date();
+
+  function fmtNum(val) {
+    if (typeof val !== 'number' || isNaN(val)) return '0';
+    const rounded2 = Math.round((val + Number.EPSILON) * 100) / 100;
+    return rounded2.toFixed(2).replace(/\.?0+$/, '') || '0';
+  }
+
+  function loadData() {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      try {
+        state = JSON.parse(saved);
+      } catch (e) {
+        console.error('Failed to parse saved data');
+      }
+    } else {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+    if (state.joinDate) joinDateInput.value = state.joinDate;
+    render();
+  }
+
+  function saveData() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    render();
+  }
+
+  function isLeapYear(year) {
+    return (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
+  }
+
+  function calculateLeaveMetrics(joinDateStr, logs) {
+    const now = new Date();
+    const currentYear = now.getFullYear();
+    const today = new Date(currentYear, now.getMonth(), now.getDate());
+    const msPerDay = 1000 * 60 * 60 * 24;
+
+    const alTakenByYear = {};
+    const slTakenByYear = {};
+    let alCumulativeTaken = 0;
+    let slCumulativeTaken = 0;
+
+    logs.forEach(item => {
+      const d = parseFloat(item.days) || 0;
+      const y = item.date ? parseInt(item.date.split('-')[0], 10) : null;
+      if (item.type === 'AL') {
+        alCumulativeTaken += d;
+        if (y) alTakenByYear[y] = (alTakenByYear[y] || 0) + d;
+      } else if (item.type === 'SL') {
+        slCumulativeTaken += d;
+        if (y) slTakenByYear[y] = (slTakenByYear[y] || 0) + d;
+      }
+    });
+
+    const alTakenThisYear = alTakenByYear[currentYear] || 0;
+    const slTakenThisYear = slTakenByYear[currentYear] || 0;
+
+    if (!joinDateStr) {
+      return {
+        currentYear,
+        carryFromLastYear: 0,
+        thisYearAccrued: 0,
+        thisYearFullQuota: 0,
+        alRemainingNow: 0,
+        alTakenThisYear,
+        slTakenThisYear,
+        cumulativeEarned: 0,
+        alCumulativeTaken,
+        slCumulativeTaken,
+        currentYearNum: 0,
+        isMaxed: false
+      };
+    }
+
+    const join = new Date(joinDateStr + 'T00:00:00');
+    if (today < join) {
+      return {
+        currentYear,
+        carryFromLastYear: 0,
+        thisYearAccrued: 0,
+        thisYearFullQuota: 0,
+        alRemainingNow: 0,
+        alTakenThisYear,
+        slTakenThisYear,
+        cumulativeEarned: 0,
+        alCumulativeTaken,
+        slCumulativeTaken,
+        currentYearNum: 0,
+        isMaxed: false
+      };
+    }
+
+    const joinYear = join.getFullYear();
+    let carryIn = 0;
+    let exactCumulativeEarned = 0;
+    let thisYearAccruedExact = 0;
+    let thisYearFullQuotaExact = 0;
+
+    for (let y = joinYear; y <= currentYear; y++) {
+      const daysInYear = isLeapYear(y) ? 366 : 365;
+      let yearFullQuotaExact = 0;
+
+      if (y === joinYear) {
+        const endOfFirstYear = new Date(y, 11, 31);
+        const activeDays = Math.floor((endOfFirstYear - join) / msPerDay) + 1;
+        yearFullQuotaExact = 13 * (activeDays / daysInYear);
+      } else {
+        const endOfYear = new Date(y, 11, 31);
+        let fullYears = y - joinYear;
+        if (
+          endOfYear.getMonth() < join.getMonth() ||
+          (endOfYear.getMonth() === join.getMonth() && endOfYear.getDate() < join.getDate())
+        ) {
+          fullYears--;
+        }
+        yearFullQuotaExact = Math.min(21, 13 + Math.max(0, fullYears));
+      }
+
+      if (y < currentYear) {
+        const earnedInY = Math.round((yearFullQuotaExact + Number.EPSILON) * 100) / 100;
+        exactCumulativeEarned += earnedInY;
+
+        const takenInY = alTakenByYear[y] || 0;
+        const usedFromCurrentY = Math.max(0, takenInY - carryIn);
+        carryIn = Math.max(0, Math.round((earnedInY - usedFromCurrentY + Number.EPSILON) * 100) / 100);
+      } else {
+        thisYearFullQuotaExact = Math.round((yearFullQuotaExact + Number.EPSILON) * 100) / 100;
+        if (y === joinYear) {
+          const elapsedDays = Math.floor((today - join) / msPerDay) + 1;
+          thisYearAccruedExact = 13 * (elapsedDays / daysInYear);
+        } else {
+          const startOfYear = new Date(y, 0, 1);
+          const elapsedDays = Math.floor((today - startOfYear) / msPerDay) + 1;
+          thisYearAccruedExact = yearFullQuotaExact * (elapsedDays / daysInYear);
+        }
+        thisYearAccruedExact = Math.round((thisYearAccruedExact + Number.EPSILON) * 100) / 100;
+        exactCumulativeEarned += thisYearAccruedExact;
+      }
+    }
+
+    const alRemainingNow = carryIn + thisYearAccruedExact - alTakenThisYear;
+    const currentYearNum = currentYear - joinYear + 1;
+
+    return {
+      currentYear,
+      carryFromLastYear: carryIn,
+      thisYearAccrued: thisYearAccruedExact,
+      thisYearFullQuota: thisYearFullQuotaExact,
+      alRemainingNow,
+      alTakenThisYear,
+      slTakenThisYear,
+      cumulativeEarned: exactCumulativeEarned,
+      alCumulativeTaken,
+      slCumulativeTaken,
+      currentYearNum,
+      isMaxed: thisYearFullQuotaExact >= 21
+    };
+  }
+
+  function renderTimeline() {
+    displayYearEl.textContent = selectedYear;
+
+    const monthlyAL = Array(12).fill(0);
+    const monthlySL = Array(12).fill(0);
+    const dayMap = {};
+
+    state.logs.forEach(item => {
+      if (!item.date) return;
+      const parts = item.date.split('-');
+      const y = parseInt(parts[0], 10);
+      const m = parseInt(parts[1], 10) - 1;
+      const d = parseInt(parts[2], 10);
+      const days = parseFloat(item.days) || 0;
+
+      if (y === selectedYear && m >= 0 && m < 12) {
+        if (item.type === 'AL') monthlyAL[m] += days;
+        if (item.type === 'SL') monthlySL[m] += days;
+
+        const span = Math.max(1, Math.ceil(days));
+        for (let offset = 0; offset < span; offset++) {
+          const dt = new Date(y, m, d + offset);
+          if (dt.getFullYear() === selectedYear) {
+            const key = `${dt.getMonth()}-${dt.getDate()}`;
+            if (!dayMap[key]) dayMap[key] = new Set();
+            dayMap[key].add(item.type);
+          }
+        }
+      }
+    });
+
+    const maxMonthDays = Math.max(5, ...monthlyAL.map((v, i) => v + monthlySL[i]));
+    monthsGridEl.innerHTML = '';
+
+    for (let m = 0; m < 12; m++) {
+      const alVal = monthlyAL[m];
+      const slVal = monthlySL[m];
+      const totalVal = alVal + slVal;
+
+      const alPct = (alVal / maxMonthDays) * 100;
+      const slPct = (slVal / maxMonthDays) * 100;
+
+      const col = document.createElement('div');
+      col.className = 'month-col';
+      col.title = `${MONTH_NAMES[m]} ${selectedYear}: AL ${fmtNum(alVal)}d, SL ${fmtNum(slVal)}d`;
+
+      col.innerHTML = `
+        <div class="month-val">${totalVal > 0 ? fmtNum(totalVal) + 'd' : ''}</div>
+        <div class="bar-track">
+          <div class="bar-seg bar-al" style="height: ${alPct}%"></div>
+          <div class="bar-seg bar-sl" style="height: ${slPct}%"></div>
+        </div>
+        <div class="month-name">${MONTH_NAMES[m]}</div>
+      `;
+      monthsGridEl.appendChild(col);
+    }
+
+    calendarGridEl.innerHTML = '';
+    for (let m = 0; m < 12; m++) {
+      const mini = document.createElement('div');
+      mini.className = 'mini-month';
+
+      const firstDayWeekday = new Date(selectedYear, m, 1).getDay();
+      const daysInMonth = new Date(selectedYear, m + 1, 0).getDate();
+
+      let cellsHtml = '';
+      for (let empty = 0; empty < firstDayWeekday; empty++) {
+        cellsHtml += `<div class="day-cell"></div>`;
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const key = `${m}-${day}`;
+        const types = dayMap[key];
+        let cls = 'day-cell';
+        if (types) {
+          if (types.has('AL') && types.has('SL')) cls += ' has-both';
+          else if (types.has('AL')) cls += ' has-al';
+          else if (types.has('SL')) cls += ' has-sl';
+        }
+        cellsHtml += `<div class="${cls}">${day}</div>`;
+      }
+
+      mini.innerHTML = `
+        <div class="mini-month-title">${MONTH_NAMES[m]}</div>
+        <div class="mini-days">${cellsHtml}</div>
+      `;
+      calendarGridEl.appendChild(mini);
+    }
+  }
+
+  function render() {
+    const m = calculateLeaveMetrics(state.joinDate, state.logs);
+    const curYear = m.currentYear;
+
+    document.getElementById('currentYearBadge').textContent = curYear;
+    document.getElementById('alRemLabel').textContent = `AL Remaining (${curYear})`;
+    document.getElementById('alTakenLabel').textContent = `AL Taken (${curYear})`;
+    document.getElementById('slTakenLabel').textContent = `SL Taken (${curYear})`;
+
+    document.getElementById('alRemaining').textContent = state.joinDate ? fmtNum(m.alRemainingNow) : '-';
+    document.getElementById('alCarryOverInfo').textContent = state.joinDate
+      ? `Carry ${fmtNum(m.carryFromLastYear)}d + ${curYear} Accrued ${fmtNum(m.thisYearAccrued)}d/${fmtNum(m.thisYearFullQuota)}d`
+      : 'Set Join Date first';
+    document.getElementById('alCumulativeEarned').textContent = state.joinDate
+      ? `Since Join: ${fmtNum(m.cumulativeEarned)}d earned`
+      : 'Since Join: 0d earned';
+
+    document.getElementById('alTaken').textContent = fmtNum(m.alTakenThisYear);
+    document.getElementById('serviceYear').textContent = state.joinDate
+      ? `Cal. Year ${m.currentYearNum} (${fmtNum(m.thisYearFullQuota)}d/yr${m.isMaxed ? ' · Max' : ''})`
+      : 'Resets every Jan 1';
+    document.getElementById('alCumulativeTaken').textContent = `Since Join: ${fmtNum(m.alCumulativeTaken)}d taken`;
+
+    document.getElementById('slTaken').textContent = fmtNum(m.slTakenThisYear);
+    document.getElementById('slCumulativeTaken').textContent = `Since Join: ${fmtNum(m.slCumulativeTaken)}d taken`;
+
+    renderTimeline();
+
+    logList.innerHTML = '';
+    const totalItems = state.logs.length;
+
+    if (totalItems === 0) {
+      logList.innerHTML = '<li class="empty-state">No leave records yet... Add your first one above!</li>';
+      paginationBar.classList.add('hidden');
+      return;
+    }
+
+    const sortedLogs = [...state.logs].sort((a, b) => new Date(b.date) - new Date(a.date));
+
+    const totalPages = totalItems <= 5 ? 1 : 1 + Math.ceil((totalItems - 5) / 10);
+    if (currentPage > totalPages) currentPage = totalPages;
+    if (currentPage < 1) currentPage = 1;
+
+    let startIndex, endIndex;
+    if (currentPage === 1) {
+      startIndex = 0;
+      endIndex = Math.min(5, totalItems);
+    } else {
+      startIndex = 5 + (currentPage - 2) * 10;
+      endIndex = Math.min(startIndex + 10, totalItems);
+    }
+
+    const pageSlice = sortedLogs.slice(startIndex, endIndex);
+
+    pageSlice.forEach(item => {
+      const li = document.createElement('li');
+      li.className = 'log-item';
+      const badgeClass = item.type === 'AL' ? 'badge-al' : 'badge-sl';
+      const dt = new Date(item.date + 'T00:00:00');
+      const wdStr = !isNaN(dt) ? WEEKDAY_NAMES[dt.getDay()] : '';
+      const noteHtml = item.note ? `<span class="note-text">(${escapeHtml(item.note)})</span>` : '';
+
+      li.innerHTML = `
+        <div class="log-left">
+          <span class="badge ${badgeClass}">${item.type}</span>
+          <span>${item.date} <span class="weekday-tag">${wdStr}</span></span>
+          <strong>${fmtNum(parseFloat(item.days) || 0)}d</strong>
+          ${noteHtml}
+        </div>
+        <button type="button" class="btn-del" data-id="${item.id}" title="Delete">✕</button>
+      `;
+      logList.appendChild(li);
+    });
+
+    if (totalItems > 5) {
+      paginationBar.classList.remove('hidden');
+      pageSummary.textContent = `Showing ${startIndex + 1}–${endIndex} of ${totalItems}`;
+      pageIndicator.textContent = `Page ${currentPage} / ${totalPages}`;
+      prevPageBtn.disabled = currentPage === 1;
+      nextPageBtn.disabled = currentPage === totalPages;
+    } else {
+      paginationBar.classList.add('hidden');
+    }
+  }
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  setInterval(() => {
+    const nowYear = new Date().getFullYear();
+    if (nowYear !== activeRealYear) {
+      activeRealYear = nowYear;
+      selectedYear = nowYear;
+      render();
+    }
+  }, 60000);
+
+  joinDateInput.addEventListener('change', (e) => {
+    state.joinDate = e.target.value;
+    saveData();
+  });
+
+  leaveForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const dateVal = leaveDateInput.value;
+    if (dateVal && HK_HOLIDAYS[dateVal]) {
+      const proceed = confirm(`${dateVal} is a Hong Kong General Holiday (${HK_HOLIDAYS[dateVal]}). Are you sure you want to log leave on this date?`);
+      if (!proceed) return;
+    }
+    const newEntry = {
+      id: Date.now().toString(),
+      type: leaveTypeInput.value,
+      date: dateVal,
+      days: parseFloat(leaveDaysInput.value),
+      note: leaveNoteInput.value.trim()
+    };
+    state.logs.push(newEntry);
+    if (newEntry.date) {
+      selectedYear = parseInt(newEntry.date.split('-')[0], 10);
+    }
+    leaveNoteInput.value = '';
+    currentPage = 1;
+    saveData();
+  });
+
+  logList.addEventListener('click', (e) => {
+    if (e.target.classList.contains('btn-del')) {
+      const id = e.target.getAttribute('data-id');
+      state.logs = state.logs.filter(item => item.id !== id);
+      saveData();
+    }
+  });
+
+  prevPageBtn.addEventListener('click', () => {
+    if (currentPage > 1) {
+      currentPage--;
+      render();
+    }
+  });
+
+  nextPageBtn.addEventListener('click', () => {
+    currentPage++;
+    render();
+  });
+
+  document.getElementById('prevYear').addEventListener('click', () => {
+    selectedYear--;
+    renderTimeline();
+  });
+
+  document.getElementById('nextYear').addEventListener('click', () => {
+    selectedYear++;
+    renderTimeline();
+  });
+
+  btnBarView.addEventListener('click', () => {
+    visualMode = 'bars';
+    btnBarView.classList.add('active');
+    btnCalView.classList.remove('active');
+    monthsGridEl.classList.remove('hidden');
+    calendarGridEl.classList.add('hidden');
+  });
+
+  btnCalView.addEventListener('click', () => {
+    visualMode = 'calendar';
+    btnCalView.classList.add('active');
+    btnBarView.classList.remove('active');
+    calendarGridEl.classList.remove('hidden');
+    monthsGridEl.classList.add('hidden');
+  });
+
+  copyBtn.addEventListener('click', () => {
+    const sorted = [...state.logs].sort((a, b) => new Date(a.date) - new Date(b.date));
+    const summary = sorted
+      .map(l => `${l.date} | ${l.type} | ${fmtNum(parseFloat(l.days) || 0)}d ${l.note ? '- ' + l.note : ''}`)
+      .join('\n');
+    const text = `Join Date: ${state.joinDate || 'N/A'}\n---\n${summary || 'No records'}`;
+    navigator.clipboard.writeText(text).then(() => {
+      const orig = copyBtn.textContent;
+      copyBtn.textContent = 'Copied!';
+      setTimeout(() => copyBtn.textContent = orig, 1500);
+    });
+  });
+
+  exportBtn.addEventListener('click', () => {
+    const sorted = [...state.logs].sort((a, b) => new Date(a.date) - new Date(b.date));
+    const m = calculateLeaveMetrics(state.joinDate, state.logs);
+    const lines = [
+      `# Leave Tracker Backup (Exported: ${new Date().toISOString().slice(0, 10)})`,
+      `# Join Date: ${state.joinDate || 'N/A'}`,
+      `# Summary (${m.currentYear}): AL Remaining = ${fmtNum(m.alRemainingNow)}d | Carry-over = ${fmtNum(m.carryFromLastYear)}d | ${m.currentYear} Accrued = ${fmtNum(m.thisYearAccrued)}d/${fmtNum(m.thisYearFullQuota)}d | Since Join Earned = ${fmtNum(m.cumulativeEarned)}d`,
+      `Date,Type,Days,Note`
+    ];
+    sorted.forEach(l => {
+      const safeNote = (l.note || '').replace(/"/g, '""');
+      lines.push(`${l.date},${l.type},${fmtNum(parseFloat(l.days) || 0)},"${safeNote}"`);
+    });
+
+    const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `leave-backup-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+
+    const orig = exportBtn.textContent;
+    exportBtn.textContent = 'Exported!';
+    setTimeout(() => exportBtn.textContent = orig, 1500);
+  });
+
+  // Import CSV backup file to restore data across devices/browsers
+  importBtn.addEventListener('click', () => {
+    importFileInput.click();
+  });
+
+  importFileInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (evt) => {
+      try {
+        const text = evt.target.result.replace(/^\uFEFF/, '');
+        const lines = text.split(/\r?\n/);
+        let parsedJoinDate = state.joinDate;
+        const parsedLogs = [];
+
+        lines.forEach((line, i) => {
+          const trimmed = line.trim();
+          if (!trimmed) return;
+          if (trimmed.startsWith('# Join Date:')) {
+            const jd = trimmed.replace('# Join Date:', '').trim();
+            if (/^\d{4}-\d{2}-\d{2}$/.test(jd)) parsedJoinDate = jd;
+            return;
+          }
+          if (trimmed.startsWith('#') || trimmed.startsWith('Date,Type,Days')) return;
+
+          // Parse CSV row: Date,Type,Days,"Note"
+          const match = trimmed.match(/^(\d{4}-\d{2}-\d{2}),(AL|SL),([0-9.]+),(.*)$/);
+          if (match) {
+            let note = match[4].trim();
+            if (note.startsWith('"') && note.endsWith('"')) {
+              note = note.slice(1, -1).replace(/""/g, '"');
+            }
+            parsedLogs.push({
+              id: `imp_${Date.now()}_${i}`,
+              date: match[1],
+              type: match[2],
+              days: parseFloat(match[3]),
+              note
+            });
+          }
+        });
+
+        if (parsedLogs.length > 0) {
+          state.joinDate = parsedJoinDate;
+          if (state.joinDate) joinDateInput.value = state.joinDate;
+          state.logs = parsedLogs;
+          currentPage = 1;
+          saveData();
+          const orig = importBtn.textContent;
+          importBtn.textContent = 'Restored!';
+          setTimeout(() => importBtn.textContent = orig, 1500);
+        } else {
+          alert('No valid leave records found in the CSV file.');
+        }
+      } catch (err) {
+        alert('Failed to read backup file.');
+      }
+      importFileInput.value = '';
+    };
+    reader.readAsText(file, 'utf-8');
+  });
+
+  loadData();
+</script>
+</body>
+</html>
+<!-- === Notion 嵌入优化补丁 V2 开始 === -->
+<style>
+  html, body {
+    margin: 0 auto !important;
+    padding: 0 !important;
+    width: 100% !important;
+    min-height: 100vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;      /* 强制水平居中，解决偏左问题 */
+    justify-content: flex-start !important;
+    overflow-x: auto !important;         /* 允许在需要时横向微调 */
+    box-sizing: border-box !important;
+  }
+
+  /* 让内容主容器居中并铺满可用空间 */
+  body > div, main, .container, #app {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+</style>
+
+<script>
+  (function() {
+    // 1. 调小基准宽度（从 1050 改为 720），让画面和字体大幅变大、变清晰！
+    // 如果觉得还是有点小，可以改成 650；觉得稍微有点大，可以改成 800
+    const BASE_WIDTH = 720;
+
+    function fitToNotion() {
+      const vw = document.documentElement.clientWidth || window.innerWidth;
+      if (vw < BASE_WIDTH) {
+        const scale = vw / BASE_WIDTH;
+        document.body.style.zoom = scale;
+      } else {
+        document.body.style.zoom = 1;
+      }
+    }
+
+    // 2. 允许用户通过 Ctrl/Cmd + 鼠标滚轮 或 双指捏合 自由放大缩小
+    const meta = document.querySelector('meta[name="viewport"]');
+    if (meta) {
+      meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes');
+    }
+
+    window.addEventListener('resize', fitToNotion);
+    window.addEventListener('DOMContentLoaded', fitToNotion);
+    fitToNotion();
+  })();
+</script>
+<!-- === Notion 嵌入优化补丁 V2 结束 === -->
