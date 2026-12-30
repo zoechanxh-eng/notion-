@@ -25,7 +25,7 @@ font-display: swap;
 --font-title: 'ZuiShanLiang', '最闪亮的星', 'Long Cang', 'Ma Shan Zheng', 'Caveat', cursive;
 }
 
-- {
+* {
 box-sizing: border-box;
 -webkit-tap-highlight-color: transparent;
 font-family: var(--font-hand) !important;
@@ -932,277 +932,275 @@ transition: all 0.3s cubic-bezier(.34,1.56,.64,1);
 <main class="slider-viewport">
 <div class="slider-track" id="sliderTrack">
 
-```
 <!-- ================= 首屏：留言信箱 ================= -->
 <section class="slide-pane" id="mailboxPane">
-  <div class="mailbox-scene">
-    <div class="mailbox-anchor">
-      <div class="mailbox-stage" onclick="openLetterModal()" title="點擊寫信">
-        <div class="mailbox-halo"></div>
-        <svg class="mailbox-svg" viewBox="0 0 380 430">
-          <defs>
-            <linearGradient id="mailRed" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#e55542"/>
-              <stop offset="52%" stop-color="#c63525"/>
-              <stop offset="100%" stop-color="#842015"/>
-            </linearGradient>
-            <linearGradient id="lanternBlue" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#6f8cff"/>
-              <stop offset="100%" stop-color="#2c3d99"/>
-            </linearGradient>
-          </defs>
+<div class="mailbox-scene">
+<div class="mailbox-anchor">
+<div class="mailbox-stage" onclick="openLetterModal()" title="點擊寫信">
+<div class="mailbox-halo"></div>
+<svg class="mailbox-svg" viewBox="0 0 380 430">
+<defs>
+<linearGradient id="mailRed" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#e55542"/>
+<stop offset="52%" stop-color="#c63525"/>
+<stop offset="100%" stop-color="#842015"/>
+</linearGradient>
+<linearGradient id="lanternBlue" x1="0%" y1="0%" x2="0%" y2="100%">
+<stop offset="0%" stop-color="#6f8cff"/>
+<stop offset="100%" stop-color="#2c3d99"/>
+</linearGradient>
+</defs>
 
-          <ellipse cx="190" cy="394" rx="112" ry="20" fill="#183e2b" opacity="0.9"/>
-          <ellipse cx="172" cy="392" rx="42" ry="14" fill="#64758c"/>
-          <ellipse cx="216" cy="395" rx="30" ry="12" fill="#4e5e75"/>
+<ellipse cx="190" cy="394" rx="112" ry="20" fill="#183e2b" opacity="0.9"/>
+<ellipse cx="172" cy="392" rx="42" ry="14" fill="#64758c"/>
+<ellipse cx="216" cy="395" rx="30" ry="12" fill="#4e5e75"/>
 
-          <g transform="translate(122,342)">
-            <rect x="14" y="24" width="12" height="26" rx="5" fill="#fff3df"/>
-            <ellipse cx="20" cy="24" rx="24" ry="14" fill="#d93829"/>
-            <circle cx="10" cy="22" r="3.5" fill="#fff"/>
-            <circle cx="25" cy="18" r="4" fill="#fff"/>
-            <circle cx="31" cy="27" r="3" fill="#fff"/>
-          </g>
-          <g transform="translate(226,350)">
-            <rect x="11" y="21" width="10" height="21" rx="4.5" fill="#fff3df"/>
-            <ellipse cx="16" cy="21" rx="20" ry="12" fill="#d93829"/>
-            <circle cx="8" cy="19" r="3" fill="#fff"/>
-            <circle cx="21" cy="18" r="3.5" fill="#fff"/>
-          </g>
+<g transform="translate(122,342)">
+<rect x="14" y="24" width="12" height="26" rx="5" fill="#fff3df"/>
+<ellipse cx="20" cy="24" rx="24" ry="14" fill="#d93829"/>
+<circle cx="10" cy="22" r="3.5" fill="#fff"/>
+<circle cx="25" cy="18" r="4" fill="#fff"/>
+<circle cx="31" cy="27" r="3" fill="#fff"/>
+</g>
+<g transform="translate(226,350)">
+<rect x="11" y="21" width="10" height="21" rx="4.5" fill="#fff3df"/>
+<ellipse cx="16" cy="21" rx="20" ry="12" fill="#d93829"/>
+<circle cx="8" cy="19" r="3" fill="#fff"/>
+<circle cx="21" cy="18" r="3.5" fill="#fff"/>
+</g>
 
-          <rect x="178" y="142" width="24" height="246" rx="7" fill="#6b4226" stroke="#43250f" stroke-width="3.5"/>
-          <path d="M190,382 C154,346 216,306 184,264 C152,222 218,192 184,158" stroke="#4eb34c" stroke-width="6.5" fill="none" stroke-linecap="round"/>
-          <ellipse cx="160" cy="340" rx="15" ry="8.5" transform="rotate(-30 160 340)" fill="#64cf5b"/>
-          <ellipse cx="218" cy="310" rx="15" ry="8.5" transform="rotate(28 218 310)" fill="#4eb548"/>
-          <ellipse cx="158" cy="266" rx="15" ry="8.5" transform="rotate(-25 158 266)" fill="#64cf5b"/>
-          <ellipse cx="216" cy="230" rx="15" ry="8.5" transform="rotate(25 216 230)" fill="#4eb548"/>
-          <ellipse cx="160" cy="184" rx="15" ry="8.5" transform="rotate(-28 160 184)" fill="#64cf5b"/>
-          <ellipse cx="216" cy="154" rx="16" ry="9" transform="rotate(22 216 154)" fill="#64cf5b"/>
+<rect x="178" y="142" width="24" height="246" rx="7" fill="#6b4226" stroke="#43250f" stroke-width="3.5"/>
+<path d="M190,382 C154,346 216,306 184,264 C152,222 218,192 184,158" stroke="#4eb34c" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+<ellipse cx="160" cy="340" rx="15" ry="8.5" transform="rotate(-30 160 340)" fill="#64cf5b"/>
+<ellipse cx="218" cy="310" rx="15" ry="8.5" transform="rotate(28 218 310)" fill="#4eb548"/>
+<ellipse cx="158" cy="266" rx="15" ry="8.5" transform="rotate(-25 158 266)" fill="#64cf5b"/>
+<ellipse cx="216" cy="230" rx="15" ry="8.5" transform="rotate(25 216 230)" fill="#4eb548"/>
+<ellipse cx="160" cy="184" rx="15" ry="8.5" transform="rotate(-28 160 184)" fill="#64cf5b"/>
+<ellipse cx="216" cy="154" rx="16" ry="9" transform="rotate(22 216 154)" fill="#64cf5b"/>
 
-          <line x1="222" y1="190" x2="222" y2="218" stroke="#ffd166" stroke-width="3.5"/>
-          <rect x="208" y="218" width="28" height="38" rx="6" fill="url(#lanternBlue)" stroke="#ffe39e" stroke-width="2.5"/>
-          <line x1="216" y1="218" x2="216" y2="256" stroke="#ffe39e" stroke-width="1.8"/>
-          <line x1="228" y1="218" x2="228" y2="256" stroke="#ffe39e" stroke-width="1.8"/>
+<line x1="222" y1="190" x2="222" y2="218" stroke="#ffd166" stroke-width="3.5"/>
+<rect x="208" y="218" width="28" height="38" rx="6" fill="url(#lanternBlue)" stroke="#ffe39e" stroke-width="2.5"/>
+<line x1="216" y1="218" x2="216" y2="256" stroke="#ffe39e" stroke-width="1.8"/>
+<line x1="228" y1="218" x2="228" y2="256" stroke="#ffe39e" stroke-width="1.8"/>
 
-          <path d="M108,172 L108,108 C108,64 156,48 198,48 C238,48 278,74 278,118 L278,172 C278,181 270,187 260,187 L126,187 C116,187 108,181 108,172 Z" fill="url(#mailRed)" stroke="#ffe39e" stroke-width="3.5"/>
-          <path d="M136,116 L250,116 L250,184 L136,184 Z" fill="#59130b" opacity="0.72"/>
+<path d="M108,172 L108,108 C108,64 156,48 198,48 C238,48 278,74 278,118 L278,172 C278,181 270,187 260,187 L126,187 C116,187 108,181 108,172 Z" fill="url(#mailRed)" stroke="#ffe39e" stroke-width="3.5"/>
+<path d="M136,116 L250,116 L250,184 L136,184 Z" fill="#59130b" opacity="0.72"/>
 
-          <g transform="translate(156,98) rotate(-6)">
-            <rect x="0" y="0" width="74" height="54" rx="5" fill="#fff8e8" stroke="#d4a359" stroke-width="2"/>
-            <path d="M0,0 L37,28 L74,0" fill="none" stroke="#d4a359" stroke-width="2"/>
-            <polygon points="37,32 30,24 34,19 37,23 40,19 44,24" fill="#d93829"/>
-          </g>
+<g transform="translate(156,98) rotate(-6)">
+<rect x="0" y="0" width="74" height="54" rx="5" fill="#fff8e8" stroke="#d4a359" stroke-width="2"/>
+<path d="M0,0 L37,28 L74,0" fill="none" stroke="#d4a359" stroke-width="2"/>
+<polygon points="37,32 30,24 34,19 37,23 40,19 44,24" fill="#d93829"/>
+</g>
 
-          <path d="M132,96 A18,18 0 1,0 150,122 A14,14 0 1,1 132,96 Z" fill="#ffd166"/>
-          <ellipse cx="128" cy="72" rx="12" ry="6" transform="rotate(-30 128 72)" fill="#64cf5b"/>
-          <ellipse cx="242" cy="64" rx="12" ry="6" transform="rotate(25 242 64)" fill="#64cf5b"/>
-        </svg>
-      </div>
+<path d="M132,96 A18,18 0 1,0 150,122 A14,14 0 1,1 132,96 Z" fill="#ffd166"/>
+<ellipse cx="128" cy="72" rx="12" ry="6" transform="rotate(-30 128 72)" fill="#64cf5b"/>
+<ellipse cx="242" cy="64" rx="12" ry="6" transform="rotate(25 242 64)" fill="#64cf5b"/>
+</svg>
+</div>
 
-      <div class="mailbox-bottom-tip" data-i18n="mailboxTip">點擊信箱，給2027年的朋友寫一封信吧</div>
+<div class="mailbox-bottom-tip" data-i18n="mailboxTip">點擊信箱，給2027年的朋友寫一封信吧</div>
 
-      <svg class="star-girl-below" viewBox="0 0 180 220">
-        <defs>
-          <radialGradient id="girlStarGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#fff7b2" stop-opacity="1"/>
-            <stop offset="45%" stop-color="#ffd84d" stop-opacity="0.65"/>
-            <stop offset="100%" stop-color="#ffd84d" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <circle cx="108" cy="28" r="30" fill="url(#girlStarGlow)"/>
-        <polygon points="108,10 113,21 125,22 116,30 119,42 108,35 97,42 100,30 91,22 103,21" fill="#ffe761"/>
-        <polygon points="48,64 50,69 55,71 50,73 48,78 46,73 41,71 46,69" fill="#5da9ff"/>
-        <polygon points="142,74 144,78 148,80 144,82 142,86 140,82 136,80 140,78" fill="#ff9f68"/>
-        <polygon points="42,124 44,128 48,130 44,132 42,136 40,132 36,130 40,128" fill="#ffd166"/>
-        <polygon points="148,118 150,122 154,124 150,126 148,130 146,126 142,124 146,122" fill="#63d6c8"/>
-        <path d="M94,58 L104,34 L109,35 L101,60 Z" fill="#f6e5c9"/>
-        <path d="M86,64 L108,62 L122,126 L72,128 Z" fill="#3a7fc2"/>
-        <path d="M78,95 L92,126 M96,82 L103,126 M112,92 L110,124" stroke="#234d80" stroke-width="3" stroke-linecap="round"/>
-        <rect x="86" y="126" width="8" height="34" rx="3" fill="#f6e5c9"/>
-        <rect x="100" y="126" width="8" height="34" rx="3" fill="#f6e5c9"/>
-        <path d="M84,156 L95,156 L95,186 L82,186 C80,174 82,164 84,156 Z" fill="#c94028"/>
-        <path d="M99,156 L110,156 L112,186 L99,186 Z" fill="#c94028"/>
-        <circle cx="97" cy="56" r="12" fill="#f6e5c9"/>
-        <path d="M74,58 Q78,38 96,42 Q114,38 118,58 Q124,68 114,74 Q102,64 94,74 Q80,68 74,58 Z" fill="#f5de8a"/>
-      </svg>
-    </div>
-  </div>
+<svg class="star-girl-below" viewBox="0 0 180 220">
+<defs>
+<radialGradient id="girlStarGlow" cx="50%" cy="50%" r="50%">
+<stop offset="0%" stop-color="#fff7b2" stop-opacity="1"/>
+<stop offset="45%" stop-color="#ffd84d" stop-opacity="0.65"/>
+<stop offset="100%" stop-color="#ffd84d" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<circle cx="108" cy="28" r="30" fill="url(#girlStarGlow)"/>
+<polygon points="108,10 113,21 125,22 116,30 119,42 108,35 97,42 100,30 91,22 103,21" fill="#ffe761"/>
+<polygon points="48,64 50,69 55,71 50,73 48,78 46,73 41,71 46,69" fill="#5da9ff"/>
+<polygon points="142,74 144,78 148,80 144,82 142,86 140,82 136,80 140,78" fill="#ff9f68"/>
+<polygon points="42,124 44,128 48,130 44,132 42,136 40,132 36,130 40,128" fill="#ffd166"/>
+<polygon points="148,118 150,122 154,124 150,126 148,130 146,126 142,124 146,122" fill="#63d6c8"/>
+<path d="M94,58 L104,34 L109,35 L101,60 Z" fill="#f6e5c9"/>
+<path d="M86,64 L108,62 L122,126 L72,128 Z" fill="#3a7fc2"/>
+<path d="M78,95 L92,126 M96,82 L103,126 M112,92 L110,124" stroke="#234d80" stroke-width="3" stroke-linecap="round"/>
+<rect x="86" y="126" width="8" height="34" rx="3" fill="#f6e5c9"/>
+<rect x="100" y="126" width="8" height="34" rx="3" fill="#f6e5c9"/>
+<path d="M84,156 L95,156 L95,186 L82,186 C80,174 82,164 84,156 Z" fill="#c94028"/>
+<path d="M99,156 L110,156 L112,186 L99,186 Z" fill="#c94028"/>
+<circle cx="97" cy="56" r="12" fill="#f6e5c9"/>
+<path d="M74,58 Q78,38 96,42 Q114,38 118,58 Q124,68 114,74 Q102,64 94,74 Q80,68 74,58 Z" fill="#f5de8a"/>
+</svg>
+</div>
+</div>
 </section>
 
 <!-- ================= 第二屏：留言树 ================= -->
 <section class="slide-pane" id="treePane">
-  <div class="tree-scene">
-    <div class="tree-stage">
-      <svg class="tree-svg" viewBox="0 0 760 960" preserveAspectRatio="xMidYMax meet">
-        <defs>
-          <linearGradient id="treeGreenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#58aa72"/>
-            <stop offset="55%" stop-color="#3f8f5c"/>
-            <stop offset="100%" stop-color="#2e7349"/>
-          </linearGradient>
-        </defs>
+<div class="tree-scene">
+<div class="tree-stage">
+<svg class="tree-svg" viewBox="0 0 760 960" preserveAspectRatio="xMidYMax meet">
+<defs>
+<linearGradient id="treeGreenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+<stop offset="0%" stop-color="#58aa72"/>
+<stop offset="55%" stop-color="#3f8f5c"/>
+<stop offset="100%" stop-color="#2e7349"/>
+</linearGradient>
+</defs>
 
-        <g stroke="#1f1f1f" stroke-width="3.2" stroke-linejoin="round">
-          <path d="M366,676 L394,676 L390,782 L370,782 Z" fill="#fffdf7"/>
-          <line x1="376" y1="696" x2="376" y2="766" stroke-width="2.2"/>
-          <line x1="386" y1="704" x2="386" y2="760" stroke-width="2.2"/>
+<g stroke="#1f1f1f" stroke-width="3.2" stroke-linejoin="round">
+<path d="M366,676 L394,676 L390,782 L370,782 Z" fill="#fffdf7"/>
+<line x1="376" y1="696" x2="376" y2="766" stroke-width="2.2"/>
+<line x1="386" y1="704" x2="386" y2="760" stroke-width="2.2"/>
 
-          <path d="M322,782 L438,782 L420,902 C418,912 342,912 340,902 Z" fill="#fffdf7"/>
-          <path d="M326,802 L434,802 L431,822 L329,822 Z" fill="#dc4234"/>
-          <path d="M332,842 L428,842 L425,862 L335,862 Z" fill="#dc4234"/>
-          <path d="M338,878 L422,878 L419,896 L341,896 Z" fill="#dc4234"/>
-        </g>
+<path d="M322,782 L438,782 L420,902 C418,912 342,912 340,902 Z" fill="#fffdf7"/>
+<path d="M326,802 L434,802 L431,822 L329,822 Z" fill="#dc4234"/>
+<path d="M332,842 L428,842 L425,862 L335,862 Z" fill="#dc4234"/>
+<path d="M338,878 L422,878 L419,896 L341,896 Z" fill="#dc4234"/>
+</g>
 
-        <path d="M380,188 C368,224 352,244 298,250 C328,264 320,274 284,282 C324,294 320,310 292,322 L468,322 C440,310 436,294 476,282 C440,274 432,264 462,250 C408,244 392,224 380,188 Z"
-              fill="url(#treeGreenGrad)" stroke="#1d1d1d" stroke-width="3.6" stroke-linejoin="round"/>
-        <path d="M380,280 C356,314 326,330 246,334 C282,354 270,368 226,380 C276,396 270,414 236,432 L524,432 C490,414 484,396 534,380 C490,368 478,354 514,334 C434,330 404,314 380,280 Z"
-              fill="url(#treeGreenGrad)" stroke="#1d1d1d" stroke-width="3.6" stroke-linejoin="round"/>
-        <path d="M380,400 C350,436 310,454 208,458 C252,480 240,498 188,514 C248,532 240,552 202,574 L558,574 C520,552 512,532 572,514 C520,498 508,480 552,458 C450,454 410,436 380,400 Z"
-              fill="url(#treeGreenGrad)" stroke="#1d1d1d" stroke-width="3.6" stroke-linejoin="round"/>
-        <path d="M380,540 C346,578 300,596 184,602 C232,628 218,648 162,668 C228,688 220,710 178,734 L582,734 C540,710 532,688 598,668 C542,648 528,628 576,602 C460,596 414,578 380,540 Z"
-              fill="url(#treeGreenGrad)" stroke="#1d1d1d" stroke-width="3.6" stroke-linejoin="round"/>
+<path d="M380,188 C368,224 352,244 298,250 C328,264 320,274 284,282 C324,294 320,310 292,322 L468,322 C440,310 436,294 476,282 C440,274 432,264 462,250 C408,244 392,224 380,188 Z"
+fill="url(#treeGreenGrad)" stroke="#1d1d1d" stroke-width="3.6" stroke-linejoin="round"/>
+<path d="M380,280 C356,314 326,330 246,334 C282,354 270,368 226,380 C276,396 270,414 236,432 L524,432 C490,414 484,396 534,380 C490,368 478,354 514,334 C434,330 404,314 380,280 Z"
+fill="url(#treeGreenGrad)" stroke="#1d1d1d" stroke-width="3.6" stroke-linejoin="round"/>
+<path d="M380,400 C350,436 310,454 208,458 C252,480 240,498 188,514 C248,532 240,552 202,574 L558,574 C520,552 512,532 572,514 C520,498 508,480 552,458 C450,454 410,436 380,400 Z"
+fill="url(#treeGreenGrad)" stroke="#1d1d1d" stroke-width="3.6" stroke-linejoin="round"/>
+<path d="M380,540 C346,578 300,596 184,602 C232,628 218,648 162,668 C228,688 220,710 178,734 L582,734 C540,710 532,688 598,668 C542,648 528,628 576,602 C460,596 414,578 380,540 Z"
+fill="url(#treeGreenGrad)" stroke="#1d1d1d" stroke-width="3.6" stroke-linejoin="round"/>
 
-        <g fill="#fffdf7" stroke="none" opacity="0.92">
-          <circle cx="368" cy="256" r="3.5"/><circle cx="356" cy="292" r="3"/><circle cx="394" cy="286" r="3.2"/>
-          <circle cx="308" cy="364" r="4"/><circle cx="288" cy="392" r="3.5"/><circle cx="344" cy="352" r="3.2"/>
-          <circle cx="432" cy="366" r="3.8"/><circle cx="468" cy="384" r="3.2"/>
-          <circle cx="272" cy="478" r="4"/><circle cx="252" cy="534" r="3.5"/><circle cx="324" cy="492" r="3.2"/>
-          <circle cx="492" cy="486" r="4"/><circle cx="512" cy="536" r="3.5"/>
-          <circle cx="244" cy="626" r="4"/><circle cx="228" cy="686" r="3.8"/><circle cx="306" cy="634" r="3.2"/>
-          <circle cx="518" cy="632" r="4"/><circle cx="534" cy="692" r="3.8"/>
-          <circle cx="348" cy="716" r="3.5"/><circle cx="410" cy="720" r="3.5"/>
-          <line x1="292" y1="342" x2="286" y2="354" stroke="#fffdf7" stroke-width="3.5" stroke-linecap="round"/>
-          <line x1="454" y1="344" x2="460" y2="356" stroke="#fffdf7" stroke-width="3.5" stroke-linecap="round"/>
-          <line x1="268" y1="462" x2="262" y2="476" stroke="#fffdf7" stroke-width="3.8" stroke-linecap="round"/>
-          <line x1="488" y1="460" x2="494" y2="474" stroke="#fffdf7" stroke-width="3.8" stroke-linecap="round"/>
-          <line x1="232" y1="604" x2="226" y2="618" stroke="#fffdf7" stroke-width="3.8" stroke-linecap="round"/>
-          <line x1="526" y1="606" x2="532" y2="620" stroke="#fffdf7" stroke-width="3.8" stroke-linecap="round"/>
-        </g>
+<g fill="#fffdf7" stroke="none" opacity="0.92">
+<circle cx="368" cy="256" r="3.5"/><circle cx="356" cy="292" r="3"/><circle cx="394" cy="286" r="3.2"/>
+<circle cx="308" cy="364" r="4"/><circle cx="288" cy="392" r="3.5"/><circle cx="344" cy="352" r="3.2"/>
+<circle cx="432" cy="366" r="3.8"/><circle cx="468" cy="384" r="3.2"/>
+<circle cx="272" cy="478" r="4"/><circle cx="252" cy="534" r="3.5"/><circle cx="324" cy="492" r="3.2"/>
+<circle cx="492" cy="486" r="4"/><circle cx="512" cy="536" r="3.5"/>
+<circle cx="244" cy="626" r="4"/><circle cx="228" cy="686" r="3.8"/><circle cx="306" cy="634" r="3.2"/>
+<circle cx="518" cy="632" r="4"/><circle cx="534" cy="692" r="3.8"/>
+<circle cx="348" cy="716" r="3.5"/><circle cx="410" cy="720" r="3.5"/>
+<line x1="292" y1="342" x2="286" y2="354" stroke="#fffdf7" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="454" y1="344" x2="460" y2="356" stroke="#fffdf7" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="268" y1="462" x2="262" y2="476" stroke="#fffdf7" stroke-width="3.8" stroke-linecap="round"/>
+<line x1="488" y1="460" x2="494" y2="474" stroke="#fffdf7" stroke-width="3.8" stroke-linecap="round"/>
+<line x1="232" y1="604" x2="226" y2="618" stroke="#fffdf7" stroke-width="3.8" stroke-linecap="round"/>
+<line x1="526" y1="606" x2="532" y2="620" stroke="#fffdf7" stroke-width="3.8" stroke-linecap="round"/>
+</g>
 
-        <g stroke="#1f1f1f" stroke-width="3" stroke-linejoin="round">
-          <g class="top-star-sway">
-            <polygon points="380,88 394,122 432,126 403,150 411,188 380,168 349,188 357,150 328,126 366,122"
-                     fill="#ffd23f" stroke-width="3.5"/>
-            <polygon points="366,186 394,186 402,212 358,212" fill="#ffd23f" stroke-width="3.2"/>
-          </g>
-          <g stroke-width="3.2" stroke-linecap="round">
-            <line x1="380" y1="64" x2="380" y2="76"/>
-            <line x1="332" y1="84" x2="344" y2="94"/>
-            <line x1="428" y1="84" x2="416" y2="94"/>
-            <line x1="312" y1="124" x2="324" y2="130"/>
-            <line x1="448" y1="124" x2="436" y2="130"/>
-          </g>
+<g stroke="#1f1f1f" stroke-width="3" stroke-linejoin="round">
+<g class="top-star-sway">
+<polygon points="380,88 394,122 432,126 403,150 411,188 380,168 349,188 357,150 328,126 366,122"
+fill="#ffd23f" stroke-width="3.5"/>
+<polygon points="366,186 394,186 402,212 358,212" fill="#ffd23f" stroke-width="3.2"/>
+</g>
+<g stroke-width="3.2" stroke-linecap="round">
+<line x1="380" y1="64" x2="380" y2="76"/>
+<line x1="332" y1="84" x2="344" y2="94"/>
+<line x1="428" y1="84" x2="416" y2="94"/>
+<line x1="312" y1="124" x2="324" y2="130"/>
+<line x1="448" y1="124" x2="436" y2="130"/>
+</g>
 
-          <line x1="328" y1="248" x2="328" y2="268"/>
-          <circle cx="328" cy="286" r="19" fill="#fffdf7"/>
-          <path d="M310,280 Q328,274 346,280 M309,290 Q328,296 347,290" fill="none" stroke="#d9483b" stroke-width="5"/>
+<line x1="328" y1="248" x2="328" y2="268"/>
+<circle cx="328" cy="286" r="19" fill="#fffdf7"/>
+<path d="M310,280 Q328,274 346,280 M309,290 Q328,296 347,290" fill="none" stroke="#d9483b" stroke-width="5"/>
 
-          <line x1="418" y1="286" x2="418" y2="304"/>
-          <circle cx="418" cy="324" r="20" fill="#fffdf7"/>
-          <circle cx="410" cy="318" r="4" fill="#d9483b" stroke="none"/>
-          <circle cx="426" cy="322" r="4.5" fill="#4c7db8" stroke="none"/>
-          <circle cx="416" cy="334" r="3.8" fill="#f5cb42" stroke="none"/>
+<line x1="418" y1="286" x2="418" y2="304"/>
+<circle cx="418" cy="324" r="20" fill="#fffdf7"/>
+<circle cx="410" cy="318" r="4" fill="#d9483b" stroke="none"/>
+<circle cx="426" cy="322" r="4.5" fill="#4c7db8" stroke="none"/>
+<circle cx="416" cy="334" r="3.8" fill="#f5cb42" stroke="none"/>
 
-          <line x1="472" y1="296" x2="472" y2="314"/>
-          <circle cx="472" cy="332" r="18" fill="#d9483b"/>
-          <polygon points="472,322 476,330 484,331 478,337 479,345 472,341 465,345 466,337 460,331 468,330" fill="#fffdf7" stroke-width="2"/>
+<line x1="472" y1="296" x2="472" y2="314"/>
+<circle cx="472" cy="332" r="18" fill="#d9483b"/>
+<polygon points="472,322 476,330 484,331 478,337 479,345 472,341 465,345 466,337 460,331 468,330" fill="#fffdf7" stroke-width="2"/>
 
-          <line x1="328" y1="348" x2="328" y2="372"/>
-          <ellipse cx="328" cy="396" rx="18" ry="25" fill="#fffdf7"/>
-          <path d="M312,386 L344,378 M310,398 L346,388 M314,410 L342,402" stroke="#d99a26" stroke-width="6"/>
-          <path d="M316,378 L342,398" stroke="#4878b8" stroke-width="5"/>
+<line x1="328" y1="348" x2="328" y2="372"/>
+<ellipse cx="328" cy="396" rx="18" ry="25" fill="#fffdf7"/>
+<path d="M312,386 L344,378 M310,398 L346,388 M314,410 L342,402" stroke="#d99a26" stroke-width="6"/>
+<path d="M316,378 L342,398" stroke="#4878b8" stroke-width="5"/>
 
-          <line x1="404" y1="356" x2="404" y2="378"/>
-          <path d="M404,378 C422,382 426,412 404,420 C382,412 386,382 404,378 Z" fill="#5c8ec4"/>
-          <circle cx="397" cy="400" r="2.4" fill="#1f1f1f" stroke="none"/>
-          <circle cx="411" cy="400" r="2.4" fill="#1f1f1f" stroke="none"/>
-          <path d="M399,406 Q404,411 409,406" fill="none" stroke-width="2.2"/>
+<line x1="404" y1="356" x2="404" y2="378"/>
+<path d="M404,378 C422,382 426,412 404,420 C382,412 386,382 404,378 Z" fill="#5c8ec4"/>
+<circle cx="397" cy="400" r="2.4" fill="#1f1f1f" stroke="none"/>
+<circle cx="411" cy="400" r="2.4" fill="#1f1f1f" stroke="none"/>
+<path d="M399,406 Q404,411 409,406" fill="none" stroke-width="2.2"/>
 
-          <rect x="354" y="336" width="26" height="24" rx="3" fill="#dc4234"/>
-          <path d="M367,336 L367,360 M354,348 L380,348" stroke="#f5cb42" stroke-width="3"/>
+<rect x="354" y="336" width="26" height="24" rx="3" fill="#dc4234"/>
+<path d="M367,336 L367,360 M354,348 L380,348" stroke="#f5cb42" stroke-width="3"/>
 
-          <line x1="446" y1="398" x2="446" y2="422"/>
-          <circle cx="446" cy="446" r="22" fill="#fffdf7"/>
-          <circle cx="446" cy="446" r="7" fill="#dc4234" stroke="none"/>
-          <circle cx="446" cy="432" r="6" fill="#5c8ec4"/>
-          <circle cx="446" cy="460" r="6" fill="#5c8ec4"/>
-          <circle cx="432" cy="446" r="6" fill="#5c8ec4"/>
-          <circle cx="460" cy="446" r="6" fill="#5c8ec4"/>
+<line x1="446" y1="398" x2="446" y2="422"/>
+<circle cx="446" cy="446" r="22" fill="#fffdf7"/>
+<circle cx="446" cy="446" r="7" fill="#dc4234" stroke="none"/>
+<circle cx="446" cy="432" r="6" fill="#5c8ec4"/>
+<circle cx="446" cy="460" r="6" fill="#5c8ec4"/>
+<circle cx="432" cy="446" r="6" fill="#5c8ec4"/>
+<circle cx="460" cy="446" r="6" fill="#5c8ec4"/>
 
-          <line x1="256" y1="452" x2="256" y2="474"/>
-          <ellipse cx="256" cy="498" rx="22" ry="17" fill="#dc4234"/>
-          <ellipse cx="256" cy="498" rx="13" ry="9" fill="#fffdf7" stroke-width="2"/>
-          <circle cx="256" cy="498" r="3.5" fill="#5c8ec4" stroke="none"/>
+<line x1="256" y1="452" x2="256" y2="474"/>
+<ellipse cx="256" cy="498" rx="22" ry="17" fill="#dc4234"/>
+<ellipse cx="256" cy="498" rx="13" ry="9" fill="#fffdf7" stroke-width="2"/>
+<circle cx="256" cy="498" r="3.5" fill="#5c8ec4" stroke="none"/>
 
-          <line x1="384" y1="454" x2="384" y2="476"/>
-          <circle cx="384" cy="498" r="21" fill="#5c8ec4"/>
-          <path d="M365,488 L403,488 M364,498 L404,498 M365,508 L403,508" stroke="#ffd23f" stroke-width="6"/>
+<line x1="384" y1="454" x2="384" y2="476"/>
+<circle cx="384" cy="498" r="21" fill="#5c8ec4"/>
+<path d="M365,488 L403,488 M364,498 L404,498 M365,508 L403,508" stroke="#ffd23f" stroke-width="6"/>
 
-          <line x1="456" y1="496" x2="456" y2="518"/>
-          <path d="M456,518 C472,522 472,540 456,544 C480,550 478,574 456,578 C434,574 432,550 456,544 C440,540 440,522 456,518 Z" fill="#fffdf7"/>
-          <path d="M444,530 L468,536 M438,556 L474,562" stroke="#dc4234" stroke-width="4"/>
+<line x1="456" y1="496" x2="456" y2="518"/>
+<path d="M456,518 C472,522 472,540 456,544 C480,550 478,574 456,578 C434,574 432,550 456,544 C440,540 440,522 456,518 Z" fill="#fffdf7"/>
+<path d="M444,530 L468,536 M438,556 L474,562" stroke="#dc4234" stroke-width="4"/>
 
-          <line x1="538" y1="528" x2="538" y2="554"/>
-          <circle cx="538" cy="576" r="20" fill="#ffd23f"/>
-          <circle cx="538" cy="576" r="8" fill="#e67e3c"/>
+<line x1="538" y1="528" x2="538" y2="554"/>
+<circle cx="538" cy="576" r="20" fill="#ffd23f"/>
+<circle cx="538" cy="576" r="8" fill="#e67e3c"/>
 
-          <line x1="346" y1="586" x2="346" y2="610"/>
-          <circle cx="346" cy="632" r="21" fill="#fffdf7"/>
-          <path d="M337,628 Q340,624 343,628 M349,628 Q352,624 355,628" fill="none" stroke-width="2.2"/>
-          <path d="M340,638 Q346,644 352,638" fill="none" stroke-width="2.2"/>
-          <circle cx="334" cy="635" r="2.8" fill="#f29ca8" stroke="none"/>
-          <circle cx="358" cy="635" r="2.8" fill="#f29ca8" stroke="none"/>
+<line x1="346" y1="586" x2="346" y2="610"/>
+<circle cx="346" cy="632" r="21" fill="#fffdf7"/>
+<path d="M337,628 Q340,624 343,628 M349,628 Q352,624 355,628" fill="none" stroke-width="2.2"/>
+<path d="M340,638 Q346,644 352,638" fill="none" stroke-width="2.2"/>
+<circle cx="334" cy="635" r="2.8" fill="#f29ca8" stroke="none"/>
+<circle cx="358" cy="635" r="2.8" fill="#f29ca8" stroke="none"/>
 
-          <line x1="258" y1="622" x2="258" y2="642"/>
-          <path d="M258,642 L274,672 L258,706 L242,672 Z" fill="#5c8ec4"/>
-          <circle cx="258" cy="674" r="7" fill="#ffd23f"/>
+<line x1="258" y1="622" x2="258" y2="642"/>
+<path d="M258,642 L274,672 L258,706 L242,672 Z" fill="#5c8ec4"/>
+<circle cx="258" cy="674" r="7" fill="#ffd23f"/>
 
-          <line x1="502" y1="666" x2="502" y2="688"/>
-          <circle cx="502" cy="706" r="15" fill="#5c8ec4"/>
-          <path d="M502,696 L502,716 M492,706 L512,706" stroke="#fffdf7" stroke-width="2.5"/>
+<line x1="502" y1="666" x2="502" y2="688"/>
+<circle cx="502" cy="706" r="15" fill="#5c8ec4"/>
+<path d="M502,696 L502,716 M492,706 L512,706" stroke="#fffdf7" stroke-width="2.5"/>
 
-          <line x1="422" y1="618" x2="422" y2="638"/>
-          <polygon points="422,638 428,650 442,652 432,662 435,676 422,668 409,676 412,662 402,652 416,650" fill="#fffdf7"/>
+<line x1="422" y1="618" x2="422" y2="638"/>
+<polygon points="422,638 428,650 442,652 432,662 435,676 422,668 409,676 412,662 402,652 416,650" fill="#fffdf7"/>
 
-          <line x1="176" y1="532" x2="176" y2="552"/>
-          <polygon points="176,552 182,564 196,566 186,576 189,590 176,582 163,590 166,576 156,566 170,564" fill="#dc4234"/>
-        </g>
+<line x1="176" y1="532" x2="176" y2="552"/>
+<polygon points="176,552 182,564 196,566 186,576 189,590 176,582 163,590 166,576 156,566 170,564" fill="#dc4234"/>
+</g>
 
-        <g fill="none" stroke="#1f1f1f" stroke-width="3.2" stroke-linecap="round">
-          <path d="M356,236 C305,252 292,304 338,334 C378,360 436,344 468,302 C486,278 462,262 436,272"/>
-          <path d="M212,430 C260,380 368,360 446,406 C502,436 548,410 586,436"/>
-          <path d="M172,596 C230,646 322,628 376,574 C424,526 492,536 542,582 C574,610 604,586 624,562"/>
-          <path d="M236,728 C248,688 214,670 180,690 C142,714 152,754 196,752"/>
-        </g>
-        <g fill="#ffd23f" stroke="#1f1f1f" stroke-width="2.2">
-          <circle cx="316" cy="274" r="5.5"/>
-          <circle cx="348" cy="336" r="5.5"/>
-          <circle cx="446" cy="364" r="5.5"/>
-          <circle cx="274" cy="396" r="5.5"/>
-          <circle cx="536" cy="414" r="5.5"/>
-          <circle cx="236" cy="616" r="5.5"/>
-          <circle cx="426" cy="536" r="5.5"/>
-          <circle cx="566" cy="598" r="5.5"/>
-          <circle cx="198" cy="742" r="5.5"/>
-        </g>
+<g fill="none" stroke="#1f1f1f" stroke-width="3.2" stroke-linecap="round">
+<path d="M356,236 C305,252 292,304 338,334 C378,360 436,344 468,302 C486,278 462,262 436,272"/>
+<path d="M212,430 C260,380 368,360 446,406 C502,436 548,410 586,436"/>
+<path d="M172,596 C230,646 322,628 376,574 C424,526 492,536 542,582 C574,610 604,586 624,562"/>
+<path d="M236,728 C248,688 214,670 180,690 C142,714 152,754 196,752"/>
+</g>
+<g fill="#ffd23f" stroke="#1f1f1f" stroke-width="2.2">
+<circle cx="316" cy="274" r="5.5"/>
+<circle cx="348" cy="336" r="5.5"/>
+<circle cx="446" cy="364" r="5.5"/>
+<circle cx="274" cy="396" r="5.5"/>
+<circle cx="536" cy="414" r="5.5"/>
+<circle cx="236" cy="616" r="5.5"/>
+<circle cx="426" cy="536" r="5.5"/>
+<circle cx="566" cy="598" r="5.5"/>
+<circle cx="198" cy="742" r="5.5"/>
+</g>
 
-        <text x="578" y="726" font-family="'ZCOOL KuaiLe', 'Varela Round', sans-serif" font-size="32" font-weight="600" fill="#1f1f1f" transform="rotate(-6 578 726)" opacity="0.85">Kira.Ov</text>
-      </svg>
+<text x="578" y="726" font-family="'ZCOOL KuaiLe', 'Varela Round', sans-serif" font-size="32" font-weight="600" fill="#1f1f1f" transform="rotate(-6 578 726)" opacity="0.85">Kira.Ov</text>
+</svg>
 
-      <div class="wish-cards-layer" id="wishCardsLayer"></div>
-    </div>
+<div class="wish-cards-layer" id="wishCardsLayer"></div>
+</div>
 
-    <div class="tree-bottom-plus-wrap">
-      <button class="big-plus-btn" id="addWishPlusBtn" onclick="openAddWishModal()" title="添加留言卡">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
-          <line x1="12" y1="4.5" x2="12" y2="19.5"/>
-          <line x1="4.5" y1="12" x2="19.5" y2="12"/>
-        </svg>
-      </button>
-    </div>
-  </div>
+<div class="tree-bottom-plus-wrap">
+<button class="big-plus-btn" id="addWishPlusBtn" onclick="openAddWishModal()" title="添加留言卡">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+<line x1="12" y1="4.5" x2="12" y2="19.5"/>
+<line x1="4.5" y1="12" x2="19.5" y2="12"/>
+</svg>
+</button>
+</div>
+</div>
 </section>
-```
 
 </div>
 </main>
@@ -1257,56 +1255,53 @@ transition: all 0.3s cubic-bezier(.34,1.56,.64,1);
 <button class="modal-close" onclick="closeModal('letterModal')">✕</button>
 <h3 class="modal-title" data-i18n="writeModalTitle">寫信中...</h3>
 
-```
 <div class="form-group">
-  <label class="form-label" data-i18n="emailLabel">發送郵箱：</label>
-  <div class="email-free-row">
-    <input type="text" class="email-part-input" id="emailPrefix" placeholder="前綴（如 lin2027）" autocomplete="off" data-i18n-placeholder="emailPrefixPlaceholder" />
-    <span class="at-symbol">@</span>
-    <input type="text" class="email-part-input" id="emailSuffix" placeholder="自定義後綴（如 qq.com）" autocomplete="off" data-i18n-placeholder="emailSuffixPlaceholder" />
-  </div>
-  <div class="quick-email-row">
-    <button type="button" class="quick-email-btn" onclick="fillQuickEmail()">zoechanxh@gmail.com</button>
-  </div>
-  <div class="email-welcome-tip" data-i18n="emailWelcome">歡迎給我寫信✉️</div>
-  <div class="email-status" id="emailStatus"></div>
+<label class="form-label" data-i18n="emailLabel">發送郵箱：</label>
+<div class="email-free-row">
+<input type="text" class="email-part-input" id="emailPrefix" placeholder="前綴（如 lin2027）" autocomplete="off" data-i18n-placeholder="emailPrefixPlaceholder" />
+<span class="at-symbol">@</span>
+<input type="text" class="email-part-input" id="emailSuffix" placeholder="自定義後綴（如 qq.com）" autocomplete="off" data-i18n-placeholder="emailSuffixPlaceholder" />
+</div>
+<div class="quick-email-row">
+<button type="button" class="quick-email-btn" onclick="fillQuickEmail()">zoechanxh@gmail.com</button>
+</div>
+<div class="email-welcome-tip" data-i18n="emailWelcome">歡迎給我寫信✉️</div>
+<div class="email-status" id="emailStatus"></div>
 </div>
 
 <div class="form-group">
-  <label class="form-label" data-i18n="replyEmailLabel">回信郵箱（選填）：</label>
-  <div class="email-free-row">
-    <input type="text" class="email-part-input" id="replyEmailPrefix" placeholder="前綴（選填）" autocomplete="off" data-i18n-placeholder="replyEmailPrefixPlaceholder" />
-    <span class="at-symbol">@</span>
-    <input type="text" class="email-part-input" id="replyEmailSuffix" placeholder="後綴（如 qq.com）" autocomplete="off" data-i18n-placeholder="replyEmailSuffixPlaceholder" />
-  </div>
-  <div class="email-status" id="replyEmailStatus"></div>
+<label class="form-label" data-i18n="replyEmailLabel">回信郵箱（選填）：</label>
+<div class="email-free-row">
+<input type="text" class="email-part-input" id="replyEmailPrefix" placeholder="前綴（選填）" autocomplete="off" data-i18n-placeholder="replyEmailPrefixPlaceholder" />
+<span class="at-symbol">@</span>
+<input type="text" class="email-part-input" id="replyEmailSuffix" placeholder="後綴（如 qq.com）" autocomplete="off" data-i18n-placeholder="replyEmailSuffixPlaceholder" />
+</div>
+<div class="email-status" id="replyEmailStatus"></div>
 </div>
 
 <div class="form-group">
-  <label class="form-label" data-i18n="sendTimeLabel">發送時間：</label>
-  <input type="datetime-local" class="hand-input" id="sendTimeInput" value="2027-01-01T00:00" />
+<label class="form-label" data-i18n="sendTimeLabel">發送時間：</label>
+<input type="datetime-local" class="hand-input" id="sendTimeInput" value="2027-01-01T00:00" />
 </div>
 
 <div class="form-group">
-  <label class="form-label" data-i18n="letterContentLabel">信件內容：</label>
-  <div class="editor-toolbar">
-    <button type="button" class="tool-btn" onclick="formatDoc('bold')"><b data-i18n="bold">加粗</b></button>
-    <button type="button" class="tool-btn" onclick="formatDoc('underline')"><u data-i18n="underline">下劃線</u></button>
-    <button type="button" class="tool-btn" onclick="formatColor('#b83b32')" style="color:#b83b32;" data-i18n="red">紅</button>
-    <button type="button" class="tool-btn" onclick="formatColor('#265c9e')" style="color:#265c9e;" data-i18n="blue">藍</button>
-    <button type="button" class="tool-btn" onclick="formatColor('#266b4a')" style="color:#266b4a;" data-i18n="green">綠</button>
-    <button type="button" class="tool-btn" onclick="formatColor('#2a211c')" style="color:#2a211c;" data-i18n="ink">墨</button>
-    <button type="button" class="tool-btn" id="voiceBtn" onclick="toggleVoiceInput()">語音輸入</button>
-  </div>
-  <div class="letter-editor" id="letterEditor" contenteditable="true" data-placeholder="hihi, 2027快樂呀…" data-i18n-placeholder="letterPlaceholder"></div>
+<label class="form-label" data-i18n="letterContentLabel">信件內容：</label>
+<div class="editor-toolbar">
+<button type="button" class="tool-btn" onclick="formatDoc('bold')"><b data-i18n="bold">加粗</b></button>
+<button type="button" class="tool-btn" onclick="formatDoc('underline')"><u data-i18n="underline">下劃線</u></button>
+<button type="button" class="tool-btn" onclick="formatColor('#b83b32')" style="color:#b83b32;" data-i18n="red">紅</button>
+<button type="button" class="tool-btn" onclick="formatColor('#265c9e')" style="color:#265c9e;" data-i18n="blue">藍</button>
+<button type="button" class="tool-btn" onclick="formatColor('#266b4a')" style="color:#266b4a;" data-i18n="green">綠</button>
+<button type="button" class="tool-btn" onclick="formatColor('#2a211c')" style="color:#2a211c;" data-i18n="ink">墨</button>
+<button type="button" class="tool-btn" id="voiceBtn" onclick="toggleVoiceInput()">語音輸入</button>
+</div>
+<div class="letter-editor" id="letterEditor" contenteditable="true" data-placeholder="hihi, 2027快樂呀…" data-i18n-placeholder="letterPlaceholder"></div>
 </div>
 
 <div class="letter-actions">
-  <button class="secondary-btn" onclick="closeModal('letterModal')" data-i18n="cancel">取消</button>
-  <button class="primary-btn" onclick="submitLetter()" data-i18n="submitLetter">提交信件</button>
+<button class="secondary-btn" onclick="closeModal('letterModal')" data-i18n="cancel">取消</button>
+<button class="primary-btn" onclick="submitLetter()" data-i18n="submitLetter">提交信件</button>
 </div>
-```
-
 </div>
 </div>
 
@@ -1586,11 +1581,10 @@ el.setAttribute('placeholder', t(key));
 });
 document.title = t('pageTitle');
 
-```
 const langBtn = document.getElementById('langBtn');
 if (langBtn) {
-  langBtn.textContent = currentLang === 'zhHant' ? '繁' : (currentLang === 'zhHans' ? '简' : 'EN');
-  langBtn.title = t('switchLang');
+langBtn.textContent = currentLang === 'zhHant' ? '繁' : (currentLang === 'zhHans' ? '简' : 'EN');
+langBtn.title = t('switchLang');
 }
 const roleBtn = document.getElementById('roleIconBtn');
 if (roleBtn) roleBtn.title = t('roleTitle');
@@ -1599,15 +1593,13 @@ if (backendBtn) backendBtn.title = t('backendTitle');
 
 const voiceBtn = document.getElementById('voiceBtn');
 if (voiceBtn) {
-  voiceBtn.textContent = isRecording ? t('voiceListening') : t('voiceInput');
+voiceBtn.textContent = isRecording ? t('voiceListening') : t('voiceInput');
 }
 if (isAdmin) renderAdminList();
 if (emailPrefixInput && (emailPrefixInput.value || emailSuffixInput.value)) {
-  validateEmailLive();
+validateEmailLive();
 }
 if (typeof validateReplyEmailLive === 'function') validateReplyEmailLive();
-```
-
 }
 
 function cycleLanguage() {
@@ -1675,7 +1667,7 @@ let letters = loadLetters();
 let activeViewingWish = null;
 
 function escapeHtml(str) {
-return String(str).replace(/[&<>"']/g, s => ({ '&':'&','<':'<','>':'>','"':'"',"'":''' }[s]));
+return String(str).replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
 }
 
 function initBgMotifs() {
@@ -1736,7 +1728,10 @@ node.className = 'wish-card-node';
 const pos = (w.x && w.y) ? { x: w.x, y: w.y } : fallbackPos[idx % fallbackPos.length];
 node.style.left = pos.x + '%';
 node.style.top = pos.y + '%';
-node.innerHTML =         `<div class="card-hook"></div>         <div class="mini-name-card" style="background:${w.bg || MORANDI_GRADIENTS[0]}">${escapeHtml(w.author)}</div>`      ;
+node.innerHTML = `
+<div class="card-hook"></div>
+<div class="mini-name-card" style="background:${w.bg || MORANDI_GRADIENTS[0]}">${escapeHtml(w.author)}</div>
+`;
 node.addEventListener('click', (e) => {
 e.stopPropagation();
 spawnNaturalFirework(e.clientX, e.clientY, 18);
@@ -1843,23 +1838,20 @@ const navMail = document.getElementById('navMailBtn');
 const arrowRight = document.getElementById('arrowRight');
 const arrowLeft = document.getElementById('arrowLeft');
 
-```
 if (target === 'tree') {
-  track.classList.add('slide-tree');
-  navMail.classList.remove('active');
-  navTree.classList.add('active');
-  arrowRight.style.display = 'none';
-  arrowLeft.style.display = 'flex';
-  launchRightFireworkCluster();
+track.classList.add('slide-tree');
+navMail.classList.remove('active');
+navTree.classList.add('active');
+arrowRight.style.display = 'none';
+arrowLeft.style.display = 'flex';
+launchRightFireworkCluster();
 } else {
-  track.classList.remove('slide-tree');
-  navTree.classList.remove('active');
-  navMail.classList.add('active');
-  arrowLeft.style.display = 'none';
-  arrowRight.style.display = 'flex';
+track.classList.remove('slide-tree');
+navTree.classList.remove('active');
+navMail.classList.add('active');
+arrowLeft.style.display = 'none';
+arrowRight.style.display = 'flex';
 }
-```
-
 }
 
 function openLetterModal() { openModal('letterModal'); }
@@ -1999,7 +1991,6 @@ const editor = document.getElementById('letterEditor');
 const contentHtml = editor.innerHTML.trim();
 const plainText = editor.textContent.trim();
 
-```
 const replyPrefixEl = document.getElementById('replyEmailPrefix');
 const replySuffixEl = document.getElementById('replyEmailSuffix');
 const replyPrefix = replyPrefixEl ? replyPrefixEl.value.trim() : '';
@@ -2007,24 +1998,24 @@ const replySuffix = replySuffixEl ? replySuffixEl.value.trim().replace(/^@+/, ''
 const replyEmail = (replyPrefix && replySuffix) ? `${replyPrefix}@${replySuffix}` : '';
 
 if (!validateEmailLive() || !prefix || !suffix) {
-  showToast(t('toastNeedEmail'));
-  emailPrefixInput.focus();
-  return;
+showToast(t('toastNeedEmail'));
+emailPrefixInput.focus();
+return;
 }
 if (!sendTime) { showToast(t('toastNeedTime')); return; }
 if (!plainText) { showToast(t('toastNeedContent')); editor.focus(); return; }
 
 const now = new Date();
 const newLetter = {
-  id: 'l' + Date.now(),
-  author: prefix,
-  email: `${prefix}@${suffix}`,
-  replyEmail,
-  sendTime,
-  date: formatDateYMD(now),
-  contentHtml,
-  contentText: plainText,
-  createdAt: now.toLocaleString('zh-CN', { hour12: false })
+id: 'l' + Date.now(),
+author: prefix,
+email: `${prefix}@${suffix}`,
+replyEmail,
+sendTime,
+date: formatDateYMD(now),
+contentHtml,
+contentText: plainText,
+createdAt: now.toLocaleString('zh-CN', { hour12: false })
 };
 letters.push(newLetter);
 saveLetters(letters);
@@ -2037,8 +2028,6 @@ if (replyStatusEl) replyStatusEl.textContent = '';
 closeModal('letterModal');
 showToast(t('toastLetterSealed'));
 launchRightFireworkCluster();
-```
-
 }
 
 function toggleAdminRole() {
@@ -2093,47 +2082,44 @@ document.getElementById('letterCount').textContent = letters.length;
 const container = document.getElementById('adminListContainer');
 container.innerHTML = '';
 
-```
 if (currentAdminTab === 'wishes') {
-  if (!wishes.length) {
-    container.innerHTML = `<div style="text-align:center; padding:26px; color:#825b2d;">${t('noWishes')}</div>`;
-    return;
-  }
-  wishes.forEach((w, idx) => {
-    const div = document.createElement('div');
-    div.className = 'admin-item-card';
-    div.innerHTML = `
-      <div class="admin-item-meta">
-        <span>#${idx + 1} · ${t('nameLabel')}<b>${escapeHtml(w.author)}</b> · ${t('dateLabel')}${escapeHtml(w.date || '2026-12-29')}</span>
-        <span>${t('starsLabel')}${w.starlights || 0}</span>
-      </div>
-      <div class="admin-item-body">${escapeHtml(w.content)}</div>
-      <button class="delete-item-btn" onclick="deleteWishItem('${w.id}')">${t('delete')}</button>
-    `;
-    container.appendChild(div);
-  });
-} else {
-  if (!letters.length) {
-    container.innerHTML = `<div style="text-align:center; padding:26px; color:#825b2d;">${t('noLetters')}</div>`;
-    return;
-  }
-  letters.forEach((l, idx) => {
-    const div = document.createElement('div');
-    div.className = 'admin-item-card';
-    div.innerHTML = `
-      <div class="admin-item-meta">
-        <span>#${idx + 1} · ${t('nameLabel')}<b>${escapeHtml(l.author || l.email)}</b> · ${t('emailLabelAdmin')}${escapeHtml(l.email)}${l.replyEmail ? ` · ${t('replyEmailLabel')}${escapeHtml(l.replyEmail)}` : ''}</span>
-        <span>${t('sendDateLabel')}${escapeHtml((l.sendTime || '').replace('T', ' '))}</span>
-      </div>
-      <div class="admin-item-body">${l.contentHtml}</div>
-      <div style="font-size:0.84rem; color:#8a6438; margin-top:5px;">${t('createdLabel')}${escapeHtml(l.createdAt || '')}</div>
-      <button class="delete-item-btn" onclick="deleteLetterItem('${l.id}')">${t('delete')}</button>
-    `;
-    container.appendChild(div);
-  });
+if (!wishes.length) {
+container.innerHTML = `<div style="text-align:center; padding:26px; color:#825b2d;">${t('noWishes')}</div>`;
+return;
 }
-```
-
+wishes.forEach((w, idx) => {
+const div = document.createElement('div');
+div.className = 'admin-item-card';
+div.innerHTML = `
+<div class="admin-item-meta">
+<span>#${idx + 1} · ${t('nameLabel')}<b>${escapeHtml(w.author)}</b> · ${t('dateLabel')}${escapeHtml(w.date || '2026-12-29')}</span>
+<span>${t('starsLabel')}${w.starlights || 0}</span>
+</div>
+<div class="admin-item-body">${escapeHtml(w.content)}</div>
+<button class="delete-item-btn" onclick="deleteWishItem('${w.id}')">${t('delete')}</button>
+`;
+container.appendChild(div);
+});
+} else {
+if (!letters.length) {
+container.innerHTML = `<div style="text-align:center; padding:26px; color:#825b2d;">${t('noLetters')}</div>`;
+return;
+}
+letters.forEach((l, idx) => {
+const div = document.createElement('div');
+div.className = 'admin-item-card';
+div.innerHTML = `
+<div class="admin-item-meta">
+<span>#${idx + 1} · ${t('nameLabel')}<b>${escapeHtml(l.author || l.email)}</b> · ${t('emailLabelAdmin')}${escapeHtml(l.email)}${l.replyEmail ? ` · ${t('replyEmailLabel')}${escapeHtml(l.replyEmail)}` : ''}</span>
+<span>${t('sendDateLabel')}${escapeHtml((l.sendTime || '').replace('T', ' '))}</span>
+</div>
+<div class="admin-item-body">${l.contentHtml}</div>
+<div style="font-size:0.84rem; color:#8a6438; margin-top:5px;">${t('createdLabel')}${escapeHtml(l.createdAt || '')}</div>
+<button class="delete-item-btn" onclick="deleteLetterItem('${l.id}')">${t('delete')}</button>
+`;
+container.appendChild(div);
+});
+}
 }
 
 function deleteWishItem(id) {
@@ -2213,7 +2199,7 @@ return new Blob(parts, { type: 'application/zip' });
 }
 
 function buildXlsxBytes(rows) {
-const esc = s => String(s ?? '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>');
+const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const sheetRows = rows.map((r, rIdx) => {
 const cells = r.map((val, cIdx) => {
 const col = String.fromCharCode(65 + cIdx);
@@ -2221,11 +2207,27 @@ return `<c r="${col}${rIdx + 1}" t="inlineStr"><is><t>${esc(val)}</t></is></c>`;
 }).join('');
 return `<row r="${rIdx + 1}">${cells}</row>`;
 }).join('');
-const sheetXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?> <worksheet xmlns="<http://schemas.openxmlformats.org/spreadsheetml/2006/main>"><sheetData>${sheetRows}</sheetData></worksheet>`;
-const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?> <Types xmlns="<http://schemas.openxmlformats.org/package/2006/content-types>"> <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/> <Default Extension="xml" ContentType="application/xml"/> <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/> <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/> </Types>`;
-const rels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?> <Relationships xmlns="<http://schemas.openxmlformats.org/package/2006/relationships>"> <Relationship Id="rId1" Type="<http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument>" Target="xl/workbook.xml"/> </Relationships>`;
-const workbook = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?> <workbook xmlns="<http://schemas.openxmlformats.org/spreadsheetml/2006/main>" xmlns:r="<http://schemas.openxmlformats.org/officeDocument/2006/relationships>"> <sheets><sheet name="2027汇总统计" sheetId="1" r:id="rId1"/></sheets> </workbook>`;
-const wbRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?> <Relationships xmlns="<http://schemas.openxmlformats.org/package/2006/relationships>"> <Relationship Id="rId1" Type="<http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet>" Target="worksheets/sheet1.xml"/> </Relationships>`;
+const sheetXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>${sheetRows}</sheetData></worksheet>`;
+const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+<Default Extension="xml" ContentType="application/xml"/>
+<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+</Types>`;
+const rels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`;
+const workbook = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<sheets><sheet name="2027汇总统计" sheetId="1" r:id="rId1"/></sheets>
+</workbook>`;
+const wbRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+</Relationships>`;
 const encoder = new TextEncoder();
 const entries = [
 { name: '[Content_Types].xml', data: contentTypes },
@@ -2330,7 +2332,6 @@ grad.addColorStop(1, '#040714');
 ctx.fillStyle = grad;
 ctx.fillRect(0, 0, width, height);
 
-```
 ctx.fillStyle = '#ffd166';
 ctx.font = 'bold 52px "ZuiShanLiang", "Long Cang", cursive, sans-serif';
 ctx.fillText(title, padding, padding + 50);
@@ -2339,12 +2340,10 @@ ctx.fillStyle = '#fff8e7';
 ctx.font = '28px "ZuiShanLiang", "Long Cang", cursive, sans-serif';
 let y = padding + 120;
 wrapped.forEach(line => {
-  ctx.fillText(line, padding, y);
-  y += lineHeight;
+ctx.fillText(line, padding, y);
+y += lineHeight;
 });
 return await canvasToBlob(canvas);
-```
-
 }
 
 async function exportAllToZip() {
@@ -2363,45 +2362,42 @@ rows.push(['留言信箱', l.email, l.contentText || '', l.date || '', (l.sendTi
 });
 const xlsxBytes = buildXlsxBytes(rows);
 
-```
-  const wishLines = [];
-  wishes.forEach((w, i) => {
-    wishLines.push(`${i + 1}. ${w.author}（${w.date || ''}）✦${w.starlights || 0}`);
-    wishLines.push(w.content);
-    wishLines.push('');
-  });
-  const letterLines = [];
-  letters.forEach((l, i) => {
-    letterLines.push(`${i + 1}. ${l.email} → ${(l.sendTime || '').replace('T', ' ')}`);
-    if (l.replyEmail) letterLines.push(`回信邮箱：${l.replyEmail}`);
-    letterLines.push(l.contentText || '');
-    letterLines.push('');
-  });
+const wishLines = [];
+wishes.forEach((w, i) => {
+wishLines.push(`${i + 1}. ${w.author}（${w.date || ''}）✦${w.starlights || 0}`);
+wishLines.push(w.content);
+wishLines.push('');
+});
+const letterLines = [];
+letters.forEach((l, i) => {
+letterLines.push(`${i + 1}. ${l.email} → ${(l.sendTime || '').replace('T', ' ')}`);
+if (l.replyEmail) letterLines.push(`回信邮箱：${l.replyEmail}`);
+letterLines.push(l.contentText || '');
+letterLines.push('');
+});
 
-  const wishPng = await buildSummaryPng('2027 · 留言樹', wishLines.length ? wishLines : ['暫無留言卡']);
-  const letterPng = await buildSummaryPng('2027 · 留言信箱', letterLines.length ? letterLines : ['暫無信件']);
+const wishPng = await buildSummaryPng('2027 · 留言樹', wishLines.length ? wishLines : ['暫無留言卡']);
+const letterPng = await buildSummaryPng('2027 · 留言信箱', letterLines.length ? letterLines : ['暫無信件']);
 
-  const entries = [
-    { name: '2027_summary.xlsx', data: xlsxBytes },
-    { name: '2027_wishes.png', data: new Uint8Array(await wishPng.arrayBuffer()) },
-    { name: '2027_letters.png', data: new Uint8Array(await letterPng.arrayBuffer()) }
-  ];
-  const zipBlob = buildZipBlobRaw(entries);
-  const url = URL.createObjectURL(zipBlob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = '2027_wishes_letters.zip';
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 3000);
-  showToast(t('toastExported', { count: entries.length }));
+const entries = [
+{ name: '2027_summary.xlsx', data: xlsxBytes },
+{ name: '2027_wishes.png', data: new Uint8Array(await wishPng.arrayBuffer()) },
+{ name: '2027_letters.png', data: new Uint8Array(await letterPng.arrayBuffer()) }
+];
+const zipBlob = buildZipBlobRaw(entries);
+const url = URL.createObjectURL(zipBlob);
+const a = document.createElement('a');
+a.href = url;
+a.download = '2027_wishes_letters.zip';
+document.body.appendChild(a);
+a.click();
+a.remove();
+setTimeout(() => URL.revokeObjectURL(url), 3000);
+showToast(t('toastExported', { count: entries.length }));
 } catch (err) {
-  console.error(err);
-  showToast(t('toastNoExport'));
+console.error(err);
+showToast(t('toastNoExport'));
 }
-```
-
 }
 
 /* ================= 弹窗 / Toast / 烟花 ================= */
@@ -2501,14 +2497,11 @@ initFxCanvas();
 applyLanguage();
 updateRoleUI();
 
-```
 document.querySelectorAll('.modal-overlay').forEach(overlay => {
-  overlay.addEventListener('click', (e) => {
-    if (e.target === overlay) overlay.classList.remove('show');
-  });
+overlay.addEventListener('click', (e) => {
+if (e.target === overlay) overlay.classList.remove('show');
 });
-```
-
+});
 });
 </script>
 </body>
