@@ -267,6 +267,16 @@
   .swipe-arrow:hover { background: rgba(255, 209, 102, 0.22); transform: translateY(-50%) scale(1.1); box-shadow: 0 0 25px rgba(255, 209, 102, 0.6); }
   .swipe-arrow.right-arrow { right: 14px; }
   .swipe-arrow.left-arrow { left: 14px; display: none; }
+  .swipe-arrow.right-arrow { right: 14px; }
+  .swipe-arrow.left-arrow {
+    left: 14px;
+    display: none;
+    transform: translateY(-50%) scaleX(-1);
+  }
+  .swipe-arrow.left-arrow:hover {
+    transform: translateY(-50%) scaleX(-1) scale(1.1);
+  }
+
 
   /* ================= 首屏：留言信箱 + 右侧小人 ================= */
   .mailbox-scene {
@@ -912,8 +922,8 @@
   </div>
 </header>
 
-<button class="swipe-arrow right-arrow" id="arrowRight" onclick="switchSlide('tree')" title="去留言樹">➜</button>
-<button class="swipe-arrow left-arrow" id="arrowLeft" onclick="switchSlide('mailbox')" title="回留言信箱">⬅</button>
+<button class="swipe-arrow right-arrow" id="arrowRight" onclick="switchSlide('tree')" title="去留言樹">➔</button>
+<button class="swipe-arrow left-arrow" id="arrowLeft" onclick="switchSlide('mailbox')" title="回留言信箱">➔</button>
 
 <main class="slider-viewport">
   <div class="slider-track" id="sliderTrack">
