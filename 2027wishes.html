@@ -19,3 +19,2497 @@ font-weight: normal;
 font-style: normal;
 font-display: swap;
 }
+
+:root {
+--font-hand: 'ZuiShanLiang', '最闪亮的星', 'Long Cang', 'Klee One', 'Kalam', 'Caveat', 'Kaiti SC', 'STKaiti', cursive, sans-serif;
+--font-title: 'ZuiShanLiang', '最闪亮的星', 'Long Cang', 'Ma Shan Zheng', 'Caveat', cursive;
+}
+
+- {
+box-sizing: border-box;
+-webkit-tap-highlight-color: transparent;
+font-family: var(--font-hand) !important;
+}
+
+html, body {
+margin: 0;
+padding: 0;
+width: 100%;
+height: 100%;
+overflow: hidden;
+background: radial-gradient(circle at 50% 25%, #162959 0%, #0a1128 55%, #040714 100%);
+color: #fff8e7;
+font-family: var(--font-hand);
+user-select: none;
+}
+
+button, input, textarea, select, [contenteditable] {
+font-family: var(--font-hand) !important;
+}
+
+#fxCanvas {
+position: fixed;
+inset: 0;
+width: 100%;
+height: 100%;
+pointer-events: none;
+z-index: 2;
+}
+
+#bgMotifLayer {
+position: fixed;
+inset: 0;
+pointer-events: none;
+z-index: 1;
+overflow: hidden;
+}
+
+.bg-motif {
+position: absolute;
+color: rgba(255, 240, 205, 0.22);
+text-shadow: 0 0 8px rgba(255, 225, 160, 0.25);
+animation: motifTwinkle 4.2s ease-in-out infinite alternate;
+user-select: none;
+}
+
+.bg-motif.heart {
+color: rgba(255, 185, 205, 0.22);
+text-shadow: 0 0 8px rgba(255, 170, 195, 0.25);
+}
+
+.bg-motif.shooting {
+width: 86px;
+height: 1.5px;
+background: linear-gradient(90deg, rgba(255, 244, 214, 0.52), rgba(255, 244, 214, 0));
+border-radius: 999px;
+transform: rotate(-32deg);
+box-shadow: 0 0 8px rgba(255, 236, 190, 0.38);
+animation: shootingDrift 7s ease-in-out infinite;
+color: transparent;
+}
+
+.bg-motif.shooting::after {
+content: '';
+position: absolute;
+left: 0;
+top: -1.5px;
+width: 4.5px;
+height: 4.5px;
+border-radius: 50%;
+background: #fff7dc;
+box-shadow: 0 0 8px #ffe599;
+}
+
+@keyframes motifTwinkle {
+0% { opacity: 0.35; transform: scale(0.92) rotate(-4deg); }
+100% { opacity: 0.95; transform: scale(1.12) rotate(4deg); }
+}
+
+@keyframes shootingDrift {
+0%, 100% { opacity: 0.25; transform: translate(0, 0) rotate(-32deg); }
+50% { opacity: 0.85; transform: translate(-26px, 18px) rotate(-32deg); }
+}
+
+.bg-2027 {
+position: fixed;
+top: 48%;
+left: 50%;
+transform: translate(-50%, -50%);
+font-family: var(--font-title) !important;
+font-size: clamp(9rem, 28vw, 26rem);
+font-weight: 700;
+color: rgba(255, 209, 102, 0.2);
+text-shadow:
+0 0 30px rgba(255, 180, 70, 0.4),
+0 0 80px rgba(255, 140, 50, 0.28);
+letter-spacing: 0.08em;
+pointer-events: none;
+z-index: 1;
+white-space: nowrap;
+animation: breathe2027 5s ease-in-out infinite alternate;
+}
+
+@keyframes breathe2027 {
+0% { opacity: 0.75; transform: translate(-50%, -50%) scale(0.98); }
+100% { opacity: 1; transform: translate(-50%, -52%) scale(1.03); }
+}
+
+.top-bar {
+position: fixed;
+top: 14px;
+left: 50%;
+transform: translateX(-50%);
+width: min(94vw, 980px);
+display: flex;
+align-items: center;
+justify-content: space-between;
+z-index: 30;
+pointer-events: none;
+}
+
+.top-bar > * { pointer-events: auto; }
+
+.nav-pills {
+display: flex;
+gap: 6px;
+padding: 4px;
+background: rgba(8, 15, 36, 0.72);
+border: 1.5px solid rgba(255, 209, 102, 0.42);
+border-radius: 999px;
+backdrop-filter: blur(10px);
+box-shadow: 0 6px 20px rgba(0, 0, 0, 0.42), inset 0 0 12px rgba(255, 209, 102, 0.1);
+}
+
+.nav-btn {
+border: none;
+background: transparent;
+color: #ffe9b8;
+font-size: clamp(14px, 1.85vw, 16.5px);
+font-weight: 600;
+padding: 6px 16px;
+border-radius: 999px;
+cursor: pointer;
+transition: all 0.26s cubic-bezier(.34,1.56,.64,1);
+white-space: nowrap;
+}
+
+.nav-btn:hover { color: #fff; background: rgba(255, 209, 102, 0.16); transform: translateY(-1px); }
+
+.nav-btn.active {
+background: linear-gradient(135deg, #ffd166, #ff9f43);
+color: #2b1700;
+box-shadow: 0 0 15px rgba(255, 190, 70, 0.65);
+}
+
+.role-controls { display: flex; align-items: center; gap: 8px; }
+
+.icon-circle-btn {
+width: 38px;
+height: 38px;
+border-radius: 50%;
+border: 1.5px solid rgba(255, 209, 102, 0.48);
+background: rgba(12, 22, 52, 0.78);
+color: #ffd166;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+backdrop-filter: blur(8px);
+transition: all 0.26s cubic-bezier(.34,1.56,.64,1);
+box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+padding: 0;
+font-size: 13px;
+font-weight: 700;
+}
+
+.icon-circle-btn:hover { transform: scale(1.1); border-color: #ffd166; box-shadow: 0 0 18px rgba(255, 209, 102, 0.55); }
+
+.icon-circle-btn.admin-on {
+background: linear-gradient(135deg, #ff6b6b, #ff9f43);
+color: #fff;
+border-color: #fff;
+box-shadow: 0 0 18px rgba(255, 107, 107, 0.7);
+}
+
+.icon-circle-btn svg { width: 19px; height: 19px; fill: currentColor; }
+
+.slider-viewport {
+position: relative;
+width: 100vw;
+height: 100vh;
+height: 100dvh;
+overflow: hidden;
+z-index: 5;
+}
+
+.slider-track {
+display: flex;
+width: 200%;
+height: 100%;
+transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+will-change: transform;
+}
+
+.slider-track.slide-tree { transform: translateX(-50%); }
+
+.slide-pane {
+width: 50%;
+height: 100%;
+position: relative;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+overflow: hidden;
+}
+
+.swipe-arrow {
+position: fixed;
+top: 50%;
+transform: translateY(-50%);
+z-index: 25;
+width: 42px;
+height: 72px;
+border-radius: 22px;
+background: rgba(15, 27, 62, 0.72);
+border: 1.5px solid rgba(255, 209, 102, 0.55);
+color: #ffd166;
+font-size: 1.35rem;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+backdrop-filter: blur(6px);
+transition: all 0.28s cubic-bezier(.34,1.56,.64,1);
+box-shadow: 0 0 18px rgba(255, 190, 70, 0.25);
+}
+
+.swipe-arrow:hover { background: rgba(255, 209, 102, 0.22); transform: translateY(-50%) scale(1.1); box-shadow: 0 0 25px rgba(255, 209, 102, 0.6); }
+.swipe-arrow.right-arrow { right: 14px; }
+.swipe-arrow.left-arrow { left: 14px; display: none; transform: translateY(-50%) scaleX(-1); }
+.swipe-arrow.left-arrow:hover { transform: translateY(-50%) scaleX(-1) scale(1.1); }
+
+/* ================= 首屏：留言信箱 + 右侧小人 ================= */
+.mailbox-scene {
+position: relative;
+width: 100%;
+height: 100%;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding-top: 46px;
+padding-bottom: 18px;
+}
+
+.mailbox-anchor { position: relative; width: min(84vw, 410px); display: flex; flex-direction: column; align-items: center; z-index: 10; }
+
+.mailbox-stage {
+position: relative;
+width: 100%;
+height: min(60vh, 470px);
+display: flex;
+align-items: flex-end;
+justify-content: center;
+cursor: pointer;
+transition: transform 0.35s cubic-bezier(.34,1.56,.64,1);
+}
+
+.mailbox-stage:hover { transform: scale(1.04) translateY(-4px); }
+.mailbox-stage:active { transform: scale(0.97); }
+
+.mailbox-halo {
+position: absolute;
+width: 84%;
+height: 84%;
+top: 6%;
+border-radius: 50%;
+background: radial-gradient(circle, rgba(255, 190, 95, 0.34) 0%, rgba(255, 110, 65, 0.12) 48%, transparent 72%);
+animation: haloPulse 3.4s ease-in-out infinite alternate;
+pointer-events: none;
+}
+
+@keyframes haloPulse {
+0% { transform: scale(0.92); opacity: 0.65; }
+100% { transform: scale(1.12); opacity: 1; }
+}
+
+.mailbox-svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 18px 32px rgba(0, 0, 0, 0.65)); }
+
+.mailbox-bottom-tip {
+width: 100%;
+font-size: clamp(15px, 2.1vw, 19px);
+color: rgba(235, 224, 255, 0.86);
+letter-spacing: 0.03em;
+text-align: center;
+margin-top: 2px;
+z-index: 14;
+text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+}
+
+.star-girl-below {
+position: absolute;
+right: clamp(-66px, -11vw, -24px);
+bottom: 42px;
+width: clamp(88px, 13vh, 122px);
+height: auto;
+z-index: 13;
+pointer-events: none;
+filter: drop-shadow(0 0 16px rgba(255, 225, 110, 0.42));
+}
+
+/* ================= 第二屏：留言树（整体上移，与信箱同一水平线） ================= */
+.tree-scene {
+position: relative;
+width: 100%;
+height: 100%;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding-top: 46px;
+padding-bottom: clamp(56px, 9vh, 100px);
+}
+
+.tree-stage {
+position: relative;
+width: min(95vw, 640px);
+height: min(76vh, 780px);
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+.tree-svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55)); }
+
+.top-star-sway {
+transform-box: fill-box;
+transform-origin: center;
+animation: starGentle 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes starGentle {
+0% { transform: rotate(-3deg) scale(0.98); }
+100% { transform: rotate(3deg) scale(1.03); }
+}
+
+.wish-cards-layer { position: absolute; inset: 0; pointer-events: none; z-index: 12; }
+
+.wish-card-node {
+position: absolute;
+pointer-events: auto;
+cursor: pointer;
+transform-origin: top center;
+animation: gentleSwing 4.4s ease-in-out infinite alternate;
+transition: filter 0.25s, z-index 0s;
+z-index: 14;
+}
+
+.wish-card-node:nth-child(2n) { animation-duration: 5.1s; animation-delay: 0.9s; }
+.wish-card-node:nth-child(3n) { animation-duration: 3.9s; animation-delay: 1.7s; }
+
+@keyframes gentleSwing {
+0% { transform: rotate(-2.6deg); }
+100% { transform: rotate(2.6deg); }
+}
+
+.wish-card-node:hover { z-index: 25 !important; animation-play-state: paused; }
+
+.card-hook {
+width: 1.5px;
+height: 12px;
+margin: 0 auto;
+background: linear-gradient(180deg, rgba(255, 225, 150, 0.2), rgba(255, 225, 150, 0.95));
+}
+
+.card-hook::after {
+content: '';
+display: block;
+width: 5px;
+height: 5px;
+border-radius: 50%;
+background: #ffe7b0;
+margin: -2px auto 0;
+box-shadow: 0 0 8px #ffd166;
+}
+
+.mini-name-card {
+padding: 4px 10px;
+border-radius: 999px;
+font-size: clamp(11px, 1.45vw, 13px);
+font-weight: 600;
+color: #2b2320;
+letter-spacing: 0.02em;
+white-space: nowrap;
+max-width: 98px;
+overflow: hidden;
+text-overflow: ellipsis;
+border: 1.5px solid rgba(255, 255, 255, 0.72);
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.55);
+transition: transform 0.24s cubic-bezier(.34,1.56,.64,1), box-shadow 0.24s;
+}
+
+.wish-card-node:hover .mini-name-card {
+transform: scale(1.16);
+box-shadow: 0 0 16px rgba(255, 225, 160, 0.88), 0 6px 14px rgba(0,0,0,0.5);
+}
+
+/* 加号改为跟随树下方流式排列，整体与树一起上移 */
+.tree-bottom-plus-wrap {
+position: static;
+transform: none;
+margin-top: 8px;
+z-index: 20;
+display: flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+}
+
+.big-plus-btn {
+width: 64px;
+height: 64px;
+padding: 0;
+border-radius: 50%;
+border: 2.5px solid transparent;
+background:
+linear-gradient(145deg, #172554 0%, #1d2b5c 100%) padding-box,
+linear-gradient(135deg, #ffe6ad 0%, #f09b48 48%, #d39aff 100%) border-box;
+color: #ffe8b4;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+line-height: 0;
+box-shadow: 0 0 26px rgba(246, 201, 120, 0.42), 0 8px 20px rgba(0, 0, 0, 0.58);
+transition: transform 0.28s cubic-bezier(.34,1.56,.64,1), box-shadow 0.28s;
+}
+
+.big-plus-btn svg { width: 26px; height: 26px; display: block; margin: auto; pointer-events: none; }
+.big-plus-btn:hover { transform: scale(1.1); box-shadow: 0 0 38px rgba(255, 215, 135, 0.82), 0 10px 24px rgba(0, 0, 0, 0.62); }
+.big-plus-btn:active { transform: scale(0.94); }
+
+/* ================= 弹窗系统 ================= */
+.modal-overlay {
+position: fixed;
+inset: 0;
+z-index: 60;
+background: rgba(4, 8, 20, 0.78);
+backdrop-filter: blur(7px);
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 16px;
+opacity: 0;
+pointer-events: none;
+transition: opacity 0.28s ease;
+}
+
+.modal-overlay.show { opacity: 1; pointer-events: auto; }
+
+.paper-modal {
+width: 100%;
+max-width: 520px;
+max-height: 88vh;
+overflow-y: auto;
+background: linear-gradient(160deg, #fbf5e8 0%, #f3e7d0 100%);
+color: #2a211c;
+border-radius: 20px;
+border: 2px solid #c9a56b;
+box-shadow: 0 22px 54px rgba(0, 0, 0, 0.68), 0 0 32px rgba(246, 201, 120, 0.2);
+padding: 24px 22px;
+position: relative;
+transform: scale(0.9) translateY(16px);
+transition: transform 0.32s cubic-bezier(.34,1.56,.64,1);
+}
+
+.modal-overlay.show .paper-modal { transform: scale(1) translateY(0); }
+
+.modal-close {
+position: absolute;
+top: 14px;
+right: 14px;
+width: 34px;
+height: 34px;
+border-radius: 50%;
+border: 1.5px solid #b88a4a;
+background: #f9f0dc;
+color: #7a4d1b;
+font-size: 1.05rem;
+cursor: pointer;
+transition: all 0.22s;
+}
+
+.modal-close:hover { background: #e9c88a; transform: rotate(90deg); }
+
+.modal-title {
+font-family: var(--font-title) !important;
+font-size: 1.5rem;
+font-weight: 700;
+margin: 0 0 14px 0;
+color: #4a2f14;
+letter-spacing: 0.02em;
+}
+
+.form-group { margin-bottom: 15px; }
+
+.form-label { display: block; font-size: 1rem; font-weight: 600; color: #6b4822; margin-bottom: 6px; }
+
+.hand-input, .hand-textarea {
+width: 100%;
+padding: 10px 13px;
+border-radius: 11px;
+border: 1.5px solid #c9a56b;
+background: #fffcf5;
+font-size: 1.06rem;
+color: #2a211c;
+outline: none;
+transition: all 0.2s;
+user-select: text;
+-webkit-appearance: none;
+appearance: none;
+}
+
+.hand-input:focus, .hand-textarea:focus { border-color: #d9822b; box-shadow: 0 0 0 3px rgba(217, 130, 43, 0.2); }
+.hand-textarea { resize: vertical; min-height: 96px; }
+
+.morandi-picker { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+
+.morandi-dot {
+width: 30px;
+height: 30px;
+border-radius: 50%;
+border: 2px solid #fff;
+box-shadow: 0 2px 8px rgba(0,0,0,0.22);
+cursor: pointer;
+transition: transform 0.2s;
+}
+
+.morandi-dot:hover, .morandi-dot.selected { transform: scale(1.2); outline: 2px solid #8c5820; }
+
+.primary-btn {
+border: none;
+background: linear-gradient(135deg, #e9b96e 0%, #c9853b 100%);
+color: #221305;
+font-size: 1.08rem;
+font-weight: 700;
+padding: 10px 24px;
+border-radius: 999px;
+cursor: pointer;
+box-shadow: 0 6px 16px rgba(160, 95, 25, 0.32);
+transition: all 0.25s cubic-bezier(.34,1.56,.64,1);
+}
+
+.primary-btn:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 10px 22px rgba(195, 125, 40, 0.45); }
+
+.secondary-btn {
+border: 1.5px solid #b58c55;
+background: transparent;
+color: #6e4a22;
+font-size: 1.02rem;
+font-weight: 600;
+padding: 9px 20px;
+border-radius: 999px;
+cursor: pointer;
+transition: all 0.2s;
+}
+
+.secondary-btn:hover { background: rgba(185, 140, 85, 0.14); }
+
+.view-wish-meta {
+display: flex;
+justify-content: space-between;
+align-items: center;
+font-size: 0.94rem;
+color: #7f5b32;
+border-bottom: 1px dashed #d3b586;
+padding-bottom: 8px;
+margin-bottom: 12px;
+}
+
+.view-wish-body {
+font-size: 1.18rem;
+line-height: 1.65;
+color: #2b211b;
+min-height: 86px;
+padding: 6px 2px;
+white-space: pre-wrap;
+word-break: break-word;
+}
+
+.view-wish-footer { display: flex; align-items: center; justify-content: center; margin-top: 16px; gap: 10px; }
+
+.starlight-btn {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+border: 1.8px solid #d69b45;
+background: linear-gradient(135deg, #fff7e2 0%, #ffe7b3 100%);
+color: #8b4f06;
+font-size: 1.04rem;
+font-weight: 700;
+padding: 9px 16px;
+border-radius: 999px;
+cursor: pointer;
+box-shadow: 0 4px 12px rgba(185, 120, 25, 0.22);
+transition: all 0.22s cubic-bezier(.34,1.56,.64,1);
+position: relative;
+user-select: none;
+}
+
+.starlight-btn:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 6px 18px rgba(235, 165, 40, 0.45); }
+.starlight-btn:active { transform: scale(0.93); }
+
+.starlight-btn .star-ico { font-size: 1.18rem; color: #f09c14; display: inline-block; transition: transform 0.25s; }
+.starlight-btn.pop .star-ico { animation: starPop 0.42s cubic-bezier(.34,1.56,.64,1); }
+
+@keyframes starPop {
+0% { transform: scale(1) rotate(0deg); }
+50% { transform: scale(1.55) rotate(24deg); }
+100% { transform: scale(1) rotate(0deg); }
+}
+
+.floating-star-fx {
+position: fixed;
+pointer-events: none;
+font-size: 18px;
+color: #ffbe2e;
+z-index: 99;
+animation: floatUpFade 0.75s ease-out forwards;
+text-shadow: 0 0 10px #ffe599;
+}
+
+@keyframes floatUpFade {
+0% { opacity: 1; transform: translate(-50%, -50%) scale(0.8); }
+100% { opacity: 0; transform: translate(-50%, -160%) scale(1.5); }
+}
+
+.letter-modal { max-width: 620px; }
+
+.email-free-row {
+display: flex;
+align-items: center;
+background: #fffcf5;
+border: 1.5px solid #c9a56b;
+border-radius: 11px;
+padding: 0 10px;
+transition: all 0.2s;
+width: 100%;
+}
+
+.email-free-row:focus-within { border-color: #d9822b; box-shadow: 0 0 0 3px rgba(217, 130, 43, 0.2); }
+
+.email-part-input {
+border: none;
+background: transparent;
+padding: 10px 4px;
+font-size: 1.04rem;
+color: #2a211c;
+outline: none;
+user-select: text;
+-webkit-appearance: none;
+appearance: none;
+}
+
+#emailPrefix, #replyEmailPrefix { flex: 1; min-width: 80px; }
+#emailSuffix, #replyEmailSuffix { flex: 1.15; min-width: 110px; }
+.at-symbol { color: #8c6638; font-weight: 700; padding: 0 3px; }
+
+/* 发送时间输入框与发送邮箱外框宽度严格一致 */
+#sendTimeInput {
+width: 100%;
+max-width: 100%;
+min-width: 0;
+display: block;
+-webkit-appearance: none;
+appearance: none;
+box-sizing: border-box;
+}
+
+.email-status { font-size: 0.86rem; margin-top: 5px; min-height: 17px; }
+
+.quick-email-row {
+margin-top: 8px;
+display: flex;
+align-items: center;
+gap: 8px;
+flex-wrap: wrap;
+}
+
+.quick-email-btn {
+border: 1.5px dashed #c9a56b;
+background: #fff8ea;
+color: #8b4f06;
+font-size: 0.9rem;
+padding: 4px 10px;
+border-radius: 999px;
+cursor: pointer;
+transition: all 0.2s;
+}
+
+.quick-email-btn:hover {
+background: #ffe8ba;
+transform: translateY(-1px);
+}
+
+.email-welcome-tip {
+font-size: 0.82rem;
+color: #9b8a72;
+margin-top: 4px;
+line-height: 1.4;
+}
+
+.editor-toolbar {
+display: flex;
+gap: 7px;
+align-items: center;
+flex-wrap: wrap;
+padding: 7px 10px;
+background: #efe1c6;
+border: 1.5px solid #c9a56b;
+border-bottom: none;
+border-radius: 11px 11px 0 0;
+}
+
+.tool-btn {
+border: 1px solid #b88f56;
+background: #fffaf0;
+color: #4f3418;
+font-size: 0.94rem;
+font-weight: 600;
+padding: 4px 10px;
+border-radius: 7px;
+cursor: pointer;
+transition: all 0.2s;
+}
+
+.tool-btn:hover { background: #e9c88a; transform: translateY(-1px); }
+.tool-btn.recording { background: #d9534f; color: #fff; border-color: #a52a2a; }
+
+.letter-editor {
+width: 100%;
+min-height: 150px;
+max-height: 250px;
+overflow-y: auto;
+padding: 12px 14px;
+border: 1.5px solid #c9a56b;
+border-radius: 0 0 11px 11px;
+background: #fffcf5;
+font-size: 1.08rem;
+line-height: 1.65;
+color: #2a211c;
+outline: none;
+user-select: text;
+}
+
+.letter-editor:empty:before { content: attr(data-placeholder); color: #a68d6d; }
+
+.letter-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+
+.admin-modal { max-width: 740px; }
+.admin-header-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
+.admin-header-row .modal-title { margin: 0; }
+
+.admin-tabs {
+display: flex;
+gap: 8px;
+margin-bottom: 12px;
+border-bottom: 1px dashed #c9a56b;
+padding-bottom: 10px;
+align-items: center;
+justify-content: space-between;
+flex-wrap: wrap;
+}
+
+.admin-tab-left { display: flex; gap: 8px; }
+
+.admin-tab-btn {
+border: 1.5px solid #b88f56;
+background: #f8eed9;
+color: #613e18;
+font-size: 0.98rem;
+font-weight: 600;
+padding: 6px 15px;
+border-radius: 999px;
+cursor: pointer;
+}
+
+.admin-tab-btn.active { background: linear-gradient(135deg, #e7b76b, #c78338); color: #241303; border-color: #8c561d; }
+
+.export-zip-btn {
+border: none;
+background: linear-gradient(135deg, #2d8a63 0%, #1f6b4c 100%);
+color: #fff;
+font-size: 0.96rem;
+font-weight: 700;
+padding: 7px 15px;
+border-radius: 999px;
+cursor: pointer;
+display: inline-flex;
+align-items: center;
+gap: 5px;
+box-shadow: 0 4px 12px rgba(25, 95, 65, 0.35);
+transition: all 0.22s cubic-bezier(.34,1.56,.64,1);
+}
+
+.export-zip-btn:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 6px 16px rgba(30, 115, 78, 0.5); }
+.export-zip-btn:active { transform: scale(0.95); }
+
+.admin-list { display: flex; flex-direction: column; gap: 10px; max-height: 50vh; overflow-y: auto; padding-right: 4px; }
+
+.admin-item-card { background: #fffcf5; border: 1.5px solid #d6b784; border-radius: 12px; padding: 11px 13px; }
+
+.admin-item-meta {
+display: flex;
+justify-content: space-between;
+flex-wrap: wrap;
+gap: 6px;
+font-size: 0.88rem;
+color: #825b2d;
+margin-bottom: 6px;
+border-bottom: 1px dashed #e6cfa8;
+padding-bottom: 5px;
+}
+
+.admin-item-body { font-size: 1.02rem; line-height: 1.55; color: #2c221c; word-break: break-word; }
+
+.delete-item-btn {
+margin-top: 8px;
+border: 1px solid #d4706b;
+background: #fff3f2;
+color: #b23b35;
+font-size: 0.86rem;
+padding: 3px 10px;
+border-radius: 7px;
+cursor: pointer;
+}
+
+.toast {
+position: fixed;
+top: 72px;
+left: 50%;
+transform: translateX(-50%) translateY(-14px);
+z-index: 99;
+background: rgba(14, 24, 54, 0.92);
+color: #ffe6b3;
+border: 1px solid rgba(255, 220, 150, 0.55);
+padding: 9px 20px;
+border-radius: 999px;
+font-size: 1rem;
+box-shadow: 0 8px 24px rgba(0,0,0,0.55);
+opacity: 0;
+pointer-events: none;
+transition: all 0.3s cubic-bezier(.34,1.56,.64,1);
+}
+
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-thumb { background: #c9a56b; border-radius: 6px; }
+
+@media (max-width: 768px) {
+.tree-stage { width: 98vw; height: min(72vh, 660px); }
+.mailbox-anchor { width: min(84vw, 320px); }
+.mailbox-stage { height: min(52vh, 390px); }
+.star-girl-below { right: clamp(-46px, -9vw, -18px); bottom: 36px; width: clamp(74px, 11vh, 98px); }
+.swipe-arrow { width: 34px; height: 56px; font-size: 1.05rem; }
+.swipe-arrow.right-arrow { right: 6px; }
+.swipe-arrow.left-arrow { left: 6px; }
+.big-plus-btn { width: 56px; height: 56px; }
+.big-plus-btn svg { width: 22px; height: 22px; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="fxCanvas"></canvas>
+<div id="bgMotifLayer"></div>
+<div class="bg-2027">2027</div>
+
+<header class="top-bar">
+<div class="nav-pills">
+<button class="nav-btn active" id="navMailBtn" onclick="switchSlide('mailbox')" data-i18n="navMailbox">留言信箱</button>
+<button class="nav-btn" id="navTreeBtn" onclick="switchSlide('tree')" data-i18n="navTree">留言樹</button>
+</div>
+<div class="role-controls">
+<button class="icon-circle-btn" id="langBtn" onclick="cycleLanguage()" title="切換語言">繁</button>
+<button class="icon-circle-btn" id="roleIconBtn" onclick="toggleAdminRole()" title="切換身份">
+<svg viewBox="0 0 24 24">
+<path d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2c-4.1 0-7.5 2.1-7.5 4.8V20h15v-1.2c0-2.7-3.4-4.8-7.5-4.8Z"/>
+</svg>
+</button>
+<button class="icon-circle-btn" id="adminBackendBtn" style="display:none;" onclick="openAdminModal()" title="後台總覽">
+<svg viewBox="0 0 24 24">
+<path d="M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2Zm-6 8.5a1.5 1.5 0 1 1 1.5-1.5 1.5 1.5 0 0 1-1.5 1.5ZM9 8V6a3 3 0 0 1 6 0v2Z"/>
+</svg>
+</button>
+</div>
+</header>
+
+<button class="swipe-arrow right-arrow" id="arrowRight" onclick="switchSlide('tree')" title="去留言樹">➔</button>
+<button class="swipe-arrow left-arrow" id="arrowLeft" onclick="switchSlide('mailbox')" title="回留言信箱">➔</button>
+
+<main class="slider-viewport">
+<div class="slider-track" id="sliderTrack">
+
+```
+<!-- ================= 首屏：留言信箱 ================= -->
+<section class="slide-pane" id="mailboxPane">
+  <div class="mailbox-scene">
+    <div class="mailbox-anchor">
+      <div class="mailbox-stage" onclick="openLetterModal()" title="點擊寫信">
+        <div class="mailbox-halo"></div>
+        <svg class="mailbox-svg" viewBox="0 0 380 430">
+          <defs>
+            <linearGradient id="mailRed" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e55542"/>
+              <stop offset="52%" stop-color="#c63525"/>
+              <stop offset="100%" stop-color="#842015"/>
+            </linearGradient>
+            <linearGradient id="lanternBlue" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#6f8cff"/>
+              <stop offset="100%" stop-color="#2c3d99"/>
+            </linearGradient>
+          </defs>
+
+          <ellipse cx="190" cy="394" rx="112" ry="20" fill="#183e2b" opacity="0.9"/>
+          <ellipse cx="172" cy="392" rx="42" ry="14" fill="#64758c"/>
+          <ellipse cx="216" cy="395" rx="30" ry="12" fill="#4e5e75"/>
+
+          <g transform="translate(122,342)">
+            <rect x="14" y="24" width="12" height="26" rx="5" fill="#fff3df"/>
+            <ellipse cx="20" cy="24" rx="24" ry="14" fill="#d93829"/>
+            <circle cx="10" cy="22" r="3.5" fill="#fff"/>
+            <circle cx="25" cy="18" r="4" fill="#fff"/>
+            <circle cx="31" cy="27" r="3" fill="#fff"/>
+          </g>
+          <g transform="translate(226,350)">
+            <rect x="11" y="21" width="10" height="21" rx="4.5" fill="#fff3df"/>
+            <ellipse cx="16" cy="21" rx="20" ry="12" fill="#d93829"/>
+            <circle cx="8" cy="19" r="3" fill="#fff"/>
+            <circle cx="21" cy="18" r="3.5" fill="#fff"/>
+          </g>
+
+          <rect x="178" y="142" width="24" height="246" rx="7" fill="#6b4226" stroke="#43250f" stroke-width="3.5"/>
+          <path d="M190,382 C154,346 216,306 184,264 C152,222 218,192 184,158" stroke="#4eb34c" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="160" cy="340" rx="15" ry="8.5" transform="rotate(-30 160 340)" fill="#64cf5b"/>
+          <ellipse cx="218" cy="310" rx="15" ry="8.5" transform="rotate(28 218 310)" fill="#4eb548"/>
+          <ellipse cx="158" cy="266" rx="15" ry="8.5" transform="rotate(-25 158 266)" fill="#64cf5b"/>
+          <ellipse cx="216" cy="230" rx="15" ry="8.5" transform="rotate(25 216 230)" fill="#4eb548"/>
+          <ellipse cx="160" cy="184" rx="15" ry="8.5" transform="rotate(-28 160 184)" fill="#64cf5b"/>
+          <ellipse cx="216" cy="154" rx="16" ry="9" transform="rotate(22 216 154)" fill="#64cf5b"/>
+
+          <line x1="222" y1="190" x2="222" y2="218" stroke="#ffd166" stroke-width="3.5"/>
+          <rect x="208" y="218" width="28" height="38" rx="6" fill="url(#lanternBlue)" stroke="#ffe39e" stroke-width="2.5"/>
+          <line x1="216" y1="218" x2="216" y2="256" stroke="#ffe39e" stroke-width="1.8"/>
+          <line x1="228" y1="218" x2="228" y2="256" stroke="#ffe39e" stroke-width="1.8"/>
+
+          <path d="M108,172 L108,108 C108,64 156,48 198,48 C238,48 278,74 278,118 L278,172 C278,181 270,187 260,187 L126,187 C116,187 108,181 108,172 Z" fill="url(#mailRed)" stroke="#ffe39e" stroke-width="3.5"/>
+          <path d="M136,116 L250,116 L250,184 L136,184 Z" fill="#59130b" opacity="0.72"/>
+
+          <g transform="translate(156,98) rotate(-6)">
+            <rect x="0" y="0" width="74" height="54" rx="5" fill="#fff8e8" stroke="#d4a359" stroke-width="2"/>
+            <path d="M0,0 L37,28 L74,0" fill="none" stroke="#d4a359" stroke-width="2"/>
+            <polygon points="37,32 30,24 34,19 37,23 40,19 44,24" fill="#d93829"/>
+          </g>
+
+          <path d="M132,96 A18,18 0 1,0 150,122 A14,14 0 1,1 132,96 Z" fill="#ffd166"/>
+          <ellipse cx="128" cy="72" rx="12" ry="6" transform="rotate(-30 128 72)" fill="#64cf5b"/>
+          <ellipse cx="242" cy="64" rx="12" ry="6" transform="rotate(25 242 64)" fill="#64cf5b"/>
+        </svg>
+      </div>
+
+      <div class="mailbox-bottom-tip" data-i18n="mailboxTip">點擊信箱，給2027年的朋友寫一封信吧</div>
+
+      <svg class="star-girl-below" viewBox="0 0 180 220">
+        <defs>
+          <radialGradient id="girlStarGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff7b2" stop-opacity="1"/>
+            <stop offset="45%" stop-color="#ffd84d" stop-opacity="0.65"/>
+            <stop offset="100%" stop-color="#ffd84d" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="108" cy="28" r="30" fill="url(#girlStarGlow)"/>
+        <polygon points="108,10 113,21 125,22 116,30 119,42 108,35 97,42 100,30 91,22 103,21" fill="#ffe761"/>
+        <polygon points="48,64 50,69 55,71 50,73 48,78 46,73 41,71 46,69" fill="#5da9ff"/>
+        <polygon points="142,74 144,78 148,80 144,82 142,86 140,82 136,80 140,78" fill="#ff9f68"/>
+        <polygon points="42,124 44,128 48,130 44,132 42,136 40,132 36,130 40,128" fill="#ffd166"/>
+        <polygon points="148,118 150,122 154,124 150,126 148,130 146,126 142,124 146,122" fill="#63d6c8"/>
+        <path d="M94,58 L104,34 L109,35 L101,60 Z" fill="#f6e5c9"/>
+        <path d="M86,64 L108,62 L122,126 L72,128 Z" fill="#3a7fc2"/>
+        <path d="M78,95 L92,126 M96,82 L103,126 M112,92 L110,124" stroke="#234d80" stroke-width="3" stroke-linecap="round"/>
+        <rect x="86" y="126" width="8" height="34" rx="3" fill="#f6e5c9"/>
+        <rect x="100" y="126" width="8" height="34" rx="3" fill="#f6e5c9"/>
+        <path d="M84,156 L95,156 L95,186 L82,186 C80,174 82,164 84,156 Z" fill="#c94028"/>
+        <path d="M99,156 L110,156 L112,186 L99,186 Z" fill="#c94028"/>
+        <circle cx="97" cy="56" r="12" fill="#f6e5c9"/>
+        <path d="M74,58 Q78,38 96,42 Q114,38 118,58 Q124,68 114,74 Q102,64 94,74 Q80,68 74,58 Z" fill="#f5de8a"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 第二屏：留言树 ================= -->
+<section class="slide-pane" id="treePane">
+  <div class="tree-scene">
+    <div class="tree-stage">
+      <svg class="tree-svg" viewBox="0 0 760 960" preserveAspectRatio="xMidYMax meet">
+        <defs>
+          <linearGradient id="treeGreenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#58aa72"/>
+            <stop offset="55%" stop-color="#3f8f5c"/>
+            <stop offset="100%" stop-color="#2e7349"/>
+          </linearGradient>
+        </defs>
+
+        <g stroke="#1f1f1f" stroke-width="3.2" stroke-linejoin="round">
+          <path d="M366,676 L394,676 L390,782 L370,782 Z" fill="#fffdf7"/>
+          <line x1="376" y1="696" x2="376" y2="766" stroke-width="2.2"/>
+          <line x1="386" y1="704" x2="386" y2="760" stroke-width="2.2"/>
+
+          <path d="M322,782 L438,782 L420,902 C418,912 342,912 340,902 Z" fill="#fffdf7"/>
+          <path d="M326,802 L434,802 L431,822 L329,822 Z" fill="#dc4234"/>
+          <path d="M332,842 L428,842 L425,862 L335,862 Z" fill="#dc4234"/>
+          <path d="M338,878 L422,878 L419,896 L341,896 Z" fill="#dc4234"/>
+        </g>
+
+        <path d="M380,188 C368,224 352,244 298,250 C328,264 320,274 284,282 C324,294 320,310 292,322 L468,322 C440,310 436,294 476,282 C440,274 432,264 462,250 C408,244 392,224 380,188 Z"
+              fill="url(#treeGreenGrad)" stroke="#1d1d1d" stroke-width="3.6" stroke-linejoin="round"/>
+        <path d="M380,280 C356,314 326,330 246,334 C282,354 270,368 226,380 C276,396 270,414 236,432 L524,432 C490,414 484,396 534,380 C490,368 478,354 514,334 C434,330 404,314 380,280 Z"
+              fill="url(#treeGreenGrad)" stroke="#1d1d1d" stroke-width="3.6" stroke-linejoin="round"/>
+        <path d="M380,400 C350,436 310,454 208,458 C252,480 240,498 188,514 C248,532 240,552 202,574 L558,574 C520,552 512,532 572,514 C520,498 508,480 552,458 C450,454 410,436 380,400 Z"
+              fill="url(#treeGreenGrad)" stroke="#1d1d1d" stroke-width="3.6" stroke-linejoin="round"/>
+        <path d="M380,540 C346,578 300,596 184,602 C232,628 218,648 162,668 C228,688 220,710 178,734 L582,734 C540,710 532,688 598,668 C542,648 528,628 576,602 C460,596 414,578 380,540 Z"
+              fill="url(#treeGreenGrad)" stroke="#1d1d1d" stroke-width="3.6" stroke-linejoin="round"/>
+
+        <g fill="#fffdf7" stroke="none" opacity="0.92">
+          <circle cx="368" cy="256" r="3.5"/><circle cx="356" cy="292" r="3"/><circle cx="394" cy="286" r="3.2"/>
+          <circle cx="308" cy="364" r="4"/><circle cx="288" cy="392" r="3.5"/><circle cx="344" cy="352" r="3.2"/>
+          <circle cx="432" cy="366" r="3.8"/><circle cx="468" cy="384" r="3.2"/>
+          <circle cx="272" cy="478" r="4"/><circle cx="252" cy="534" r="3.5"/><circle cx="324" cy="492" r="3.2"/>
+          <circle cx="492" cy="486" r="4"/><circle cx="512" cy="536" r="3.5"/>
+          <circle cx="244" cy="626" r="4"/><circle cx="228" cy="686" r="3.8"/><circle cx="306" cy="634" r="3.2"/>
+          <circle cx="518" cy="632" r="4"/><circle cx="534" cy="692" r="3.8"/>
+          <circle cx="348" cy="716" r="3.5"/><circle cx="410" cy="720" r="3.5"/>
+          <line x1="292" y1="342" x2="286" y2="354" stroke="#fffdf7" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="454" y1="344" x2="460" y2="356" stroke="#fffdf7" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="268" y1="462" x2="262" y2="476" stroke="#fffdf7" stroke-width="3.8" stroke-linecap="round"/>
+          <line x1="488" y1="460" x2="494" y2="474" stroke="#fffdf7" stroke-width="3.8" stroke-linecap="round"/>
+          <line x1="232" y1="604" x2="226" y2="618" stroke="#fffdf7" stroke-width="3.8" stroke-linecap="round"/>
+          <line x1="526" y1="606" x2="532" y2="620" stroke="#fffdf7" stroke-width="3.8" stroke-linecap="round"/>
+        </g>
+
+        <g stroke="#1f1f1f" stroke-width="3" stroke-linejoin="round">
+          <g class="top-star-sway">
+            <polygon points="380,88 394,122 432,126 403,150 411,188 380,168 349,188 357,150 328,126 366,122"
+                     fill="#ffd23f" stroke-width="3.5"/>
+            <polygon points="366,186 394,186 402,212 358,212" fill="#ffd23f" stroke-width="3.2"/>
+          </g>
+          <g stroke-width="3.2" stroke-linecap="round">
+            <line x1="380" y1="64" x2="380" y2="76"/>
+            <line x1="332" y1="84" x2="344" y2="94"/>
+            <line x1="428" y1="84" x2="416" y2="94"/>
+            <line x1="312" y1="124" x2="324" y2="130"/>
+            <line x1="448" y1="124" x2="436" y2="130"/>
+          </g>
+
+          <line x1="328" y1="248" x2="328" y2="268"/>
+          <circle cx="328" cy="286" r="19" fill="#fffdf7"/>
+          <path d="M310,280 Q328,274 346,280 M309,290 Q328,296 347,290" fill="none" stroke="#d9483b" stroke-width="5"/>
+
+          <line x1="418" y1="286" x2="418" y2="304"/>
+          <circle cx="418" cy="324" r="20" fill="#fffdf7"/>
+          <circle cx="410" cy="318" r="4" fill="#d9483b" stroke="none"/>
+          <circle cx="426" cy="322" r="4.5" fill="#4c7db8" stroke="none"/>
+          <circle cx="416" cy="334" r="3.8" fill="#f5cb42" stroke="none"/>
+
+          <line x1="472" y1="296" x2="472" y2="314"/>
+          <circle cx="472" cy="332" r="18" fill="#d9483b"/>
+          <polygon points="472,322 476,330 484,331 478,337 479,345 472,341 465,345 466,337 460,331 468,330" fill="#fffdf7" stroke-width="2"/>
+
+          <line x1="328" y1="348" x2="328" y2="372"/>
+          <ellipse cx="328" cy="396" rx="18" ry="25" fill="#fffdf7"/>
+          <path d="M312,386 L344,378 M310,398 L346,388 M314,410 L342,402" stroke="#d99a26" stroke-width="6"/>
+          <path d="M316,378 L342,398" stroke="#4878b8" stroke-width="5"/>
+
+          <line x1="404" y1="356" x2="404" y2="378"/>
+          <path d="M404,378 C422,382 426,412 404,420 C382,412 386,382 404,378 Z" fill="#5c8ec4"/>
+          <circle cx="397" cy="400" r="2.4" fill="#1f1f1f" stroke="none"/>
+          <circle cx="411" cy="400" r="2.4" fill="#1f1f1f" stroke="none"/>
+          <path d="M399,406 Q404,411 409,406" fill="none" stroke-width="2.2"/>
+
+          <rect x="354" y="336" width="26" height="24" rx="3" fill="#dc4234"/>
+          <path d="M367,336 L367,360 M354,348 L380,348" stroke="#f5cb42" stroke-width="3"/>
+
+          <line x1="446" y1="398" x2="446" y2="422"/>
+          <circle cx="446" cy="446" r="22" fill="#fffdf7"/>
+          <circle cx="446" cy="446" r="7" fill="#dc4234" stroke="none"/>
+          <circle cx="446" cy="432" r="6" fill="#5c8ec4"/>
+          <circle cx="446" cy="460" r="6" fill="#5c8ec4"/>
+          <circle cx="432" cy="446" r="6" fill="#5c8ec4"/>
+          <circle cx="460" cy="446" r="6" fill="#5c8ec4"/>
+
+          <line x1="256" y1="452" x2="256" y2="474"/>
+          <ellipse cx="256" cy="498" rx="22" ry="17" fill="#dc4234"/>
+          <ellipse cx="256" cy="498" rx="13" ry="9" fill="#fffdf7" stroke-width="2"/>
+          <circle cx="256" cy="498" r="3.5" fill="#5c8ec4" stroke="none"/>
+
+          <line x1="384" y1="454" x2="384" y2="476"/>
+          <circle cx="384" cy="498" r="21" fill="#5c8ec4"/>
+          <path d="M365,488 L403,488 M364,498 L404,498 M365,508 L403,508" stroke="#ffd23f" stroke-width="6"/>
+
+          <line x1="456" y1="496" x2="456" y2="518"/>
+          <path d="M456,518 C472,522 472,540 456,544 C480,550 478,574 456,578 C434,574 432,550 456,544 C440,540 440,522 456,518 Z" fill="#fffdf7"/>
+          <path d="M444,530 L468,536 M438,556 L474,562" stroke="#dc4234" stroke-width="4"/>
+
+          <line x1="538" y1="528" x2="538" y2="554"/>
+          <circle cx="538" cy="576" r="20" fill="#ffd23f"/>
+          <circle cx="538" cy="576" r="8" fill="#e67e3c"/>
+
+          <line x1="346" y1="586" x2="346" y2="610"/>
+          <circle cx="346" cy="632" r="21" fill="#fffdf7"/>
+          <path d="M337,628 Q340,624 343,628 M349,628 Q352,624 355,628" fill="none" stroke-width="2.2"/>
+          <path d="M340,638 Q346,644 352,638" fill="none" stroke-width="2.2"/>
+          <circle cx="334" cy="635" r="2.8" fill="#f29ca8" stroke="none"/>
+          <circle cx="358" cy="635" r="2.8" fill="#f29ca8" stroke="none"/>
+
+          <line x1="258" y1="622" x2="258" y2="642"/>
+          <path d="M258,642 L274,672 L258,706 L242,672 Z" fill="#5c8ec4"/>
+          <circle cx="258" cy="674" r="7" fill="#ffd23f"/>
+
+          <line x1="502" y1="666" x2="502" y2="688"/>
+          <circle cx="502" cy="706" r="15" fill="#5c8ec4"/>
+          <path d="M502,696 L502,716 M492,706 L512,706" stroke="#fffdf7" stroke-width="2.5"/>
+
+          <line x1="422" y1="618" x2="422" y2="638"/>
+          <polygon points="422,638 428,650 442,652 432,662 435,676 422,668 409,676 412,662 402,652 416,650" fill="#fffdf7"/>
+
+          <line x1="176" y1="532" x2="176" y2="552"/>
+          <polygon points="176,552 182,564 196,566 186,576 189,590 176,582 163,590 166,576 156,566 170,564" fill="#dc4234"/>
+        </g>
+
+        <g fill="none" stroke="#1f1f1f" stroke-width="3.2" stroke-linecap="round">
+          <path d="M356,236 C305,252 292,304 338,334 C378,360 436,344 468,302 C486,278 462,262 436,272"/>
+          <path d="M212,430 C260,380 368,360 446,406 C502,436 548,410 586,436"/>
+          <path d="M172,596 C230,646 322,628 376,574 C424,526 492,536 542,582 C574,610 604,586 624,562"/>
+          <path d="M236,728 C248,688 214,670 180,690 C142,714 152,754 196,752"/>
+        </g>
+        <g fill="#ffd23f" stroke="#1f1f1f" stroke-width="2.2">
+          <circle cx="316" cy="274" r="5.5"/>
+          <circle cx="348" cy="336" r="5.5"/>
+          <circle cx="446" cy="364" r="5.5"/>
+          <circle cx="274" cy="396" r="5.5"/>
+          <circle cx="536" cy="414" r="5.5"/>
+          <circle cx="236" cy="616" r="5.5"/>
+          <circle cx="426" cy="536" r="5.5"/>
+          <circle cx="566" cy="598" r="5.5"/>
+          <circle cx="198" cy="742" r="5.5"/>
+        </g>
+
+        <text x="578" y="726" font-family="'ZCOOL KuaiLe', 'Varela Round', sans-serif" font-size="32" font-weight="600" fill="#1f1f1f" transform="rotate(-6 578 726)" opacity="0.85">Kira.Ov</text>
+      </svg>
+
+      <div class="wish-cards-layer" id="wishCardsLayer"></div>
+    </div>
+
+    <div class="tree-bottom-plus-wrap">
+      <button class="big-plus-btn" id="addWishPlusBtn" onclick="openAddWishModal()" title="添加留言卡">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+          <line x1="12" y1="4.5" x2="12" y2="19.5"/>
+          <line x1="4.5" y1="12" x2="19.5" y2="12"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
+```
+
+</div>
+</main>
+
+<!-- 1. 查看留言卡弹窗 -->
+<div class="modal-overlay" id="viewWishModal">
+<div class="paper-modal">
+<button class="modal-close" onclick="closeModal('viewWishModal')">✕</button>
+<h3 class="modal-title" data-i18n="viewWishTitle">留言樹 · 願望詳情</h3>
+<div class="view-wish-meta">
+<span id="viewWishAuthor">—— 阿星</span>
+<span id="viewWishTime">2027</span>
+</div>
+<div class="view-wish-body" id="viewWishContent"></div>
+<div class="view-wish-footer">
+<button class="starlight-btn" id="starlightBtn" onclick="addStarlightClick(event)">
+<span class="star-ico">✦</span>
+<span data-i18n="starlight">星光數</span>
+<span id="starlightCount">0</span>
+</button>
+</div>
+</div>
+</div>
+
+<!-- 2. 新增留言卡弹窗 -->
+<div class="modal-overlay" id="addWishModal">
+<div class="paper-modal">
+<button class="modal-close" onclick="closeModal('addWishModal')">✕</button>
+<h3 class="modal-title" data-i18n="addWishTitle">掛卡中...</h3>
+<div class="form-group">
+<label class="form-label" data-i18n="wishAuthorLabel">暱稱：</label>
+<input type="text" class="hand-input" id="wishAuthorInput" placeholder="例如：阿星" maxlength="12" data-i18n-placeholder="wishAuthorPlaceholder" />
+</div>
+<div class="form-group">
+<label class="form-label" data-i18n="wishContentLabel">留言卡內容：</label>
+<textarea class="hand-textarea" id="wishContentInput" placeholder="寫下你想留在樹上的話……" data-i18n-placeholder="wishContentPlaceholder"></textarea>
+</div>
+<div class="form-group">
+<label class="form-label" data-i18n="morandiLabel">留言卡顏色：</label>
+<div class="morandi-picker" id="morandiPicker"></div>
+</div>
+<div style="display:flex; justify-content:flex-end; gap:10px; margin-top:10px;">
+<button class="secondary-btn" onclick="closeModal('addWishModal')" data-i18n="cancel">取消</button>
+<button class="primary-btn" onclick="saveNewWishCard()" data-i18n="submit">提交</button>
+</div>
+</div>
+</div>
+
+<!-- 3. 写信给2027年的朋友 -->
+<div class="modal-overlay" id="letterModal">
+<div class="paper-modal letter-modal">
+<button class="modal-close" onclick="closeModal('letterModal')">✕</button>
+<h3 class="modal-title" data-i18n="writeModalTitle">寫信中...</h3>
+
+```
+<div class="form-group">
+  <label class="form-label" data-i18n="emailLabel">發送郵箱：</label>
+  <div class="email-free-row">
+    <input type="text" class="email-part-input" id="emailPrefix" placeholder="前綴（如 lin2027）" autocomplete="off" data-i18n-placeholder="emailPrefixPlaceholder" />
+    <span class="at-symbol">@</span>
+    <input type="text" class="email-part-input" id="emailSuffix" placeholder="自定義後綴（如 qq.com）" autocomplete="off" data-i18n-placeholder="emailSuffixPlaceholder" />
+  </div>
+  <div class="quick-email-row">
+    <button type="button" class="quick-email-btn" onclick="fillQuickEmail()">zoechanxh@gmail.com</button>
+  </div>
+  <div class="email-welcome-tip" data-i18n="emailWelcome">歡迎給我寫信✉️</div>
+  <div class="email-status" id="emailStatus"></div>
+</div>
+
+<div class="form-group">
+  <label class="form-label" data-i18n="replyEmailLabel">回信郵箱（選填）：</label>
+  <div class="email-free-row">
+    <input type="text" class="email-part-input" id="replyEmailPrefix" placeholder="前綴（選填）" autocomplete="off" data-i18n-placeholder="replyEmailPrefixPlaceholder" />
+    <span class="at-symbol">@</span>
+    <input type="text" class="email-part-input" id="replyEmailSuffix" placeholder="後綴（如 qq.com）" autocomplete="off" data-i18n-placeholder="replyEmailSuffixPlaceholder" />
+  </div>
+  <div class="email-status" id="replyEmailStatus"></div>
+</div>
+
+<div class="form-group">
+  <label class="form-label" data-i18n="sendTimeLabel">發送時間：</label>
+  <input type="datetime-local" class="hand-input" id="sendTimeInput" value="2027-01-01T00:00" />
+</div>
+
+<div class="form-group">
+  <label class="form-label" data-i18n="letterContentLabel">信件內容：</label>
+  <div class="editor-toolbar">
+    <button type="button" class="tool-btn" onclick="formatDoc('bold')"><b data-i18n="bold">加粗</b></button>
+    <button type="button" class="tool-btn" onclick="formatDoc('underline')"><u data-i18n="underline">下劃線</u></button>
+    <button type="button" class="tool-btn" onclick="formatColor('#b83b32')" style="color:#b83b32;" data-i18n="red">紅</button>
+    <button type="button" class="tool-btn" onclick="formatColor('#265c9e')" style="color:#265c9e;" data-i18n="blue">藍</button>
+    <button type="button" class="tool-btn" onclick="formatColor('#266b4a')" style="color:#266b4a;" data-i18n="green">綠</button>
+    <button type="button" class="tool-btn" onclick="formatColor('#2a211c')" style="color:#2a211c;" data-i18n="ink">墨</button>
+    <button type="button" class="tool-btn" id="voiceBtn" onclick="toggleVoiceInput()">語音輸入</button>
+  </div>
+  <div class="letter-editor" id="letterEditor" contenteditable="true" data-placeholder="hihi, 2027快樂呀…" data-i18n-placeholder="letterPlaceholder"></div>
+</div>
+
+<div class="letter-actions">
+  <button class="secondary-btn" onclick="closeModal('letterModal')" data-i18n="cancel">取消</button>
+  <button class="primary-btn" onclick="submitLetter()" data-i18n="submitLetter">提交信件</button>
+</div>
+```
+
+</div>
+</div>
+
+<!-- 4. 管理员后台弹窗 -->
+<div class="modal-overlay" id="adminModal">
+<div class="paper-modal admin-modal">
+<button class="modal-close" onclick="closeModal('adminModal')">✕</button>
+<div class="admin-header-row">
+<h3 class="modal-title" data-i18n="adminTitle">管理員後台 · 全部內容總覽</h3>
+</div>
+<div class="admin-tabs">
+<div class="admin-tab-left">
+<button class="admin-tab-btn active" id="tabWishesBtn" onclick="switchAdminTab('wishes')"><span data-i18n="adminTabWishes">留言樹</span> (<span id="wishCount">0</span>)</button>
+<button class="admin-tab-btn" id="tabLettersBtn" onclick="switchAdminTab('letters')"><span data-i18n="adminTabLetters">留言信箱</span> (<span id="letterCount">0</span>)</button>
+</div>
+<button class="export-zip-btn" id="exportZipBtn" onclick="exportAllToZip()" data-i18n="exportZip">📦 導出 PNG + Excel (ZIP)</button>
+</div>
+<div class="admin-list" id="adminListContainer"></div>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const I18N = {
+zhHant: {
+pageTitle: '2027 · 留言樹與留言信箱',
+navMailbox: '留言信箱',
+navTree: '留言樹',
+mailboxTip: '點擊信箱，給2027年的朋友寫一封信吧',
+switchLang: '切換語言',
+roleTitle: '切換身份',
+backendTitle: '後台總覽',
+writeModalTitle: '寫信中...',
+emailLabel: '發送郵箱：',
+replyEmailLabel: '回信郵箱（選填）：',
+replyEmailPrefixPlaceholder: '前綴（選填）',
+replyEmailSuffixPlaceholder: '後綴（如 qq.com）',
+emailPrefixPlaceholder: '前綴（如 lin2027）',
+emailSuffixPlaceholder: '自定義後綴（如 qq.com）',
+emailWelcome: '歡迎給我寫信✉️',
+sendTimeLabel: '發送時間：',
+letterContentLabel: '信件內容：',
+bold: '加粗',
+underline: '下劃線',
+red: '紅',
+blue: '藍',
+green: '綠',
+ink: '墨',
+voiceInput: '語音輸入',
+voiceListening: '聆聽中（點擊停止）',
+cancel: '取消',
+submitLetter: '提交信件',
+viewWishTitle: '留言樹 · 願望詳情',
+starlight: '星光數',
+addWishTitle: '掛卡中...',
+wishAuthorLabel: '暱稱：',
+wishAuthorPlaceholder: '例如：阿星',
+wishContentLabel: '留言卡內容：',
+wishContentPlaceholder: '寫下你想留在樹上的話……',
+morandiLabel: '留言卡顏色：',
+submit: '提交',
+adminTitle: '管理員後台 · 全部內容總覽',
+adminTabWishes: '留言樹',
+adminTabLetters: '留言信箱',
+exportZip: '📦 導出 PNG + Excel (ZIP)',
+noWishes: '暫無留言卡',
+noLetters: '暫無信件',
+delete: '刪除',
+nameLabel: '名字：',
+dateLabel: '建立日期：',
+starsLabel: '星光數：',
+emailLabelAdmin: '郵箱：',
+sendDateLabel: '發送日期：',
+createdLabel: '建立時間：',
+letterPlaceholder: 'hihi, 2027快樂呀…',
+emailValidPrefix: '✓ 標準郵箱：',
+emailInvalid: '請輸入標準郵箱前綴與自定義後綴',
+toastNeedAdmin: '請先登錄管理員賬號',
+toastNoExport: '當前沒有可導出的內容',
+toastExporting: '正在生成高清 PNG 與 Excel 匯總壓縮包…',
+toastExported: '已打包導出 {count} 個文件 (PNG + Excel) 📦',
+toastAdminPrompt: '請輸入管理員代碼：',
+toastAdminOk: '管理員身份已驗證',
+toastGuest: '已切換為訪客',
+toastCodeWrong: '代碼不正確',
+toastWishContentEmpty: '請先寫下願望內容',
+toastWishAdded: '留言卡已掛上樹',
+toastWishDeleted: '已刪除該留言卡',
+toastLetterDeleted: '已刪除該信件',
+toastLetterSealed: '信件已封存，將在2027準時送達',
+toastNeedEmail: '請填寫完整的郵箱前綴與後綴',
+toastNeedTime: '請選擇發送時間',
+toastNeedContent: '信件內容不能為空',
+toastNoSpeechSupport: '當前瀏覽器不支持語音輸入，建議使用 Chrome / Edge',
+toastStartSpeak: '請開始說話',
+toastVoiceError: '語音輸入未開啟或麥克風受限',
+toastQuickEmailFilled: '已填入 zoechanxh@gmail.com'
+},
+zhHans: {
+pageTitle: '2027 · 留言树与留言信箱',
+navMailbox: '留言信箱',
+navTree: '留言树',
+mailboxTip: '点击信箱，给2027年的朋友写一封信吧',
+switchLang: '切换语言',
+roleTitle: '切换身份',
+backendTitle: '后台总览',
+writeModalTitle: '写信中...',
+emailLabel: '发送邮箱：',
+replyEmailLabel: '回信邮箱（选填）：',
+replyEmailPrefixPlaceholder: '前缀（选填）',
+replyEmailSuffixPlaceholder: '后缀（如 qq.com）',
+emailPrefixPlaceholder: '前缀（如 lin2027）',
+emailSuffixPlaceholder: '自定义后缀（如 qq.com）',
+emailWelcome: '欢迎给我写信✉️',
+sendTimeLabel: '发送时间：',
+letterContentLabel: '信件内容：',
+bold: '加粗',
+underline: '下划线',
+red: '红',
+blue: '蓝',
+green: '绿',
+ink: '墨',
+voiceInput: '语音输入',
+voiceListening: '聆听中（点击停止）',
+cancel: '取消',
+submitLetter: '提交信件',
+viewWishTitle: '留言树 · 愿望详情',
+starlight: '星光数',
+addWishTitle: '挂卡中...',
+wishAuthorLabel: '昵称：',
+wishAuthorPlaceholder: '例如：阿星',
+wishContentLabel: '留言卡内容：',
+wishContentPlaceholder: '写下你想留在树上的话……',
+morandiLabel: '留言卡颜色：',
+submit: '提交',
+adminTitle: '管理员后台 · 全部内容总览',
+adminTabWishes: '留言树',
+adminTabLetters: '留言信箱',
+exportZip: '📦 导出 PNG + Excel (ZIP)',
+noWishes: '暂无留言卡',
+noLetters: '暂无信件',
+delete: '删除',
+nameLabel: '名字：',
+dateLabel: '建立日期：',
+starsLabel: '星光数：',
+emailLabelAdmin: '邮箱：',
+sendDateLabel: '发送日期：',
+createdLabel: '建立时间：',
+letterPlaceholder: 'hihi, 2027快乐呀…',
+emailValidPrefix: '✓ 标准邮箱：',
+emailInvalid: '请输入标准邮箱前缀与自定义后缀',
+toastNeedAdmin: '请先登录管理员账号',
+toastNoExport: '当前没有可导出的内容',
+toastExporting: '正在生成高清 PNG 与 Excel 汇总压缩包…',
+toastExported: '已打包导出 {count} 个文件 (PNG + Excel) 📦',
+toastAdminPrompt: '请输入管理员代码：',
+toastAdminOk: '管理员身份已验证',
+toastGuest: '已切换为访客',
+toastCodeWrong: '代码不正确',
+toastWishContentEmpty: '请先写下愿望内容',
+toastWishAdded: '留言卡已挂上树',
+toastWishDeleted: '已删除该留言卡',
+toastLetterDeleted: '已删除该信件',
+toastLetterSealed: '信件已封存，将在2027准时送达',
+toastNeedEmail: '请填写完整的邮箱前缀与后缀',
+toastNeedTime: '请选择发送时间',
+toastNeedContent: '信件内容不能为空',
+toastNoSpeechSupport: '当前浏览器不支持语音输入，建议使用 Chrome / Edge',
+toastStartSpeak: '请开始说话',
+toastVoiceError: '语音输入未开启或麦克风受限',
+toastQuickEmailFilled: '已填入 zoechanxh@gmail.com'
+},
+en: {
+pageTitle: '2027 · Message Tree & Mailbox',
+navMailbox: 'Mailbox',
+navTree: 'Message Tree',
+mailboxTip: 'Click the mailbox to write a letter to a friend in 2027',
+switchLang: 'Switch language',
+roleTitle: 'Switch role',
+backendTitle: 'Admin overview',
+writeModalTitle: 'Writing...',
+emailLabel: 'Sender email:',
+replyEmailLabel: 'Reply email (optional):',
+replyEmailPrefixPlaceholder: 'Prefix (optional)',
+replyEmailSuffixPlaceholder: 'Suffix (e.g. qq.com)',
+emailPrefixPlaceholder: 'Prefix (e.g. lin2027)',
+emailSuffixPlaceholder: 'Custom suffix (e.g. qq.com)',
+emailWelcome: 'Feel free to write to me ✉️',
+sendTimeLabel: 'Send time:',
+letterContentLabel: 'Letter content:',
+bold: 'Bold',
+underline: 'Underline',
+red: 'Red',
+blue: 'Blue',
+green: 'Green',
+ink: 'Ink',
+voiceInput: 'Voice input',
+voiceListening: 'Listening (click to stop)',
+cancel: 'Cancel',
+submitLetter: 'Submit',
+viewWishTitle: 'Message Tree · Wish Details',
+starlight: 'Stars',
+addWishTitle: 'Hanging card...',
+wishAuthorLabel: 'Nickname:',
+wishAuthorPlaceholder: 'e.g. A Xing',
+wishContentLabel: 'Card content:',
+wishContentPlaceholder: 'Write what you want to leave on the tree...',
+morandiLabel: 'Card color:',
+submit: 'Submit',
+adminTitle: 'Admin Overview · All Content',
+adminTabWishes: 'Message Tree',
+adminTabLetters: 'Mailbox',
+exportZip: '📦 Export PNG + Excel (ZIP)',
+noWishes: 'No wish cards yet',
+noLetters: 'No letters yet',
+delete: 'Delete',
+nameLabel: 'Name: ',
+dateLabel: 'Created: ',
+starsLabel: 'Stars: ',
+emailLabelAdmin: 'Email: ',
+sendDateLabel: 'Send date: ',
+createdLabel: 'Created at: ',
+letterPlaceholder: 'hihi, happy 2027...',
+emailValidPrefix: '✓ Valid email: ',
+emailInvalid: 'Enter a valid email prefix and suffix',
+toastNeedAdmin: 'Please log in as admin first',
+toastNoExport: 'Nothing to export',
+toastExporting: 'Generating HD PNG and Excel ZIP...',
+toastExported: 'Exported {count} files (PNG + Excel) 📦',
+toastAdminPrompt: 'Enter admin code:',
+toastAdminOk: 'Admin verified',
+toastGuest: 'Switched to guest',
+toastCodeWrong: 'Incorrect code',
+toastWishContentEmpty: 'Please write your wish first',
+toastWishAdded: 'Wish card added to the tree',
+toastWishDeleted: 'Wish card deleted',
+toastLetterDeleted: 'Letter deleted',
+toastLetterSealed: 'Letter sealed and will be delivered in 2027',
+toastNeedEmail: 'Please fill in both email prefix and suffix',
+toastNeedTime: 'Please choose a send time',
+toastNeedContent: 'Letter content cannot be empty',
+toastNoSpeechSupport: 'Voice input is not supported. Please use Chrome / Edge',
+toastStartSpeak: 'Start speaking',
+toastVoiceError: 'Voice input is unavailable or microphone is restricted',
+toastQuickEmailFilled: 'Filled zoechanxh@gmail.com'
+}
+};
+
+let currentLang = 'zhHant';
+try {
+const savedLang = localStorage.getItem('wish2027_lang');
+if (savedLang && I18N[savedLang]) currentLang = savedLang;
+} catch (e) {}
+
+function t(key, vars) {
+let str = (I18N[currentLang] && I18N[currentLang][key]) || I18N.zhHant[key] || key;
+if (vars) {
+Object.keys(vars).forEach(k => {
+str = str.replace(new RegExp('\\{' + k + '\\}', 'g'), vars[k]);
+});
+}
+return str;
+}
+
+function applyLanguage() {
+document.querySelectorAll('[data-i18n]').forEach(el => {
+el.textContent = t(el.getAttribute('data-i18n'));
+});
+document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+const key = el.getAttribute('data-i18n-placeholder');
+if (el.hasAttribute('data-placeholder')) {
+el.setAttribute('data-placeholder', t(key));
+} else {
+el.setAttribute('placeholder', t(key));
+}
+});
+document.title = t('pageTitle');
+
+```
+const langBtn = document.getElementById('langBtn');
+if (langBtn) {
+  langBtn.textContent = currentLang === 'zhHant' ? '繁' : (currentLang === 'zhHans' ? '简' : 'EN');
+  langBtn.title = t('switchLang');
+}
+const roleBtn = document.getElementById('roleIconBtn');
+if (roleBtn) roleBtn.title = t('roleTitle');
+const backendBtn = document.getElementById('adminBackendBtn');
+if (backendBtn) backendBtn.title = t('backendTitle');
+
+const voiceBtn = document.getElementById('voiceBtn');
+if (voiceBtn) {
+  voiceBtn.textContent = isRecording ? t('voiceListening') : t('voiceInput');
+}
+if (isAdmin) renderAdminList();
+if (emailPrefixInput && (emailPrefixInput.value || emailSuffixInput.value)) {
+  validateEmailLive();
+}
+if (typeof validateReplyEmailLive === 'function') validateReplyEmailLive();
+```
+
+}
+
+function cycleLanguage() {
+const order = ['zhHant', 'zhHans', 'en'];
+currentLang = order[(order.indexOf(currentLang) + 1) % order.length];
+try { localStorage.setItem('wish2027_lang', currentLang); } catch (e) {}
+applyLanguage();
+}
+
+const MORANDI_GRADIENTS = [
+'linear-gradient(135deg, #dec3c6 0%, #c29fa4 100%)',
+'linear-gradient(135deg, #b8c9d9 0%, #93acc4 100%)',
+'linear-gradient(135deg, #bfd0c2 0%, #99b29d 100%)',
+'linear-gradient(135deg, #cfc4dc 0%, #ad9ec2 100%)',
+'linear-gradient(135deg, #e4d5bf 0%, #cbb292 100%)',
+'linear-gradient(135deg, #e6cba8 0%, #c9a274 100%)',
+'linear-gradient(135deg, #bad0ce 0%, #93b0ae 100%)',
+'linear-gradient(135deg, #d8bfd2 0%, #b794b0 100%)'
+];
+
+const STORAGE_WISH_KEY = 'wish2027_morandi_cards_v3';
+const STORAGE_LETTER_KEY = 'wish2027_letters_v3';
+const ADMIN_CODE = '20270501';
+let isAdmin = false;
+
+const defaultWishes = [
+{ id: 'w1', author: '阿星', content: '2027年要去看一次极光，平安喜乐！', time: '2027 · 新年', date: '2026-12-29', bg: MORANDI_GRADIENTS[0], x: 30, y: 33, starlights: 6 },
+{ id: 'w2', author: '林间鹿', content: '考上心仪的学校，勇敢做自己！', time: '2027 · 春', date: '2026-12-29', bg: MORANDI_GRADIENTS[1], x: 62, y: 26, starlights: 3 },
+{ id: 'w3', author: '南风', content: '和重要的人一起看很多次日落。', time: '2027 · 夏', date: '2026-12-29', bg: MORANDI_GRADIENTS[2], x: 26, y: 52, starlights: 8 },
+{ id: 'w4', author: '小橙', content: '2027年暴富，家人健健康康！', time: '2027 · 秋', date: '2026-12-29', bg: MORANDI_GRADIENTS[3], x: 70, y: 50, starlights: 5 },
+{ id: 'w5', author: '追光者', content: '把想做的事都实现，不负韶华。', time: '2027 · 冬', date: '2026-12-29', bg: MORANDI_GRADIENTS[4], x: 47, y: 40, starlights: 4 }
+];
+
+const defaultLetters = [
+{
+id: 'l1',
+author: '阿星',
+email: 'future2027@qq.com',
+replyEmail: '',
+sendTime: '2027-01-01T00:00',
+date: '2026-12-29',
+contentHtml: '<b>亲爱的2027年朋友：</b><br>见字如面！愿你在新的一年里，眼里有星辰，脚下有远方。',
+contentText: '亲爱的2027年朋友：见字如面！愿你在新的一年里，眼里有星辰，脚下有远方。',
+createdAt: '2026-12-29 20:00'
+}
+];
+
+function loadWishes() {
+try {
+const raw = localStorage.getItem(STORAGE_WISH_KEY);
+return raw ? JSON.parse(raw) : defaultWishes;
+} catch { return defaultWishes; }
+}
+function saveWishes(list) { localStorage.setItem(STORAGE_WISH_KEY, JSON.stringify(list)); }
+function loadLetters() {
+try {
+const raw = localStorage.getItem(STORAGE_LETTER_KEY);
+return raw ? JSON.parse(raw) : defaultLetters;
+} catch { return defaultLetters; }
+}
+function saveLetters(list) { localStorage.setItem(STORAGE_LETTER_KEY, JSON.stringify(list)); }
+
+let wishes = loadWishes();
+let letters = loadLetters();
+let activeViewingWish = null;
+
+function escapeHtml(str) {
+return String(str).replace(/[&<>"']/g, s => ({ '&':'&','<':'<','>':'>','"':'"',"'":''' }[s]));
+}
+
+function initBgMotifs() {
+const layer = document.getElementById('bgMotifLayer');
+layer.innerHTML = '';
+const symbols = ['✦', '✧', '★', '⋆', '·', '♡', '♥', '✩'];
+const count = 42;
+for (let i = 0; i < count; i++) {
+const el = document.createElement('span');
+const isHeart = i % 5 === 0;
+const isShooting = i % 11 === 0;
+el.className = 'bg-motif' + (isHeart ? ' heart' : '') + (isShooting ? ' shooting' : '');
+if (!isShooting) {
+el.textContent = isHeart ? (i % 2 === 0 ? '♡' : '♥') : symbols[i % symbols.length];
+el.style.left = (Math.random() * 95) + 'vw';
+el.style.top = (Math.random() * 94) + 'vh';
+el.style.fontSize = (isHeart ? (11 + Math.random() * 10) : (9 + Math.random() * 11)) + 'px';
+el.style.opacity = (0.16 + Math.random() * 0.24).toFixed(2);
+} else {
+el.style.left = (15 + Math.random() * 78) + 'vw';
+el.style.top = (6 + Math.random() * 55) + 'vh';
+}
+el.style.animationDelay = (Math.random() * 4.5).toFixed(2) + 's';
+el.style.animationDuration = (3.6 + Math.random() * 3.8).toFixed(2) + 's';
+layer.appendChild(el);
+}
+const extra = [
+{ ch: '♡', x: 12, y: 18, s: 16 }, { ch: '♡', x: 86, y: 24, s: 15 },
+{ ch: '✦', x: 8, y: 62, s: 14 }, { ch: '✦', x: 91, y: 66, s: 14 },
+{ ch: '✧', x: 48, y: 9, s: 13 }, { ch: '♡', x: 52, y: 88, s: 16 },
+{ ch: '★', x: 16, y: 82, s: 12 }, { ch: '★', x: 82, y: 84, s: 12 }
+];
+extra.forEach((m, idx) => {
+const el = document.createElement('span');
+el.className = 'bg-motif' + (m.ch === '♡' ? ' heart' : '');
+el.textContent = m.ch;
+el.style.left = m.x + 'vw';
+el.style.top = m.y + 'vh';
+el.style.fontSize = m.s + 'px';
+el.style.opacity = '0.22';
+el.style.animationDelay = (idx * 0.5) + 's';
+layer.appendChild(el);
+});
+}
+
+function renderWishCards() {
+const layer = document.getElementById('wishCardsLayer');
+if (!layer) return;
+layer.innerHTML = '';
+const fallbackPos = [
+{ x: 30, y: 33 }, { x: 62, y: 26 }, { x: 26, y: 52 },
+{ x: 70, y: 50 }, { x: 47, y: 40 }, { x: 38, y: 24 },
+{ x: 58, y: 44 }, { x: 34, y: 60 }, { x: 52, y: 58 }
+];
+wishes.forEach((w, idx) => {
+const node = document.createElement('div');
+node.className = 'wish-card-node';
+const pos = (w.x && w.y) ? { x: w.x, y: w.y } : fallbackPos[idx % fallbackPos.length];
+node.style.left = pos.x + '%';
+node.style.top = pos.y + '%';
+node.innerHTML =         `<div class="card-hook"></div>         <div class="mini-name-card" style="background:${w.bg || MORANDI_GRADIENTS[0]}">${escapeHtml(w.author)}</div>`      ;
+node.addEventListener('click', (e) => {
+e.stopPropagation();
+spawnNaturalFirework(e.clientX, e.clientY, 18);
+openViewWishModal(w);
+});
+layer.appendChild(node);
+});
+}
+
+let selectedMorandiBg = MORANDI_GRADIENTS[0];
+
+function initMorandiPicker() {
+const picker = document.getElementById('morandiPicker');
+if (!picker) return;
+picker.innerHTML = '';
+MORANDI_GRADIENTS.forEach((bg, idx) => {
+const dot = document.createElement('div');
+dot.className = 'morandi-dot' + (idx === 0 ? ' selected' : '');
+dot.style.background = bg;
+dot.addEventListener('click', () => {
+document.querySelectorAll('.morandi-dot').forEach(d => d.classList.remove('selected'));
+dot.classList.add('selected');
+selectedMorandiBg = bg;
+});
+picker.appendChild(dot);
+});
+}
+
+function openViewWishModal(wish) {
+activeViewingWish = wish;
+document.getElementById('viewWishAuthor').textContent = '—— ' + wish.author;
+document.getElementById('viewWishTime').textContent = wish.createdAt || wish.date || '2027';
+document.getElementById('viewWishContent').textContent = wish.content;
+document.getElementById('starlightCount').textContent = wish.starlights || 0;
+openModal('viewWishModal');
+}
+
+function addStarlightClick() {
+if (!activeViewingWish) return;
+activeViewingWish.starlights = (activeViewingWish.starlights || 0) + 1;
+document.getElementById('starlightCount').textContent = activeViewingWish.starlights;
+saveWishes(wishes);
+const btn = document.getElementById('starlightBtn');
+btn.classList.remove('pop');
+void btn.offsetWidth;
+btn.classList.add('pop');
+const rect = btn.getBoundingClientRect();
+for (let i = 0; i < 5; i++) {
+const star = document.createElement('span');
+star.className = 'floating-star-fx';
+star.textContent = i % 2 === 0 ? '✦' : '★';
+star.style.left = (rect.left + rect.width * (0.2 + Math.random() * 0.6)) + 'px';
+star.style.top = (rect.top - 4) + 'px';
+star.style.animationDelay = (i * 0.05) + 's';
+document.body.appendChild(star);
+setTimeout(() => star.remove(), 850);
+}
+}
+
+function openAddWishModal() {
+document.getElementById('wishAuthorInput').value = '';
+document.getElementById('wishContentInput').value = '';
+openModal('addWishModal');
+setTimeout(() => document.getElementById('wishAuthorInput').focus(), 180);
+}
+
+function formatDateYMD(d = new Date()) {
+const y = d.getFullYear();
+const m = String(d.getMonth() + 1).padStart(2, '0');
+const day = String(d.getDate()).padStart(2, '0');
+return `${y}-${m}-${day}`;
+}
+
+function saveNewWishCard() {
+const author = document.getElementById('wishAuthorInput').value.trim() || '旅人';
+const content = document.getElementById('wishContentInput').value.trim();
+if (!content) { showToast(t('toastWishContentEmpty')); return; }
+const now = new Date();
+const newWish = {
+id: 'w' + Date.now(),
+author,
+content,
+time: '2027',
+date: formatDateYMD(now),
+createdAt: now.toLocaleString('zh-CN', { hour12: false }),
+bg: selectedMorandiBg,
+starlights: 0
+};
+wishes.push(newWish);
+saveWishes(wishes);
+renderWishCards();
+closeModal('addWishModal');
+showToast(t('toastWishAdded'));
+launchRightFireworkCluster();
+}
+
+let currentSlide = 'mailbox';
+
+function switchSlide(target) {
+currentSlide = target;
+const track = document.getElementById('sliderTrack');
+const navTree = document.getElementById('navTreeBtn');
+const navMail = document.getElementById('navMailBtn');
+const arrowRight = document.getElementById('arrowRight');
+const arrowLeft = document.getElementById('arrowLeft');
+
+```
+if (target === 'tree') {
+  track.classList.add('slide-tree');
+  navMail.classList.remove('active');
+  navTree.classList.add('active');
+  arrowRight.style.display = 'none';
+  arrowLeft.style.display = 'flex';
+  launchRightFireworkCluster();
+} else {
+  track.classList.remove('slide-tree');
+  navTree.classList.remove('active');
+  navMail.classList.add('active');
+  arrowLeft.style.display = 'none';
+  arrowRight.style.display = 'flex';
+}
+```
+
+}
+
+function openLetterModal() { openModal('letterModal'); }
+
+const emailPrefixInput = document.getElementById('emailPrefix');
+const emailSuffixInput = document.getElementById('emailSuffix');
+const emailStatus = document.getElementById('emailStatus');
+
+function validateEmailLive() {
+let prefix = emailPrefixInput.value.trim();
+let suffix = emailSuffixInput.value.trim().replace(/^@+/, '');
+if (prefix.includes('@')) {
+const parts = prefix.split('@');
+emailPrefixInput.value = parts[0];
+if (parts[1]) emailSuffixInput.value = parts.slice(1).join('@');
+prefix = parts[0];
+}
+if (!prefix && !suffix) { emailStatus.textContent = ''; return false; }
+const full = `${prefix}@${suffix}`;
+const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+if (emailRegex.test(full)) {
+emailStatus.textContent = t('emailValidPrefix') + full;
+emailStatus.style.color = '#266b4a';
+return true;
+} else {
+emailStatus.textContent = t('emailInvalid');
+emailStatus.style.color = '#b83b32';
+return false;
+}
+}
+
+function validateReplyEmailLive() {
+const prefixEl = document.getElementById('replyEmailPrefix');
+const suffixEl = document.getElementById('replyEmailSuffix');
+const statusEl = document.getElementById('replyEmailStatus');
+if (!prefixEl || !suffixEl || !statusEl) return;
+let prefix = prefixEl.value.trim();
+let suffix = suffixEl.value.trim().replace(/^@+/, '');
+if (prefix.includes('@')) {
+const parts = prefix.split('@');
+prefixEl.value = parts[0];
+if (parts[1]) suffixEl.value = parts.slice(1).join('@');
+prefix = parts[0];
+}
+if (!prefix && !suffix) { statusEl.textContent = ''; return; }
+if (!prefix && suffix) { statusEl.textContent = ''; return; }
+const full = `${prefix}@${suffix}`;
+const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+if (emailRegex.test(full)) {
+statusEl.textContent = '✓ ' + full;
+statusEl.style.color = '#266b4a';
+} else {
+statusEl.textContent = t('emailInvalid');
+statusEl.style.color = '#b83b32';
+}
+}
+
+function fillQuickEmail() {
+emailPrefixInput.value = 'zoechanxh';
+emailSuffixInput.value = 'gmail.com';
+validateEmailLive();
+showToast(t('toastQuickEmailFilled'));
+}
+
+emailPrefixInput.addEventListener('input', validateEmailLive);
+emailSuffixInput.addEventListener('input', validateEmailLive);
+const replyEmailPrefixEl = document.getElementById('replyEmailPrefix');
+const replyEmailSuffixEl = document.getElementById('replyEmailSuffix');
+if (replyEmailPrefixEl) replyEmailPrefixEl.addEventListener('input', validateReplyEmailLive);
+if (replyEmailSuffixEl) replyEmailSuffixEl.addEventListener('input', validateReplyEmailLive);
+
+function formatDoc(cmd) {
+document.execCommand(cmd, false, null);
+document.getElementById('letterEditor').focus();
+}
+
+function formatColor(color) {
+document.execCommand('foreColor', false, color);
+document.getElementById('letterEditor').focus();
+}
+
+let recognition = null;
+let isRecording = false;
+
+function toggleVoiceInput() {
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+const voiceBtn = document.getElementById('voiceBtn');
+const editor = document.getElementById('letterEditor');
+if (!SpeechRecognition) {
+showToast(t('toastNoSpeechSupport'));
+return;
+}
+if (isRecording && recognition) {
+recognition.stop();
+isRecording = false;
+voiceBtn.classList.remove('recording');
+voiceBtn.textContent = t('voiceInput');
+return;
+}
+recognition = new SpeechRecognition();
+recognition.lang = 'zh-CN';
+recognition.continuous = true;
+recognition.interimResults = false;
+recognition.onstart = () => {
+isRecording = true;
+voiceBtn.classList.add('recording');
+voiceBtn.textContent = t('voiceListening');
+showToast(t('toastStartSpeak'));
+};
+recognition.onresult = (event) => {
+let transcript = '';
+for (let i = event.resultIndex; i < event.results.length; i++) {
+transcript += event.results[i][0].transcript;
+}
+editor.innerHTML += escapeHtml(transcript);
+editor.scrollTop = editor.scrollHeight;
+};
+recognition.onerror = () => {
+isRecording = false;
+voiceBtn.classList.remove('recording');
+voiceBtn.textContent = t('voiceInput');
+showToast(t('toastVoiceError'));
+};
+recognition.onend = () => {
+isRecording = false;
+voiceBtn.classList.remove('recording');
+voiceBtn.textContent = t('voiceInput');
+};
+recognition.start();
+}
+
+function submitLetter() {
+const prefix = emailPrefixInput.value.trim();
+const suffix = emailSuffixInput.value.trim().replace(/^@+/, '');
+const sendTime = document.getElementById('sendTimeInput').value;
+const editor = document.getElementById('letterEditor');
+const contentHtml = editor.innerHTML.trim();
+const plainText = editor.textContent.trim();
+
+```
+const replyPrefixEl = document.getElementById('replyEmailPrefix');
+const replySuffixEl = document.getElementById('replyEmailSuffix');
+const replyPrefix = replyPrefixEl ? replyPrefixEl.value.trim() : '';
+const replySuffix = replySuffixEl ? replySuffixEl.value.trim().replace(/^@+/, '') : '';
+const replyEmail = (replyPrefix && replySuffix) ? `${replyPrefix}@${replySuffix}` : '';
+
+if (!validateEmailLive() || !prefix || !suffix) {
+  showToast(t('toastNeedEmail'));
+  emailPrefixInput.focus();
+  return;
+}
+if (!sendTime) { showToast(t('toastNeedTime')); return; }
+if (!plainText) { showToast(t('toastNeedContent')); editor.focus(); return; }
+
+const now = new Date();
+const newLetter = {
+  id: 'l' + Date.now(),
+  author: prefix,
+  email: `${prefix}@${suffix}`,
+  replyEmail,
+  sendTime,
+  date: formatDateYMD(now),
+  contentHtml,
+  contentText: plainText,
+  createdAt: now.toLocaleString('zh-CN', { hour12: false })
+};
+letters.push(newLetter);
+saveLetters(letters);
+emailPrefixInput.value = '';
+if (replyPrefixEl) replyPrefixEl.value = '';
+editor.innerHTML = '';
+emailStatus.textContent = '';
+const replyStatusEl = document.getElementById('replyEmailStatus');
+if (replyStatusEl) replyStatusEl.textContent = '';
+closeModal('letterModal');
+showToast(t('toastLetterSealed'));
+launchRightFireworkCluster();
+```
+
+}
+
+function toggleAdminRole() {
+if (isAdmin) {
+isAdmin = false;
+updateRoleUI();
+showToast(t('toastGuest'));
+closeModal('adminModal');
+} else {
+const code = prompt(t('toastAdminPrompt'));
+if (code === ADMIN_CODE) {
+isAdmin = true;
+updateRoleUI();
+showToast(t('toastAdminOk'));
+openAdminModal();
+} else if (code !== null) {
+showToast(t('toastCodeWrong'));
+}
+}
+}
+
+function updateRoleUI() {
+const btn = document.getElementById('roleIconBtn');
+const backendBtn = document.getElementById('adminBackendBtn');
+if (isAdmin) {
+btn.classList.add('admin-on');
+backendBtn.style.display = 'flex';
+} else {
+btn.classList.remove('admin-on');
+backendBtn.style.display = 'none';
+}
+}
+
+let currentAdminTab = 'wishes';
+
+function openAdminModal() {
+if (!isAdmin) { toggleAdminRole(); return; }
+renderAdminList();
+openModal('adminModal');
+}
+
+function switchAdminTab(tab) {
+currentAdminTab = tab;
+document.getElementById('tabWishesBtn').classList.toggle('active', tab === 'wishes');
+document.getElementById('tabLettersBtn').classList.toggle('active', tab === 'letters');
+renderAdminList();
+}
+
+function renderAdminList() {
+document.getElementById('wishCount').textContent = wishes.length;
+document.getElementById('letterCount').textContent = letters.length;
+const container = document.getElementById('adminListContainer');
+container.innerHTML = '';
+
+```
+if (currentAdminTab === 'wishes') {
+  if (!wishes.length) {
+    container.innerHTML = `<div style="text-align:center; padding:26px; color:#825b2d;">${t('noWishes')}</div>`;
+    return;
+  }
+  wishes.forEach((w, idx) => {
+    const div = document.createElement('div');
+    div.className = 'admin-item-card';
+    div.innerHTML = `
+      <div class="admin-item-meta">
+        <span>#${idx + 1} · ${t('nameLabel')}<b>${escapeHtml(w.author)}</b> · ${t('dateLabel')}${escapeHtml(w.date || '2026-12-29')}</span>
+        <span>${t('starsLabel')}${w.starlights || 0}</span>
+      </div>
+      <div class="admin-item-body">${escapeHtml(w.content)}</div>
+      <button class="delete-item-btn" onclick="deleteWishItem('${w.id}')">${t('delete')}</button>
+    `;
+    container.appendChild(div);
+  });
+} else {
+  if (!letters.length) {
+    container.innerHTML = `<div style="text-align:center; padding:26px; color:#825b2d;">${t('noLetters')}</div>`;
+    return;
+  }
+  letters.forEach((l, idx) => {
+    const div = document.createElement('div');
+    div.className = 'admin-item-card';
+    div.innerHTML = `
+      <div class="admin-item-meta">
+        <span>#${idx + 1} · ${t('nameLabel')}<b>${escapeHtml(l.author || l.email)}</b> · ${t('emailLabelAdmin')}${escapeHtml(l.email)}${l.replyEmail ? ` · ${t('replyEmailLabel')}${escapeHtml(l.replyEmail)}` : ''}</span>
+        <span>${t('sendDateLabel')}${escapeHtml((l.sendTime || '').replace('T', ' '))}</span>
+      </div>
+      <div class="admin-item-body">${l.contentHtml}</div>
+      <div style="font-size:0.84rem; color:#8a6438; margin-top:5px;">${t('createdLabel')}${escapeHtml(l.createdAt || '')}</div>
+      <button class="delete-item-btn" onclick="deleteLetterItem('${l.id}')">${t('delete')}</button>
+    `;
+    container.appendChild(div);
+  });
+}
+```
+
+}
+
+function deleteWishItem(id) {
+wishes = wishes.filter(w => w.id !== id);
+saveWishes(wishes);
+renderWishCards();
+renderAdminList();
+showToast(t('toastWishDeleted'));
+}
+
+function deleteLetterItem(id) {
+letters = letters.filter(l => l.id !== id);
+saveLetters(letters);
+renderAdminList();
+showToast(t('toastLetterDeleted'));
+}
+
+/* ================= ZIP + PNG + XLSX 导出 ================= */
+const crcTable = (() => {
+const t = new Uint32Array(256);
+for (let n = 0; n < 256; n++) {
+let c = n;
+for (let k = 0; k < 8; k++) {
+c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+}
+t[n] = c >>> 0;
+}
+return t;
+})();
+
+function crc32(bytes) {
+let crc = 0xffffffff;
+for (let i = 0; i < bytes.length; i++) {
+crc = crcTable[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+}
+return (crc ^ 0xffffffff) >>> 0;
+}
+
+function u16(n) { return new Uint8Array([n & 0xff, (n >>> 8) & 0xff]); }
+function u32(n) { return new Uint8Array([n & 0xff, (n >>> 8) & 0xff, (n >>> 16) & 0xff, (n >>> 24) & 0xff]); }
+
+function buildZipBlobRaw(fileEntries) {
+const encoder = new TextEncoder();
+const parts = [];
+const centralParts = [];
+let offset = 0;
+fileEntries.forEach(entry => {
+const nameBytes = encoder.encode(entry.name);
+const dataBytes = entry.data instanceof Uint8Array ? entry.data : encoder.encode(entry.data);
+const crc = crc32(dataBytes);
+const localHeader = new Uint8Array([
+0x50, 0x4b, 0x03, 0x04,
+20, 0, 0x00, 0x08, 0, 0, 0, 0, 0, 0,
+...u32(crc), ...u32(dataBytes.length), ...u32(dataBytes.length),
+...u16(nameBytes.length), 0, 0
+]);
+parts.push(localHeader, nameBytes, dataBytes);
+const centralHeader = new Uint8Array([
+0x50, 0x4b, 0x01, 0x02,
+20, 0, 20, 0, 0x00, 0x08, 0, 0, 0, 0, 0, 0,
+...u32(crc), ...u32(dataBytes.length), ...u32(dataBytes.length),
+...u16(nameBytes.length), 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+...u32(offset)
+]);
+centralParts.push(centralHeader, nameBytes);
+offset += localHeader.length + nameBytes.length + dataBytes.length;
+});
+const centralStart = offset;
+let centralSize = 0;
+centralParts.forEach(p => { parts.push(p); centralSize += p.length; });
+parts.push(new Uint8Array([
+0x50, 0x4b, 0x05, 0x06, 0, 0, 0, 0,
+...u16(fileEntries.length), ...u16(fileEntries.length),
+...u32(centralSize), ...u32(centralStart), 0, 0
+]));
+return new Blob(parts, { type: 'application/zip' });
+}
+
+function buildXlsxBytes(rows) {
+const esc = s => String(s ?? '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>');
+const sheetRows = rows.map((r, rIdx) => {
+const cells = r.map((val, cIdx) => {
+const col = String.fromCharCode(65 + cIdx);
+return `<c r="${col}${rIdx + 1}" t="inlineStr"><is><t>${esc(val)}</t></is></c>`;
+}).join('');
+return `<row r="${rIdx + 1}">${cells}</row>`;
+}).join('');
+const sheetXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?> <worksheet xmlns="<http://schemas.openxmlformats.org/spreadsheetml/2006/main>"><sheetData>${sheetRows}</sheetData></worksheet>`;
+const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?> <Types xmlns="<http://schemas.openxmlformats.org/package/2006/content-types>"> <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/> <Default Extension="xml" ContentType="application/xml"/> <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/> <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/> </Types>`;
+const rels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?> <Relationships xmlns="<http://schemas.openxmlformats.org/package/2006/relationships>"> <Relationship Id="rId1" Type="<http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument>" Target="xl/workbook.xml"/> </Relationships>`;
+const workbook = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?> <workbook xmlns="<http://schemas.openxmlformats.org/spreadsheetml/2006/main>" xmlns:r="<http://schemas.openxmlformats.org/officeDocument/2006/relationships>"> <sheets><sheet name="2027汇总统计" sheetId="1" r:id="rId1"/></sheets> </workbook>`;
+const wbRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?> <Relationships xmlns="<http://schemas.openxmlformats.org/package/2006/relationships>"> <Relationship Id="rId1" Type="<http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet>" Target="worksheets/sheet1.xml"/> </Relationships>`;
+const encoder = new TextEncoder();
+const entries = [
+{ name: '[Content_Types].xml', data: contentTypes },
+{ name: '_rels/.rels', data: rels },
+{ name: 'xl/workbook.xml', data: workbook },
+{ name: 'xl/_rels/workbook.xml.rels', data: wbRels },
+{ name: 'xl/worksheets/sheet1.xml', data: sheetXml }
+];
+const parts = [];
+const centralParts = [];
+let offset = 0;
+entries.forEach(entry => {
+const nameBytes = encoder.encode(entry.name);
+const dataBytes = encoder.encode(entry.data);
+const crc = crc32(dataBytes);
+const localHeader = new Uint8Array([
+0x50, 0x4b, 0x03, 0x04,
+20, 0, 0x00, 0x08, 0, 0, 0, 0, 0, 0,
+...u32(crc), ...u32(dataBytes.length), ...u32(dataBytes.length),
+...u16(nameBytes.length), 0, 0
+]);
+parts.push(localHeader, nameBytes, dataBytes);
+const centralHeader = new Uint8Array([
+0x50, 0x4b, 0x01, 0x02,
+20, 0, 20, 0, 0x00, 0x08, 0, 0, 0, 0, 0, 0,
+...u32(crc), ...u32(dataBytes.length), ...u32(dataBytes.length),
+...u16(nameBytes.length), 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+...u32(offset)
+]);
+centralParts.push(centralHeader, nameBytes);
+offset += localHeader.length + nameBytes.length + dataBytes.length;
+});
+const centralStart = offset;
+let centralSize = 0;
+centralParts.forEach(p => { parts.push(p); centralSize += p.length; });
+parts.push(new Uint8Array([
+0x50, 0x4b, 0x05, 0x06, 0, 0, 0, 0,
+...u16(entries.length), ...u16(entries.length),
+...u32(centralSize), ...u32(centralStart), 0, 0
+]));
+const totalLen = parts.reduce((s, p) => s + p.length, 0);
+const out = new Uint8Array(totalLen);
+let pos = 0;
+parts.forEach(p => { out.set(p, pos); pos += p.length; });
+return out;
+}
+
+function wrapCanvasText(ctx, text, maxWidth) {
+const paragraphs = String(text || '').split('\n');
+const lines = [];
+for (const para of paragraphs) {
+if (!para) { lines.push(''); continue; }
+let line = '';
+for (const ch of para) {
+const test = line + ch;
+if (ctx.measureText(test).width > maxWidth && line) {
+lines.push(line);
+line = ch;
+} else {
+line = test;
+}
+}
+if (line) lines.push(line);
+}
+return lines;
+}
+
+function canvasToBlob(canvas) {
+return new Promise(resolve => {
+if (canvas.toBlob) {
+canvas.toBlob(blob => resolve(blob), 'image/png');
+} else {
+const dataUrl = canvas.toDataURL('image/png');
+const bin = atob(dataUrl.split(',')[1]);
+const arr = new Uint8Array(bin.length);
+for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+resolve(new Blob([arr], { type: 'image/png' }));
+}
+});
+}
+
+async function buildSummaryPng(title, lines) {
+const width = 1200;
+const padding = 60;
+const lineHeight = 42;
+const tempCanvas = document.createElement('canvas');
+const tempCtx = tempCanvas.getContext('2d');
+tempCtx.font = '28px "ZuiShanLiang", "Long Cang", cursive, sans-serif';
+const wrapped = [];
+lines.forEach(item => {
+if (item === '') { wrapped.push(''); return; }
+wrapCanvasText(tempCtx, item, width - padding * 2).forEach(l => wrapped.push(l));
+});
+const height = Math.max(600, padding * 2 + 90 + wrapped.length * lineHeight);
+const canvas = document.createElement('canvas');
+canvas.width = width;
+canvas.height = height;
+const ctx = canvas.getContext('2d');
+const grad = ctx.createLinearGradient(0, 0, 0, height);
+grad.addColorStop(0, '#162959');
+grad.addColorStop(1, '#040714');
+ctx.fillStyle = grad;
+ctx.fillRect(0, 0, width, height);
+
+```
+ctx.fillStyle = '#ffd166';
+ctx.font = 'bold 52px "ZuiShanLiang", "Long Cang", cursive, sans-serif';
+ctx.fillText(title, padding, padding + 50);
+
+ctx.fillStyle = '#fff8e7';
+ctx.font = '28px "ZuiShanLiang", "Long Cang", cursive, sans-serif';
+let y = padding + 120;
+wrapped.forEach(line => {
+  ctx.fillText(line, padding, y);
+  y += lineHeight;
+});
+return await canvasToBlob(canvas);
+```
+
+}
+
+async function exportAllToZip() {
+if (!wishes.length && !letters.length) {
+showToast(t('toastNoExport'));
+return;
+}
+showToast(t('toastExporting'));
+try {
+const rows = [['类型', '名字/邮箱', '内容', '日期', '星光数/发送时间', '回信邮箱']];
+wishes.forEach(w => {
+rows.push(['留言树', w.author, w.content, w.date || '', String(w.starlights || 0), '']);
+});
+letters.forEach(l => {
+rows.push(['留言信箱', l.email, l.contentText || '', l.date || '', (l.sendTime || '').replace('T', ' '), l.replyEmail || '']);
+});
+const xlsxBytes = buildXlsxBytes(rows);
+
+```
+  const wishLines = [];
+  wishes.forEach((w, i) => {
+    wishLines.push(`${i + 1}. ${w.author}（${w.date || ''}）✦${w.starlights || 0}`);
+    wishLines.push(w.content);
+    wishLines.push('');
+  });
+  const letterLines = [];
+  letters.forEach((l, i) => {
+    letterLines.push(`${i + 1}. ${l.email} → ${(l.sendTime || '').replace('T', ' ')}`);
+    if (l.replyEmail) letterLines.push(`回信邮箱：${l.replyEmail}`);
+    letterLines.push(l.contentText || '');
+    letterLines.push('');
+  });
+
+  const wishPng = await buildSummaryPng('2027 · 留言樹', wishLines.length ? wishLines : ['暫無留言卡']);
+  const letterPng = await buildSummaryPng('2027 · 留言信箱', letterLines.length ? letterLines : ['暫無信件']);
+
+  const entries = [
+    { name: '2027_summary.xlsx', data: xlsxBytes },
+    { name: '2027_wishes.png', data: new Uint8Array(await wishPng.arrayBuffer()) },
+    { name: '2027_letters.png', data: new Uint8Array(await letterPng.arrayBuffer()) }
+  ];
+  const zipBlob = buildZipBlobRaw(entries);
+  const url = URL.createObjectURL(zipBlob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = '2027_wishes_letters.zip';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 3000);
+  showToast(t('toastExported', { count: entries.length }));
+} catch (err) {
+  console.error(err);
+  showToast(t('toastNoExport'));
+}
+```
+
+}
+
+/* ================= 弹窗 / Toast / 烟花 ================= */
+function openModal(id) {
+const el = document.getElementById(id);
+if (el) el.classList.add('show');
+}
+function closeModal(id) {
+const el = document.getElementById(id);
+if (el) el.classList.remove('show');
+}
+
+let toastTimer = null;
+function showToast(msg) {
+const toast = document.getElementById('toast');
+if (!toast) return;
+toast.textContent = msg;
+toast.classList.add('show');
+clearTimeout(toastTimer);
+toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+}
+
+let fxCanvas, fxCtx, particles = [];
+function resizeFxCanvas() {
+if (!fxCanvas) return;
+const dpr = window.devicePixelRatio || 1;
+fxCanvas.width = window.innerWidth * dpr;
+fxCanvas.height = window.innerHeight * dpr;
+fxCanvas.style.width = window.innerWidth + 'px';
+fxCanvas.style.height = window.innerHeight + 'px';
+fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function spawnNaturalFirework(x, y, count = 16) {
+if (!fxCtx) return;
+const colors = ['#ffd166', '#ff9f43', '#ff6b6b', '#63d6c8', '#d39aff', '#fff3b0'];
+for (let i = 0; i < count; i++) {
+const angle = Math.random() * Math.PI * 2;
+const speed = 1.5 + Math.random() * 3.5;
+particles.push({
+x, y,
+vx: Math.cos(angle) * speed,
+vy: Math.sin(angle) * speed,
+life: 1,
+decay: 0.012 + Math.random() * 0.018,
+size: 1.5 + Math.random() * 2.5,
+color: colors[Math.floor(Math.random() * colors.length)]
+});
+}
+}
+
+function launchRightFireworkCluster() {
+const w = window.innerWidth;
+const h = window.innerHeight;
+for (let i = 0; i < 3; i++) {
+setTimeout(() => {
+spawnNaturalFirework(w * (0.72 + Math.random() * 0.18), h * (0.18 + Math.random() * 0.28), 18);
+}, i * 120);
+}
+}
+
+function initFxCanvas() {
+fxCanvas = document.getElementById('fxCanvas');
+if (!fxCanvas) return;
+fxCtx = fxCanvas.getContext('2d');
+resizeFxCanvas();
+window.addEventListener('resize', resizeFxCanvas);
+function loop() {
+fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+for (let i = particles.length - 1; i >= 0; i--) {
+const p = particles[i];
+p.x += p.vx;
+p.y += p.vy;
+p.vy += 0.03;
+p.vx *= 0.985;
+p.vy *= 0.985;
+p.life -= p.decay;
+if (p.life <= 0) { particles.splice(i, 1); continue; }
+fxCtx.globalAlpha = Math.max(0, p.life);
+fxCtx.fillStyle = p.color;
+fxCtx.beginPath();
+fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+fxCtx.fill();
+}
+fxCtx.globalAlpha = 1;
+requestAnimationFrame(loop);
+}
+loop();
+}
+
+/* ================= 初始化 ================= */
+window.addEventListener('DOMContentLoaded', () => {
+initBgMotifs();
+initMorandiPicker();
+renderWishCards();
+initFxCanvas();
+applyLanguage();
+updateRoleUI();
+
+```
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) overlay.classList.remove('show');
+  });
+});
+```
+
+});
+</script>
+</body>
+</html>
